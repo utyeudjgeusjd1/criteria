@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="风湿诊断标准" />
-  <meta name="description" content="风湿免疫科多病种诊断与分类标准交互式评估工具，支持类风湿关节炎 2010 ACR/EULAR 积分标准与 1987 ACR 条目标准，适配手机与电脑端使用。" />
+  <meta name="description" content="风湿免疫科多病种诊断与分类标准交互式评估工具，已完整上线 RA、SLE、SpA/AS、痛风、原发性干燥综合征五大国际权威标准，适配手机微信与电脑端使用。" />
   <meta property="og:title" content="风湿免疫疾病诊断/分类标准助手" />
-  <meta property="og:description" content="多病种标签架构 · 实时汇总积分与条目，辅助风湿免疫科规范化临床评估（已上线类风湿关节炎 RA 2010/1987 双标准）" />
+  <meta property="og:description" content="多病种标签架构 · 已上线 RA / SLE / SpA / 痛风 / 干燥综合征国际分类标准，实时汇总积分与判读。" />
   <meta property="og:type" content="website" />
   <title>风湿免疫疾病诊断/分类标准助手</title>
   <link rel="manifest" href="./manifest.json" />
@@ -112,7 +112,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top utility bar */
+    /* Sticky Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -125,7 +125,7 @@
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -218,9 +218,9 @@
 
     /* Main Container */
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+      padding: 16px 16px calc(94px + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 960px) {
@@ -235,13 +235,21 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       margin-bottom: 14px;
       scrollbar-width: none;
     }
 
     .tab-strip::-webkit-scrollbar {
       display: none;
+    }
+
+    .tab-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-strong);
+      flex: none;
+      margin: 0 2px;
     }
 
     .disease-tab {
@@ -270,6 +278,16 @@
     .disease-tab[aria-selected="true"] {
       background: var(--primary);
       border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .disease-tab.planned {
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    .disease-tab.planned[aria-selected="true"] {
+      border-style: solid;
       color: var(--primary-ink);
     }
 
@@ -305,7 +323,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -328,15 +346,8 @@
 
     .subbar-desc {
       margin: 2px 0 0;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-    }
-
-    .subbar-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
     }
 
     .seg-group {
@@ -345,6 +356,8 @@
       border-radius: var(--radius-md);
       background: var(--surface-soft);
       border: 1px solid var(--border);
+      align-self: flex-start;
+      flex-wrap: wrap;
     }
 
     .seg-btn {
@@ -392,7 +405,7 @@
 
     @media (min-width: 960px) {
       .workspace {
-        grid-template-columns: minmax(0, 1fr) 360px;
+        grid-template-columns: minmax(0, 1fr) 365px;
         gap: 20px;
       }
     }
@@ -402,6 +415,24 @@
       flex-direction: column;
       gap: 14px;
       min-width: 0;
+    }
+
+    .section-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      padding: 4px 2px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     /* Cards */
@@ -431,11 +462,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .domain-badge {
-      width: 26px;
+      min-width: 26px;
       height: 26px;
+      padding: 0 6px;
       border-radius: 7px;
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
@@ -476,6 +509,12 @@
       background: var(--primary-soft);
       border-color: var(--primary-border);
       color: var(--primary);
+    }
+
+    .score-pill.negative {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+      color: var(--error);
     }
 
     /* Prerequisite Row */
@@ -539,8 +578,13 @@
       color: #ffffff;
     }
 
-    /* Erosion addendum */
-    .erosion-box {
+    .yn-btn.warn-on {
+      background: var(--warning);
+      color: #ffffff;
+    }
+
+    /* Callout checkbox (override / sufficient criterion) */
+    .override-box {
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -549,14 +593,20 @@
       border: 1px dashed var(--border-strong);
       background: var(--surface);
       cursor: pointer;
-      transition: background-color 140ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
 
-    .erosion-box:hover {
+    .override-box:hover {
       background: var(--surface-soft);
     }
 
-    .erosion-box input {
+    .override-box.checked {
+      border-style: solid;
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    .override-box input {
       margin-top: 3px;
       width: 17px;
       height: 17px;
@@ -564,13 +614,13 @@
       flex: none;
     }
 
-    .erosion-text {
+    .override-text {
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.5;
     }
 
-    .erosion-text strong {
+    .override-text strong {
       color: var(--ink);
     }
 
@@ -672,11 +722,23 @@
       gap: 8px;
     }
 
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .option-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .opt-card {
       width: 100%;
       text-align: left;
       padding: 12px 14px;
-      min-height: 52px;
+      min-height: 50px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -695,6 +757,11 @@
     .opt-card[data-selected="true"] {
       border-color: var(--primary);
       background: var(--primary-soft);
+    }
+
+    .opt-card.danger-opt[data-selected="true"] {
+      border-color: var(--error);
+      background: var(--error-soft);
     }
 
     .opt-left {
@@ -747,6 +814,12 @@
       color: var(--primary-ink);
     }
 
+    .opt-card.danger-opt[data-selected="true"] .check-box {
+      border-color: var(--error);
+      background: var(--error);
+      color: #ffffff;
+    }
+
     .opt-label {
       font-size: 14px;
       font-weight: 600;
@@ -771,9 +844,18 @@
       flex: none;
     }
 
+    .opt-pts.neg {
+      color: var(--error);
+    }
+
     .opt-card[data-selected="true"] .opt-pts {
       background: var(--primary);
       color: var(--primary-ink);
+    }
+
+    .opt-card[data-selected="true"] .opt-pts.neg {
+      background: var(--error);
+      color: #ffffff;
     }
 
     .warn-tag {
@@ -786,6 +868,19 @@
       background: var(--warning-soft);
       border: 1px solid var(--warning-border);
       color: var(--warning);
+      vertical-align: middle;
+    }
+
+    .info-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
       vertical-align: middle;
     }
 
@@ -915,6 +1010,42 @@
       color: var(--muted);
     }
 
+    /* SpA Dual Arm Status Cards */
+    .arm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .arm-card {
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .arm-card.met {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .arm-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .arm-card.met .arm-title {
+      color: var(--success);
+    }
+
+    .arm-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* Breakdown List */
     .breakdown {
       border-top: 1px solid var(--border);
@@ -933,7 +1064,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding: 6px 0;
+      padding: 5px 0;
       font-size: 12.5px;
     }
 
@@ -1013,6 +1144,15 @@
       line-height: 1.7;
     }
 
+    .roadmap-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     /* Sticky Mobile Bottom Bar (< 960px) */
     .mobile-dock {
       position: fixed;
@@ -1049,6 +1189,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .dock-status {
@@ -1136,7 +1277,7 @@
         </span>
         <div class="brand-text">
           <h1 class="brand-title">风湿免疫疾病诊断标准</h1>
-          <p class="brand-sub">多病种标签 · 实时积分汇总与临床判读</p>
+          <p class="brand-sub">RA · SLE · SpA · 痛风 · 干燥综合征 实时积分与临床判读</p>
         </div>
       </div>
 
@@ -1148,7 +1289,7 @@
         >
           ← 量表入口
         </a>
-        <button id="btn-share" type="button" class="chip-btn" title="复制链接或分享给科室同事">
+        <button id="btn-share" type="button" class="chip-btn" title="分享当前病种评估网址">
           分享网址
         </button>
         <button id="btn-theme" type="button" class="chip-btn" aria-label="切换深色或浅色外观">
@@ -1171,9 +1312,9 @@
     <footer class="footer">
       <div>
         <strong style="color:var(--ink);">临床免责声明：</strong>
-        本工具依据公开发表的国际风湿病分类标准（ACR / EULAR）构建，仅供医学专业人员学习与临床辅助核对，不替代执业医师的综合诊断与个体化决策。所有勾选数据仅在本地浏览器实时计算，不上传服务器。
+        本工具依据公开发表的国际风湿病分类标准（ACR / EULAR / ASAS）构建，仅供医学专业人员学习与临床辅助核对，不替代执业医师的综合诊断与个体化决策。所有数据仅在本地浏览器实时计算，不上传服务器。
       </div>
-      <div class="tabular" style="white-space:nowrap;">已上线病种：1 / 7</div>
+      <div id="footer-stats" class="tabular" style="white-space:nowrap;"></div>
     </footer>
   </div>
 
@@ -1185,56 +1326,14 @@
 
   <script>
     // =========================================================================
-    // Disease Catalog & Diagnostic Criteria Schema
+    // 1. Disease Catalog
     // =========================================================================
     const DISEASES = [
-      {
-        id: 'ra',
-        name: '类风湿关节炎',
-        short: 'RA',
-        ready: true,
-        badge: '已上线'
-      },
-      {
-        id: 'sle',
-        name: '系统性红斑狼疮',
-        short: 'SLE',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2019 EULAR/ACR 系统性红斑狼疮分类标准',
-        thresholdText: '入组条件：ANA ≥ 1:80；临床域 + 免疫学域加权总分 ≥ 10 分（且至少含 1 项临床条目）。',
-        domains: ['全身症状（发热）', '血液系统受累', '神经精神系统', '皮肤黏膜病变', '浆膜炎与肌肉骨骼', '肾脏受累（蛋白尿 / 狼疮肾炎病理）', '抗磷脂抗体 / 补体 / SLE 特异性抗体']
-      },
-      {
-        id: 'spa',
-        name: '脊柱关节炎 / 强直',
-        short: 'SpA / AS',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2009 ASAS 中轴型 SpA 分类标准 & 1984 修订纽约标准',
-        thresholdText: '慢性背痛 ≥ 3 个月且起病年龄 < 45 岁；影像学骶髂关节炎 + ≥1 项 SpA 特征，或 HLA-B27 阳性 + ≥2 项 SpA 特征。',
-        domains: ['炎性背痛 / 关节炎 / 附着点炎', '葡萄膜炎 / 指(趾)炎 / 银屑病 / IBD', 'NSAIDs 反应良好 / 家族史', 'HLA-B27 / CRP 升高', '骶髂关节 MRI 或 X 线表现']
-      },
-      {
-        id: 'gout',
-        name: '痛风',
-        short: 'Gout',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2015 ACR/EULAR 痛风分类标准',
-        thresholdText: '至少 1 次外周关节/滑囊肿痛发作；证实 MSU 结晶直接归类，否则多维积分 ≥ 8 分（满分 23 分）。',
-        domains: ['受累关节模式（第一跖趾关节等）', '症状发作特征与时间病程', '痛风石临床证据', '实验室血尿酸水平与滑液检查', '超声双轨征 / DECT / X 线骨侵蚀']
-      },
-      {
-        id: 'ss',
-        name: '干燥综合征',
-        short: 'pSS',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2016 ACR/EULAR 原发性干燥综合征分类标准',
-        thresholdText: '满足口干/眼干入组条件并除外继发因素后，5 项加权总分 ≥ 4 分（满分 9 分）。',
-        domains: ['唇腺灶性淋巴细胞性唾液腺炎（3 分）', '抗 SSA/Ro 抗体阳性（3 分）', '眼表染色评分 OSS ≥ 5（1 分）', 'Schirmer 泪液分泌试验 ≤ 5 mm/5min（1 分）', '未刺激全唾液流率 ≤ 0.1 mL/min（1 分）']
-      },
+      { id: 'ra',   name: '类风湿关节炎',     short: 'RA',       ready: true,  badge: '已上线' },
+      { id: 'sle',  name: '系统性红斑狼疮',   short: 'SLE',      ready: true,  badge: '已上线' },
+      { id: 'spa',  name: '脊柱关节炎 / 强直', short: 'SpA / AS', ready: true,  badge: '已上线' },
+      { id: 'gout', name: '痛风',             short: 'Gout',     ready: true,  badge: '已上线' },
+      { id: 'ss',   name: '干燥综合征',       short: 'pSS',      ready: true,  badge: '已上线' },
       {
         id: 'ssc',
         name: '系统性硬化症',
@@ -1242,8 +1341,18 @@
         ready: false,
         badge: '待扩展',
         plannedStandard: '2013 ACR/EULAR 系统性硬化症分类标准',
-        thresholdText: '双手手指近端皮肤增厚直接得 9 分归类，否则多维加权总分 ≥ 9 分。',
-        domains: ['手指皮肤增厚 / 肿胀', '指端病变（指尖溃疡 / 凹陷性瘢痕）', '毛细血管扩张 / 甲襞微循环异常', '肺动脉高压和/或间质性肺病', '雷诺现象 / SSc 相关自身抗体']
+        thresholdText: '双手近端手指皮肤增厚（超越掌指关节）直接得 9 分归类；否则多维加权总分 ≥ 9 分可归类为 SSc。',
+        domains: ['手指皮肤增厚 / 肿胀指', '指端病变（指尖溃疡 / 凹陷性瘢痕）', '毛细血管扩张 / 甲襞微循环异常', '肺动脉高压和/或间质性肺病', '雷诺现象 / SSc 相关抗体（ACA、抗 Scl-70、抗 RNA 聚合酶 III）']
+      },
+      {
+        id: 'iim',
+        name: '特发性炎性肌病',
+        short: 'IIM',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2017 EULAR/ACR 特发性炎性肌病分类标准',
+        thresholdText: '依据年龄、近端肌无力、特征性皮疹（Gottron / 向阳疹）、肌酶、抗 Jo-1 抗体与肌活检计算概率：≥ 55%（可能） / ≥ 90%（明确）。',
+        domains: ['起病年龄分段', '客观对称性近端肌无力（上肢/下肢/颈屈肌）', '特征性皮肤表现（向阳疹、Gottron 丘疹/征）', '吞咽困难 / 肌酶升高 / 抗 Jo-1 抗体', '肌肉活检病理（有无活检两套权重）']
       },
       {
         id: 'oa',
@@ -1251,20 +1360,31 @@
         short: 'OA',
         ready: false,
         badge: '待扩展',
-        plannedStandard: 'ACR 膝 / 手 / 髋骨关节炎临床与影像分类标准',
-        thresholdText: '按膝、手、髋关节分别结合年龄、短时晨僵、骨摩擦音及 X 线骨赘条目判定。',
-        domains: ['关节疼痛病程与年龄特征', '短时晨僵（< 30 分钟）', '骨摩擦音 / 骨性膨大', 'X 线骨赘与关节间隙狭窄']
+        plannedStandard: 'ACR 膝 / 手 / 髋骨关节炎临床与放射学分类标准',
+        thresholdText: '按受累关节（膝、手、髋）分别结合疼痛病程、年龄、短时晨僵（< 30 分钟）、骨摩擦音、骨性膨大及 X 线骨赘条目判定。',
+        domains: ['膝骨关节炎（临床标准 / 临床+放射学标准）', '手骨关节炎（DIP/PIP/1st CMC 骨性膨大与畸形）', '髋骨关节炎（内旋受限、ESR、X 线骨赘与间隙狭窄）']
+      },
+      {
+        id: 'vasculitis',
+        name: '血管炎 / 白塞病',
+        short: 'BD / AAV',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2014 ICBD 白塞病国际标准 & 2022 ACR/EULAR ANCA 相关性血管炎分类标准',
+        thresholdText: '白塞病 ICBD 总分 ≥ 4 分归类；GPA / MPA / EGPA 分别按 2022 ACR/EULAR 加权积分（≥ 5 分或 ≥ 6 分）归类。',
+        domains: ['白塞病：口腔溃疡、生殖器溃疡、眼部病变、皮肤病变、针刺反应', 'GPA / MPA / EGPA：鼻窦/肺/肾受累、c-ANCA/PR3 与 p-ANCA/MPO、嗜酸粒细胞及病理']
       }
     ];
 
+    // =========================================================================
+    // 2. Criteria Configurations
+    // =========================================================================
+
+    // --- RA 2010 ACR/EULAR ---
     const RA_2010_DOMAINS = [
       {
-        id: 'joints',
-        code: 'A',
-        title: '关节受累情况',
+        id: 'joints', code: 'A', title: '关节受累情况', maxScore: 5, hasJointHelper: true,
         subtitle: '仅计入肿胀或压痛关节，按最高符合项单选计分（不含 DIP、第1腕掌、第1跖趾关节）',
-        maxScore: 5,
-        hasJointHelper: true,
         options: [
           { id: 'j0', label: '1 个中大关节', desc: '仅累及 1 个大关节（肩、肘、髋、膝、踝）', score: 0 },
           { id: 'j1', label: '2–10 个中大关节', desc: '累及 2 至 10 个大关节，无小关节受累', score: 1 },
@@ -1274,11 +1394,8 @@
         ]
       },
       {
-        id: 'serology',
-        code: 'B',
-        title: '血清学指标',
+        id: 'serology', code: 'B', title: '血清学指标', maxScore: 3,
         subtitle: '需检测类风湿因子（RF）和/或抗环瓜氨酸肽抗体（抗CCP/ACPA），两项不一致时取高分',
-        maxScore: 3,
         options: [
           { id: 's0', label: 'RF 阴性 且 抗CCP 抗体阴性', desc: '两项检测值均 ≤ 实验室正常值上限（ULN）', score: 0 },
           { id: 's2', label: 'RF 低滴度阳性 或 抗CCP 抗体低滴度阳性', desc: '至少一项 > 正常值上限（ULN），且 ≤ 3 倍正常值上限（3×ULN）', score: 2 },
@@ -1286,22 +1403,16 @@
         ]
       },
       {
-        id: 'apr',
-        code: 'C',
-        title: '急性期反应物',
+        id: 'apr', code: 'C', title: '急性期反应物', maxScore: 1,
         subtitle: '需检测 C 反应蛋白（CRP）和/或红细胞沉降率（ESR）至少一项',
-        maxScore: 1,
         options: [
           { id: 'a0', label: 'CRP 正常 且 ESR 正常', desc: '依据当地实验室参考范围判定均为正常', score: 0 },
           { id: 'a1', label: 'CRP 异常升高 或 ESR 异常增快', desc: 'CRP 或 ESR 任意一项超过正常值上限', score: 1 }
         ]
       },
       {
-        id: 'duration',
-        code: 'D',
-        title: '滑膜炎持续时间',
+        id: 'duration', code: 'D', title: '滑膜炎持续时间', maxScore: 1,
         subtitle: '患者自诉临床受累关节（疼痛或肿胀）持续的最长时间',
-        maxScore: 1,
         options: [
           { id: 'd0', label: '持续时间 < 6 周', desc: '急性或近期起病，症状尚不足 6 周', score: 0 },
           { id: 'd1', label: '持续时间 ≥ 6 周', desc: '关节肿痛等滑膜炎症状已持续满 6 周或以上', score: 1 }
@@ -1309,6 +1420,7 @@
       }
     ];
 
+    // --- RA 1987 ACR ---
     const RA_1987_ITEMS = [
       { id: 'c1', index: 1, title: '晨僵', requireDuration: true, desc: '关节及其周围僵硬感持续至少 1 小时（且病程持续 ≥ 6 周）' },
       { id: 'c2', index: 2, title: '≥ 3 个关节区关节炎', requireDuration: true, desc: '医师观察到双侧 PIP、MCP、腕、肘、膝、踝、MTP 共 14 个关节区中，至少 3 个同时有软组织肿胀或积液（≥ 6 周）' },
@@ -1319,12 +1431,175 @@
       { id: 'c7', index: 7, title: '放射学改变', requireDuration: false, desc: '手及腕关节后前位 X 线片显示典型 RA 改变：必须包括骨质侵蚀或受累关节及邻近明确的骨质疏松（单纯退行性改变不计入）' }
     ];
 
+    // --- SLE 2019 EULAR/ACR ---
+    const SLE_DOMAINS = [
+      {
+        id: 'constitutional', group: 'clinical', code: 'C1', title: '全身症状', maxScore: 2,
+        items: [
+          { id: 'sle_fever', label: '发热（> 38.3℃）', desc: '排除感染、肿瘤等更可能原因引起的发热', score: 2 }
+        ]
+      },
+      {
+        id: 'hematologic', group: 'clinical', code: 'C2', title: '血液系统', maxScore: 4,
+        items: [
+          { id: 'sle_leukopenia', label: '白细胞减少', desc: '白细胞计数 < 4,000 /mm³（< 4.0×10⁹/L）', score: 3 },
+          { id: 'sle_thrombocytopenia', label: '血小板减少', desc: '血小板计数 < 100,000 /mm³（< 100×10⁹/L）', score: 4 },
+          { id: 'sle_hemolysis', label: '自身免疫性溶血', desc: '存在溶血证据（网织红细胞升高、结合珠蛋白降低、间接胆红素/LDH 升高）且直接 Coombs 试验阳性', score: 4 }
+        ]
+      },
+      {
+        id: 'neuropsychiatric', group: 'clinical', code: 'C3', title: '神经精神系统', maxScore: 5,
+        items: [
+          { id: 'sle_delirium', label: '谵妄', desc: '意识水平改变或注意力障碍，数小时至数日内波动性起病', score: 2 },
+          { id: 'sle_psychosis', label: '精神病', desc: '妄想和/或幻觉，且非谵妄所致', score: 3 },
+          { id: 'sle_seizure', label: '癫痫发作', desc: '原发性全面性发作或局灶性癫痫发作（除外其他原因）', score: 5 }
+        ]
+      },
+      {
+        id: 'mucocutaneous', group: 'clinical', code: 'C4', title: '皮肤黏膜', maxScore: 6,
+        items: [
+          { id: 'sle_alopecia', label: '非瘢痕性脱发', desc: '医师观察到的非瘢痕性脱发', score: 2 },
+          { id: 'sle_oral_ulcer', label: '口腔溃疡', desc: '医师观察到的无痛性或疼痛性口腔黏膜溃疡', score: 2 },
+          { id: 'sle_scle_dle', label: '亚急性皮肤型或盘状红斑狼疮', desc: '环形/丘疹鳞屑性皮肤病变（SCLE）或伴萎缩瘢痕的盘状红斑（DLE）', score: 4 },
+          { id: 'sle_acle', label: '急性皮肤型红斑狼疮（ACLE）', desc: '典型颧部蝶形红斑或泛发性斑丘疹（光敏分布，必要时皮肤活检证实）', score: 6 }
+        ]
+      },
+      {
+        id: 'serosal', group: 'clinical', code: 'C5', title: '浆膜炎', maxScore: 6,
+        items: [
+          { id: 'sle_effusion', label: '胸腔积液或心包积液', desc: '影像学（超声、X 线、CT 或 MRI）证实的胸腔或心包积液', score: 5 },
+          { id: 'sle_pericarditis', label: '急性心包炎', desc: '满足典型心包胸痛、心包摩擦音、ECG 广泛 ST 抬高/PR 压低、新发或加重心包积液中 ≥ 2 项', score: 6 }
+        ]
+      },
+      {
+        id: 'musculoskeletal', group: 'clinical', code: 'C6', title: '肌肉骨骼', maxScore: 6,
+        items: [
+          { id: 'sle_joint', label: '关节受累', desc: '≥ 2 个关节明确滑膜炎（肿胀或积液），或 ≥ 2 个关节压痛伴 ≥ 30 分钟晨僵', score: 6 }
+        ]
+      },
+      {
+        id: 'renal', group: 'clinical', code: 'C7', title: '肾脏受累', maxScore: 10,
+        items: [
+          { id: 'sle_proteinuria', label: '蛋白尿 > 0.5 g / 24h', desc: '24 小时尿蛋白 > 0.5 g 或等效尿蛋白/肌酐比值（UPCR）', score: 4 },
+          { id: 'sle_ln_25', label: '肾活检：II 型或 V 型狼疮性肾炎', desc: '依据 ISN/RPS 2003 病理分型确诊为 II 型或 V 型', score: 8 },
+          { id: 'sle_ln_34', label: '肾活检：III 型或 IV 型狼疮性肾炎', desc: '依据 ISN/RPS 2003 病理分型确诊为 III 型或 IV 型', score: 10 }
+        ]
+      },
+      {
+        id: 'apl', group: 'immunology', code: 'I1', title: '抗磷脂抗体', maxScore: 2,
+        items: [
+          { id: 'sle_apl', label: '抗磷脂抗体阳性', desc: '抗心磷脂抗体（IgA/IgG/IgM 中高滴度）、抗 β2-GP1 抗体或狼疮抗凝物（LA）至少一项阳性', score: 2 }
+        ]
+      },
+      {
+        id: 'complement', group: 'immunology', code: 'I2', title: '补体蛋白', maxScore: 4,
+        items: [
+          { id: 'sle_c_one', label: '低 C3 或 低 C4（单项降低）', desc: '血清 C3 或 C4 其中之一低于实验室参考下限', score: 3 },
+          { id: 'sle_c_both', label: '低 C3 且 低 C4（两项均降低）', desc: '血清 C3 与 C4 同时低于实验室参考下限', score: 4 }
+        ]
+      },
+      {
+        id: 'specific_ab', group: 'immunology', code: 'I3', title: 'SLE 特异性抗体', maxScore: 6,
+        items: [
+          { id: 'sle_dsdna_sm', label: '抗 dsDNA 抗体阳性 或 抗 Sm 抗体阳性', desc: '经高特异性方法检测抗双链 DNA 抗体阳性，或抗 Sm 抗体阳性', score: 6 }
+        ]
+      }
+    ];
+
+    // --- SpA 2009 ASAS Axial SpA ---
+    const SPA_ASAS_FEATURES = [
+      { id: 'f_ibp', label: '炎性腰背痛（IBP）', desc: '符合 ASAS 定义（5 项满 ≥ 4 项：起病 < 40 岁、隐匿起病、活动后改善、休息不缓解、夜间痛起床后改善）' },
+      { id: 'f_arthritis', label: '外周关节炎', desc: '既往或目前由医师诊断的滑膜炎（多为下肢非对称性寡关节炎）' },
+      { id: 'f_enthesitis', label: '附着点炎（足跟等）', desc: '既往或目前跟腱/跖筋膜附着点自发痛或压痛' },
+      { id: 'f_uveitis', label: '前葡萄膜炎', desc: '既往或目前经眼科医师确诊的前葡萄膜炎（虹膜睫状体炎）' },
+      { id: 'f_dactylitis', label: '指（趾）炎', desc: '既往或目前由医师诊断的腊肠指/趾' },
+      { id: 'f_psoriasis', label: '银屑病', desc: '既往或目前由医师确诊的银屑病皮损' },
+      { id: 'f_ibd', label: '克罗恩病 / 溃疡性结肠炎（IBD）', desc: '既往或目前由医师确诊的炎症性肠病' },
+      { id: 'f_nsaid', label: '对 NSAIDs 反应良好', desc: '足量服用 NSAIDs 后 24–48 小时内腰背痛完全消失或明显减轻' },
+      { id: 'f_family', label: 'SpA 家族史', desc: '一级或二级亲属患有 AS、银屑病、急性前葡萄膜炎、反应性关节炎或 IBD' },
+      { id: 'f_crp', label: 'CRP 升高', desc: '排除感染等其他原因后，针对腰背痛存在 C 反应蛋白高于正常上限' }
+    ];
+
+    // --- SpA 1984 Modified New York Criteria for AS ---
+    const SPA_NY_CLINICAL = [
+      { id: 'ny1', index: 1, title: '慢性炎性腰背痛与晨僵', desc: '下腰痛和僵硬持续 ≥ 3 个月，活动后改善，但休息不能缓解' },
+      { id: 'ny2', index: 2, title: '腰椎活动受限', desc: '腰椎在矢状面（前屈/后伸）和额状面（侧弯）的活动均受限' },
+      { id: 'ny3', index: 3, title: '扩胸度减小', desc: '与同年龄、同性别正常人相比，第 4 肋间水平胸廓活动度减小' }
+    ];
+
+    // --- Gout 2015 ACR/EULAR ---
+    const GOUT_PATTERN_OPTS = [
+      { id: 'gp0', label: '未累及踝、中足及第一跖趾关节', desc: '仅累及其他关节（如膝、腕、手等）或未符合以下模式', score: 0 },
+      { id: 'gp1', label: '踝关节或中足受累（未累及第一跖趾关节）', desc: '单关节或寡关节发作累及踝或中足', score: 1 },
+      { id: 'gp2', label: '第一跖趾关节（MTP1）受累', desc: '单关节或寡关节发作累及第一跖趾关节', score: 2 }
+    ];
+
+    const GOUT_CHAR_ITEMS = [
+      { id: 'gc1', label: '受累关节红斑', desc: '患者自诉或医师观察到受累关节皮肤发红' },
+      { id: 'gc2', label: '无法耐受触摸或按压', desc: '受累关节极度触痛，难以忍受轻触或按压' },
+      { id: 'gc3', label: '行走或关节使用明显困难', desc: '因剧痛导致承重行走或使用受累关节显著受限' }
+    ];
+
+    const GOUT_TIME_OPTS = [
+      { id: 'gt0', label: '无典型发作病程', desc: '未达到“典型发作”标准（24h 达峰、≤14 天缓解、间期完全无症状中至少 2 项）', score: 0 },
+      { id: 'gt1', label: '1 次典型发作', desc: '病史中曾有 1 次符合典型时间特征的急性发作', score: 1 },
+      { id: 'gt2', label: '反复典型发作（≥ 2 次）', desc: '病史中有 2 次及以上符合典型时间特征的发作', score: 2 }
+    ];
+
+    const GOUT_TOPHUS_OPTS = [
+      { id: 'gto0', label: '无痛风石', desc: '体格检查未发现明确痛风石', score: 0 },
+      { id: 'gto4', label: '存在临床痛风石', desc: '关节、耳廓、鹰嘴滑囊、指腹、跟腱等部位见白垩样或破溃皮下结节', score: 4 }
+    ];
+
+    const GOUT_SUA_OPTS = [
+      { id: 'gsu_neg', label: '< 240 μmol/L（< 4 mg/dL）', desc: '显著低于痛风常见水平（扣分项）', score: -4 },
+      { id: 'gsu0', label: '240 – < 360 μmol/L（4 – < 6 mg/dL）', desc: '正常偏低范围', score: 0 },
+      { id: 'gsu2', label: '360 – < 480 μmol/L（6 – < 8 mg/dL）', desc: '轻度升高', score: 2 },
+      { id: 'gsu3', label: '480 – < 600 μmol/L（8 – < 10 mg/dL）', desc: '中度升高', score: 3 },
+      { id: 'gsu4', label: '≥ 600 μmol/L（≥ 10 mg/dL）', desc: '显著升高', score: 4 }
+    ];
+
+    const GOUT_SF_OPTS = [
+      { id: 'gsf0', label: '未行关节滑液检查', desc: '临床未穿刺抽液或未送检偏振光显微镜', score: 0 },
+      { id: 'gsf_neg', label: '滑液检查阴性（未见 MSU 结晶）', desc: '症状关节/滑囊穿刺滑液镜检明确未见尿酸盐结晶（扣分项）', score: -2 }
+    ];
+
+    const GOUT_IMG_DEPOSIT_OPTS = [
+      { id: 'gid0', label: '无尿酸盐沉积证据 / 未检查', desc: '超声或双能 CT 阴性，或未完善该检查', score: 0 },
+      { id: 'gid4', label: '超声“双轨征”或双能 CT（DECT）阳性', desc: '软骨表面超声双轨征或 DECT 显示明确尿酸盐结晶沉积', score: 4 }
+    ];
+
+    const GOUT_IMG_EROSION_OPTS = [
+      { id: 'gie0', label: '无典型骨侵蚀 / 未检查', desc: '手/足 X 线未见痛风性骨侵蚀或未拍片', score: 0 },
+      { id: 'gie4', label: '手/足 X 线见典型痛风性骨侵蚀', desc: '至少 1 处皮质骨破坏伴硬化缘及悬垂缘（排除 DIP 及鸥翼样改变）', score: 4 }
+    ];
+
+    // --- pSS 2016 ACR/EULAR ---
+    const SS_EXCLUSIONS = [
+      { id: 'ex_rad', label: '头颈部放疗史' },
+      { id: 'ex_hcv', label: '活动性丙型肝炎（PCR 证实）' },
+      { id: 'ex_aids', label: '艾滋病（AIDS）' },
+      { id: 'ex_sarcoid', label: '结节病' },
+      { id: 'ex_amyloid', label: '淀粉样变性' },
+      { id: 'ex_gvhd', label: '移植物抗宿主病（GVHD）' },
+      { id: 'ex_igg4', label: 'IgG4 相关性疾病' }
+    ];
+
+    const SS_CRITERIA_ITEMS = [
+      { id: 'ss_biopsy', index: 1, title: '唇腺活检病理阳性', desc: '灶性淋巴细胞性唾液腺炎，且灶性指数（Focus Score）≥ 1 个灶 / 4 mm²', score: 3 },
+      { id: 'ss_ssa', index: 2, title: '抗 SSA（Ro）抗体阳性', desc: '血清抗 SSA/Ro 抗体阳性（注：2016 标准不再对孤立抗 SSB 阳性单独计分）', score: 3 },
+      { id: 'ss_oss', index: 3, title: '眼表染色评分（OSS）≥ 5', desc: '至少单眼眼表染色评分 OSS ≥ 5，或 van Bijsterveld 评分 ≥ 4', score: 1 },
+      { id: 'ss_schirmer', index: 4, title: 'Schirmer 泪液分泌试验阳性', desc: '至少单眼 Schirmer 试验 ≤ 5 mm / 5 min', score: 1 },
+      { id: 'ss_uws', index: 5, title: '未刺激全唾液流率（UWS）降低', desc: '未刺激全唾液流率 ≤ 0.1 mL / min（按 Navazesh 方法测定）', score: 1 }
+    ];
+
     // =========================================================================
-    // State
+    // 3. Application State
     // =========================================================================
     const state = {
       activeDisease: 'ra',
       raVersion: '2010',
+      spaVersion: 'asas2009',
       ra2010: {
         hasSynovitis: null,
         noBetterExplanation: null,
@@ -1336,17 +1611,48 @@
       },
       ra1987: {
         checked: {}
+      },
+      sle: {
+        anaPositive: null, // true | false | null
+        checked: {}        // { itemId: true }
+      },
+      spaAsas: {
+        chronicBackPain: null, // >= 3 months
+        ageUnder45: null,      // onset < 45
+        sacroiliitis: false,   // MRI or X-ray
+        hlaB27: false,
+        features: {}           // { f_ibp: true, ... }
+      },
+      spaNy: {
+        radiographic: null,    // true | false | null
+        clinical: {}           // { ny1: true, ... }
+      },
+      gout: {
+        entryMet: null,        // true | false | null
+        msuProven: false,      // sufficient criterion
+        pattern: null,
+        chars: {},             // { gc1: true, ... }
+        timeCourse: null,
+        tophus: null,
+        sua: null,
+        synovialFluid: null,
+        imgDeposit: null,
+        imgErosion: null
+      },
+      ss: {
+        inclusionMet: null,    // true | false | null
+        exclusions: {},        // { ex_rad: true, ... }
+        checked: {}            // { ss_biopsy: true, ... }
       }
     };
 
     // =========================================================================
-    // Theme Persistence
+    // 4. Theme & URL Sync
     // =========================================================================
     function initTheme() {
       const saved = localStorage.getItem('rheum-criteria-theme');
       const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const theme = saved || (preferDark ? 'dark' : 'light');
-      applyTheme(theme);
+      applyTheme(saved || (preferDark ? 'dark' : 'light'));
     }
 
     function applyTheme(theme) {
@@ -1364,8 +1670,29 @@
       applyTheme(next);
     }
 
+    function initDiseaseFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get('disease');
+      const fromHash = window.location.hash.replace('#', '');
+      const candidate = (fromQuery || fromHash || '').toLowerCase();
+      if (DISEASES.some(d => d.id === candidate)) {
+        state.activeDisease = candidate;
+      }
+    }
+
+    function syncUrlDisease(id) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('disease', id);
+        url.hash = '';
+        window.history.replaceState(null, '', url.toString());
+      } catch {
+        // Ignore in sandboxed/file origins
+      }
+    }
+
     // =========================================================================
-    // Clinical Calculation Logic
+    // 5. Evaluation Engines (All 5 Diseases)
     // =========================================================================
     function matchJointOptionFromCounts(large, small) {
       const total = large + small;
@@ -1384,155 +1711,1187 @@
         const option = domain.options.find(o => o.id === selectedId) || null;
         return { domain, option, score: option ? option.score : 0, answered: option !== null };
       });
-
-      const totalScore = breakdown.reduce((sum, item) => sum + item.score, 0);
-      const answeredCount = breakdown.filter(item => item.answered).length;
-      const allDomainsAnswered = answeredCount === RA_2010_DOMAINS.length;
+      const totalScore = breakdown.reduce((s, x) => s + x.score, 0);
+      const answeredCount = breakdown.filter(x => x.answered).length;
+      const allAnswered = answeredCount === 4;
       const prereqAnswered = d.hasSynovitis !== null && d.noBetterExplanation !== null;
       const prereqFailed = d.hasSynovitis === false || d.noBetterExplanation === false;
 
-      let status = 'incomplete';
-      let badge = '待完善';
+      let status = 'incomplete', badge = '待完善';
       let headline = '请完成前提条件与各维度选择';
-      let detail = '确认上方 2 项入组前提条件并完成 4 个评分维度后，系统将出具最终判定结论。';
+      let detail = '确认上方 2 项入组前提条件并完成 A–D 四个维度后，系统将出具最终判定结论。';
       let clinicalTip = '2010 ACR/EULAR 标准适用于未确诊滑膜炎患者的早期识别，总分 ≥ 6 分（满分 10 分）可归类为明确 RA。';
 
       if (d.typicalErosion) {
-        status = 'positive';
-        badge = '符合标准（骨侵蚀豁免）';
+        status = 'positive'; badge = '符合标准（骨侵蚀豁免）';
         headline = '可归类为明确类风湿关节炎（典型骨侵蚀）';
         detail = '依据 2010 ACR/EULAR 指南及 2013 EULAR 骨侵蚀定义，具有典型 RA 骨侵蚀影像学表现的患者可直接归类为 RA，不受 6 分阈值限制。';
         clinicalTip = '建议同步评估疾病活动度（如 DAS28），并在风湿科专科医师指导下制定达标治疗（T2T）方案。';
       } else if (prereqFailed) {
-        status = 'ineligible';
-        badge = '不适用标准';
+        status = 'ineligible'; badge = '不适用标准';
         const reasons = [];
         if (d.hasSynovitis === false) reasons.push('缺少至少 1 个关节的明确临床滑膜炎（肿胀）');
         if (d.noBetterExplanation === false) reasons.push('当前滑膜炎可用其他疾病更好解释');
         headline = '暂不适用 2010 ACR/EULAR 评分标准';
-        detail = `入组前提条件未满足：${reasons.join('；')}。即使试算得分达到 6 分，也不能直接应用本标准归类为 RA。`;
-        clinicalTip = '建议重点排查鉴别诊断（如骨关节炎、痛风/假性痛风、银屑病关节炎、SLE、感染性或病毒性关节炎）；怀疑隐匿滑膜炎可完善关节超声/MRI。';
+        detail = `入组前提条件未满足：${reasons.join('；')}。即使试算得分 ≥ 6 分，也不能直接应用本标准归类为 RA。`;
+        clinicalTip = '建议排查鉴别诊断（骨关节炎、痛风、银屑病关节炎、SLE、感染性或病毒性关节炎）；怀疑隐匿滑膜炎可完善关节超声/MRI。';
       } else if (!prereqAnswered) {
-        status = 'incomplete';
-        badge = '待确认前提';
+        status = 'incomplete'; badge = '待确认前提';
         headline = totalScore >= 6 ? `试算 ${totalScore} 分，待确认入组前提` : `待确认入组前提（当前试算 ${totalScore} 分）`;
         detail = '请先在「入组前提条件」中明确选择「是」或「否」，再确认最终分类结论。';
-        clinicalTip = '应用 2010 标准积分前必须先确认存在明确临床滑膜炎并除外其他更合理解释的疾病，以避免假阳性误诊。';
+        clinicalTip = '应用 2010 标准积分前必须先确认存在明确临床滑膜炎并除外其他更合理解释的疾病，以避免假阳性。';
       } else if (totalScore >= 6) {
-        status = 'positive';
-        badge = '符合诊断/分类标准';
+        status = 'positive'; badge = '符合诊断/分类标准';
         headline = '符合 2010 ACR/EULAR 类风湿关节炎分类标准';
-        detail = allDomainsAnswered
-          ? `入组前提条件满足，4 个维度总分为 ${totalScore} / 10 分（达到 ≥ 6 分阈值），可分类/诊断为明确类风湿关节炎（RA）。`
-          : `入组前提条件满足，当前已选维度合计已达 ${totalScore} / 10 分（已 ≥ 6 分阈值）；建议补全剩余 ${4 - answeredCount} 个维度以完善完整病历记录。`;
-        clinicalTip = '建议进一步完善基线评估（关节影像、肝肾功能、结核及乙肝筛查等），评估疾病活动度（DAS28）并尽早启动 DMARDs 规范治疗。';
-      } else if (allDomainsAnswered) {
-        status = 'negative';
-        badge = '暂未达标';
+        detail = allAnswered
+          ? `入组前提满足，总分 ${totalScore} / 10 分（≥ 6 分阈值），可分类/诊断为明确类风湿关节炎（RA）。`
+          : `入组前提满足，当前已达 ${totalScore} / 10 分（已 ≥ 6 分阈值）；建议补全剩余 ${4 - answeredCount} 个维度完善记录。`;
+        clinicalTip = '建议完善基线评估（关节影像、肝肾功能、结核与乙肝筛查）及疾病活动度（DAS28），尽早启动 DMARDs 规范治疗。';
+      } else if (allAnswered) {
+        status = 'negative'; badge = '暂未达标';
         headline = '暂不符合 2010 ACR/EULAR 类风湿关节炎分类标准';
-        detail = `入组前提条件满足，但总分为 ${totalScore} / 10 分，距 ≥ 6 分诊断阈值尚差 ${6 - totalScore} 分，目前归类为未分化关节炎（UA）或其他待查原因。`;
-        clinicalTip = '部分极早期 RA 初次评估可能 < 6 分，建议定期随访复评（随病程满 6 周、受累关节增加或抗体变化可能转为满足标准），必要时行关节超声/MRI 排查骨侵蚀。';
+        detail = `入组前提满足，但总分 ${totalScore} / 10 分，距 ≥ 6 分阈值尚差 ${6 - totalScore} 分，目前归类为未分化关节炎（UA）或其他待查原因。`;
+        clinicalTip = '极早期 RA 初次评估可能 < 6 分，建议定期随访复评，必要时完善关节超声/MRI 排查骨侵蚀。';
       } else {
-        const remainingMax = breakdown.filter(b => !b.answered).reduce((s, b) => s + b.domain.maxScore, 0);
-        status = 'incomplete';
-        badge = `进行中 ${answeredCount}/4`;
+        const remMax = breakdown.filter(b => !b.answered).reduce((s, b) => s + b.domain.maxScore, 0);
+        status = 'incomplete'; badge = `进行中 ${answeredCount}/4`;
         headline = `评估进行中（已完成 ${answeredCount} / 4 个维度）`;
-        detail = totalScore + remainingMax >= 6
-          ? `当前已得 ${totalScore} 分，剩余未选维度最高还可加 ${remainingMax} 分，请继续完成所有维度选择。`
-          : `当前已得 ${totalScore} 分，即使剩余未选维度均取最高分（+${remainingMax} 分）总分仍为 ${totalScore + remainingMax} 分（< 6 分），预计暂未达标，请完成剩余项确认。`;
-        clinicalTip = '请逐项完成 A、B、C、D 四个维度的选择以获取完整积分与规范化病历摘要。';
+        detail = `当前已得 ${totalScore} 分，剩余未选维度最高可再加 ${remMax} 分，请完成全部维度确认。`;
+        clinicalTip = '请逐项完成 A、B、C、D 四个维度以获取完整积分与规范化病历摘要。';
       }
-
       return { totalScore, maxScore: 10, threshold: 6, breakdown, status, badge, headline, detail, clinicalTip };
     }
 
     function evaluateRA1987() {
-      const checkedItems = RA_1987_ITEMS.filter(item => !!state.ra1987.checked[item.id]);
+      const checkedItems = RA_1987_ITEMS.filter(it => !!state.ra1987.checked[it.id]);
       const count = checkedItems.length;
       const met = count >= 4;
-      const status = count === 0 ? 'incomplete' : (met ? 'positive' : 'negative');
-      const badge = count === 0 ? '待勾选' : (met ? '符合诊断/分类标准' : '暂未达标');
-      const headline = count === 0
-        ? '请勾选患者符合的临床与检查条目'
-        : (met ? '符合 1987 ACR 类风湿关节炎分类标准' : '暂不符合 1987 ACR 类风湿关节炎分类标准');
-      const detail = count === 0
-        ? '从 7 项标准条目中选择患者满足的项目，满足 ≥ 4 项可分类为类风湿关节炎（第 1–4 项须持续 ≥ 6 周）。'
-        : (met
-            ? `已满足 ${count} / 7 项条目（达到 ≥ 4 项阈值），可分类为类风湿关节炎。请确认已勾选的第 1–4 项症状均持续 ≥ 6 周。`
-            : `当前满足 ${count} / 7 项条目，距 ≥ 4 项阈值尚差 ${4 - count} 项。`);
-      const clinicalTip = met
-        ? '1987 ACR 标准对典型、病程较长的 RA 特异性高；对早期 RA 可同时参考 2010 ACR/EULAR 积分标准。'
-        : '1987 ACR 标准对早期 RA 敏感性偏低（依赖结节和 X 线骨侵蚀等中晚期表现），病程较短者建议切换「2010 ACR/EULAR 标准」复核。';
-      return { count, total: 7, threshold: 4, checkedItems, status, badge, headline, detail, clinicalTip };
+      return {
+        count, total: 7, threshold: 4, checkedItems,
+        status: count === 0 ? 'incomplete' : (met ? 'positive' : 'negative'),
+        badge: count === 0 ? '待勾选' : (met ? '符合诊断/分类标准' : '暂未达标'),
+        headline: count === 0 ? '请勾选患者符合的临床与检查条目' : (met ? '符合 1987 ACR 类风湿关节炎分类标准' : '暂不符合 1987 ACR 类风湿关节炎分类标准'),
+        detail: count === 0
+          ? '从 7 项标准条目中选择患者满足的项目，满足 ≥ 4 项可分类为 RA（第 1–4 项须持续 ≥ 6 周）。'
+          : (met ? `已满足 ${count} / 7 项（≥ 4 项阈值），可分类为类风湿关节炎。请确认已勾选的第 1–4 项均持续 ≥ 6 周。` : `当前满足 ${count} / 7 项，距 ≥ 4 项阈值尚差 ${4 - count} 项。`),
+        clinicalTip: met
+          ? '1987 ACR 标准对典型、病程较长的 RA 特异性高；对早期 RA 可同时参考 2010 ACR/EULAR 标准。'
+          : '1987 ACR 标准对早期 RA 敏感性偏低，病程较短者建议切换至「2010 ACR/EULAR 标准」复核。'
+      };
     }
 
+    function evaluateSLE() {
+      const s = state.sle;
+      const domainResults = SLE_DOMAINS.map(dom => {
+        const selected = dom.items.filter(it => !!s.checked[it.id]);
+        const maxItem = selected.reduce((best, it) => (!best || it.score > best.score ? it : best), null);
+        return {
+          domain: dom,
+          selected,
+          maxItem,
+          score: maxItem ? maxItem.score : 0
+        };
+      });
+
+      const clinicalScore = domainResults.filter(r => r.domain.group === 'clinical').reduce((acc, r) => acc + r.score, 0);
+      const immunoScore = domainResults.filter(r => r.domain.group === 'immunology').reduce((acc, r) => acc + r.score, 0);
+      const totalScore = clinicalScore + immunoScore;
+      const hasClinicalItem = domainResults.some(r => r.domain.group === 'clinical' && r.selected.length > 0);
+      const anySelected = domainResults.some(r => r.selected.length > 0);
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请先确认 ANA 入组条件并勾选表现';
+      let detail = '2019 EULAR/ACR 要求：ANA ≥ 1:80 入组 + 至少 1 项临床条目 + 总分 ≥ 10 分（每个域内仅计最高分）。';
+      let clinicalTip = '提示：各域内可勾选患者全部表现以便病历记录，系统会自动按「每域取最高分、不重复累加」计分。';
+
+      if (s.anaPositive === false) {
+        status = 'ineligible'; badge = '未达入组条件';
+        headline = '不符合 2019 EULAR/ACR SLE 入组前提（ANA 阴性）';
+        detail = `ANA < 1:80 时不能应用 2019 EULAR/ACR 标准归类为 SLE（当前其余域试算 ${totalScore} 分）。`;
+        clinicalTip = '若临床高度怀疑极少数 ANA 阴性狼疮（或检测方法差异），建议更换 HEp-2 间接免疫荧光法复测 ANA，并结合专科综合判断。';
+      } else if (s.anaPositive === null) {
+        status = 'incomplete'; badge = '待确认 ANA';
+        headline = totalScore >= 10 && hasClinicalItem ? `试算 ${totalScore} 分，请先确认 ANA ≥ 1:80` : `待确认 ANA 入组条件（当前试算 ${totalScore} 分）`;
+        detail = '请先在左侧「入组前提条件」选择 ANA ≥ 1:80 为「是」或「否」。';
+        clinicalTip = 'ANA ≥ 1:80（既往或现症任何一次阳性）是应用 2019 EULAR/ACR 分类标准的强制入组条件。';
+      } else if (totalScore >= 10 && hasClinicalItem) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2019 EULAR/ACR 系统性红斑狼疮分类标准';
+        detail = `ANA ≥ 1:80 入组满足，存在临床域受累，总分 ${totalScore} 分（临床 ${clinicalScore} 分 + 免疫 ${immunoScore} 分，达到 ≥ 10 分阈值），可分类/诊断为 SLE。`;
+        clinicalTip = '建议进一步完善 SLEDAI-2000 活动度评分（可点击顶部「量表入口」跳转）及重要脏器受累筛查（尿常规/24h 尿蛋白、补体、超声心动图等）。';
+      } else if (totalScore >= 10 && !hasClinicalItem) {
+        status = 'negative'; badge = '缺少临床条目';
+        headline = '暂不符合 SLE 分类标准（缺少至少 1 项临床域表现）';
+        detail = `虽然免疫学域合计已达 ${totalScore} 分（≥ 10 分），但 2019 EULAR/ACR 要求必须至少具备 1 项临床域条目，单纯抗体/补体异常不能归类为 SLE。`;
+        clinicalTip = '建议密切随访观察是否出现皮疹、关节炎、血细胞减少、浆膜炎或蛋白尿等临床表现。';
+      } else if (anySelected) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 2019 EULAR/ACR 系统性红斑狼疮分类标准';
+        detail = `ANA ≥ 1:80 满足，当前总分 ${totalScore} 分（临床 ${clinicalScore} 分 + 免疫 ${immunoScore} 分），距 ≥ 10 分阈值尚差 ${10 - totalScore} 分${!hasClinicalItem ? '，且尚缺少临床域条目' : ''}。`;
+        clinicalTip = '未达标患者可暂归类为未分化结缔组织病（UCTD）或待查，注意随访临床演变并核查既往病史中曾出现的条目（不必同时存在）。';
+      }
+
+      return { totalScore, clinicalScore, immunoScore, threshold: 10, hasClinicalItem, domainResults, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSpaAsas() {
+      const a = state.spaAsas;
+      const checkedFeatures = SPA_ASAS_FEATURES.filter(f => !!a.features[f.id]);
+      const otherCount = checkedFeatures.length;
+      const totalWithHla = otherCount + (a.hlaB27 ? 1 : 0);
+
+      const entryAnswered = a.chronicBackPain !== null && a.ageUnder45 !== null;
+      const entryFailed = a.chronicBackPain === false || a.ageUnder45 === false;
+      const entryPassed = a.chronicBackPain === true && a.ageUnder45 === true;
+
+      const imagingArmMet = a.sacroiliitis && totalWithHla >= 1;
+      const clinicalArmMet = a.hlaB27 && otherCount >= 2;
+      const anyArmMet = imagingArmMet || clinicalArmMet;
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请先确认入组条件并勾选影像/特征';
+      let detail = '需满足慢性腰背痛 ≥ 3 个月且起病年龄 < 45 岁，再依据「影像学分支」或「临床分支」判定。';
+      let clinicalTip = '2009 ASAS 标准可早期识别放射学阴性中轴型 SpA（nr-axSpA）；确诊后可结合 ASDAS / BASDAI 评估活动度。';
+
+      if (entryFailed) {
+        status = 'ineligible'; badge = '未达入组前提';
+        const reasons = [];
+        if (a.chronicBackPain === false) reasons.push('腰背痛未满 3 个月');
+        if (a.ageUnder45 === false) reasons.push('起病年龄 ≥ 45 岁');
+        headline = '暂不适用 2009 ASAS 中轴型 SpA 分类标准';
+        detail = `入组前提未满足：${reasons.join('；')}。本标准仅适用于慢性腰背痛 ≥ 3 个月且起病年龄 < 45 岁的患者。`;
+        clinicalTip = '若以外周关节炎、附着点炎或指(趾)炎为主，可参考 ASAS 外周型 SpA 分类标准；高龄腰背痛需注意排查退行性变、骨质疏松或肿瘤。';
+      } else if (!entryAnswered) {
+        status = 'incomplete'; badge = '待确认前提';
+        headline = anyArmMet ? '分支条件已达标，请先确认 2 项入组前提' : '请先确认慢性腰背痛与起病年龄前提';
+        detail = '请在左侧「入组前提条件」明确选择「是」或「否」。';
+      } else if (anyArmMet) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        const metNames = [];
+        if (imagingArmMet) metNames.push('影像学分支');
+        if (clinicalArmMet) metNames.push('临床分支');
+        headline = `符合 2009 ASAS 中轴型 SpA 分类标准（满足${metNames.join(' + ')}）`;
+        detail = `入组前提满足。影像学分支：${imagingArmMet ? `已满足（骶髂关节炎 + ${totalWithHla} 项 SpA 特征）` : '未满足'}；临床分支：${clinicalArmMet ? `已满足（HLA-B27 阳性 + ${otherCount} 项其他特征）` : '未满足'}。`;
+        clinicalTip = '符合中轴型 SpA 后，建议进一步评估 ASDAS / BASDAI 疾病活动度（可通过顶部「量表入口」跳转），并排查葡萄膜炎、银屑病及 IBD 等关节外表现。';
+      } else {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 2009 ASAS 中轴型 SpA 分类标准';
+        detail = `入组前提满足，但影像学分支（需骶髂关节炎 + ≥1 项特征，当前${a.sacroiliitis ? '有影像' : '无影像'} + ${totalWithHla} 项）与临床分支（需 HLA-B27 阳性 + ≥2 项其他特征，当前${a.hlaB27 ? 'HLA-B27+' : 'HLA-B27-'} + ${otherCount} 项）均未满足。`;
+        clinicalTip = '若临床高度怀疑早期中轴型 SpA 而 X 线阴性，建议完善骶髂关节 MRI（脂肪抑制 T2 / STIR 序列）评估骨髓水肿。';
+      }
+
+      return { entryPassed, entryFailed, entryAnswered, imagingArmMet, clinicalArmMet, otherCount, totalWithHla, checkedFeatures, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSpaNy() {
+      const ny = state.spaNy;
+      const checkedClinical = SPA_NY_CLINICAL.filter(c => !!ny.clinical[c.id]);
+      const cCount = checkedClinical.length;
+      const radio = ny.radiographic;
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请确认骶髂关节 X 线与临床条目';
+      let detail = '明确 AS 需满足放射学标准（双侧 ≥ II 级或单侧 III–IV 级骶髂关节炎）+ 至少 1 项临床标准。';
+      let clinicalTip = '1984 修订纽约标准依赖 X 线结构破坏，对早期未出现骨质破坏的患者敏感性低，建议同时使用「2009 ASAS 标准」评估。';
+
+      if (radio === true && cCount >= 1) {
+        status = 'positive'; badge = '明确强直性脊柱炎';
+        headline = '符合 1984 修订纽约标准：明确强直性脊柱炎（AS）';
+        detail = `满足 X 线放射学骶髂关节炎标准，且同时满足 ${cCount} / 3 项临床标准（≥ 1 项），可诊断为明确 AS。`;
+      } else if (radio === true && cCount === 0) {
+        status = 'negative'; badge = '可能 AS（仅影像）';
+        headline = '符合「可能 AS」（仅满足放射学标准，尚无临床条目）';
+        detail = 'X 线已符合骶髂关节炎标准，但尚未勾选临床标准条目，按 1984 修订纽约标准归为「可能 AS」。';
+      } else if (radio === false && cCount === 3) {
+        status = 'negative'; badge = '可能 AS（仅临床）';
+        headline = '符合「可能 AS」（满足全部 3 项临床标准，无放射学依据）';
+        detail = '具备全部 3 项临床标准但 X 线未达标，归为「可能 AS」；建议切换「2009 ASAS 标准」并完善骶髂关节 MRI。';
+      } else if (radio === false) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 1984 修订纽约强直性脊柱炎分类标准';
+        detail = `X 线未达到骶髂关节炎分级标准，且当前仅满足 ${cCount} / 3 项临床标准。建议结合 2009 ASAS 中轴型 SpA 标准评估早期病变。`;
+      }
+
+      return { radio, cCount, checkedClinical, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateGout() {
+      const g = state.gout;
+      const findOpt = (list, id) => list.find(o => o.id === id) || null;
+      const pat = findOpt(GOUT_PATTERN_OPTS, g.pattern);
+      const charList = GOUT_CHAR_ITEMS.filter(c => !!g.chars[c.id]);
+      const charScore = charList.length; // 0, 1, 2, or 3
+      const time = findOpt(GOUT_TIME_OPTS, g.timeCourse);
+      const toph = findOpt(GOUT_TOPHUS_OPTS, g.tophus);
+      const sua = findOpt(GOUT_SUA_OPTS, g.sua);
+      const sf = findOpt(GOUT_SF_OPTS, g.synovialFluid);
+      const dep = findOpt(GOUT_IMG_DEPOSIT_OPTS, g.imgDeposit);
+      const ero = findOpt(GOUT_IMG_EROSION_OPTS, g.imgErosion);
+
+      const breakdown = [
+        { label: '受累关节模式', detail: pat ? pat.label : '未选择', score: pat ? pat.score : 0, answered: !!pat },
+        { label: '发作症状特征', detail: charList.length ? `符合 ${charList.length} / 3 项` : '0 项（未勾选）', score: charScore, answered: true },
+        { label: '发作时间特征', detail: time ? time.label : '未选择', score: time ? time.score : 0, answered: !!time },
+        { label: '临床痛风石', detail: toph ? toph.label : '未选择', score: toph ? toph.score : 0, answered: !!toph },
+        { label: '血尿酸水平（SUA）', detail: sua ? sua.label : '未选择', score: sua ? sua.score : 0, answered: !!sua },
+        { label: '滑液 MSU 检查', detail: sf ? sf.label : '未选择', score: sf ? sf.score : 0, answered: !!sf },
+        { label: '超声双轨征 / DECT', detail: dep ? dep.label : '未选择', score: dep ? dep.score : 0, answered: !!dep },
+        { label: '手/足 X 线骨侵蚀', detail: ero ? ero.label : '未选择', score: ero ? ero.score : 0, answered: !!ero }
+      ];
+
+      const totalScore = breakdown.reduce((s, b) => s + b.score, 0);
+      const radioAnswered = [pat, time, toph, sua, sf, dep, ero].filter(Boolean).length;
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请先确认入组条件并完成评分维度';
+      let detail = '满足 ≥ 1 次外周关节/滑囊肿痛发作后，若证实 MSU 结晶直接归类，否则总分 ≥ 8 分归类为痛风。';
+      let clinicalTip = '注意：血尿酸 < 240 μmol/L（-4 分）及滑液未见 MSU 结晶（-2 分）为负分项；急性发作期血尿酸可能一过性正常，应采纳发作间期/未治疗时最高值。';
+
+      if (g.entryMet === false) {
+        status = 'ineligible'; badge = '未达入组前提';
+        headline = '暂不适用 2015 ACR/EULAR 痛风分类标准';
+        detail = '患者尚无外周关节或滑囊肿痛发作史（如仅为无症状高尿酸血症），不能应用本标准归类为痛风。';
+        clinicalTip = '无症状高尿酸血症不等于痛风，应评估心血管及肾脏合并症并指导生活方式干预。';
+      } else if (g.msuProven && g.entryMet !== false) {
+        status = 'positive'; badge = '充分标准直接归类';
+        headline = '符合 2015 ACR/EULAR 痛风分类标准（证实 MSU 结晶）';
+        detail = '症状性关节/滑囊或痛风石中证实存在尿酸盐（MSU）结晶，满足充分标准，可直接诊断/归类为痛风，无需继续累计积分。';
+        clinicalTip = '建议评估肾功能、泌尿系结石及痛风发作频率，急性期抗炎止痛，缓解期制定降尿酸达标治疗（一般 < 360 μmol/L，痛风石者 < 300 μmol/L）。';
+      } else if (g.entryMet === null) {
+        status = 'incomplete'; badge = '待确认入组';
+        headline = `待确认发作史入组前提（当前试算 ${totalScore} 分）`;
+        detail = '请先在顶部确认患者是否至少有 1 次外周关节或滑囊肿痛发作。';
+      } else if (totalScore >= 8) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2015 ACR/EULAR 痛风分类标准';
+        detail = `入组前提满足，当前总分 ${totalScore} / 23 分（达到 ≥ 8 分阈值），可分类/诊断为痛风${radioAnswered < 7 ? '（建议补全其余未选条目以完善病历）' : ''}。`;
+        clinicalTip = '建议完善肾功能、肝功能、血脂血糖及肾脏超声评估，制定个体化抗炎与长期降尿酸达标方案。';
+      } else if (radioAnswered === 7) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 2015 ACR/EULAR 痛风分类标准';
+        detail = `入组前提满足，全部维度已评估，总分 ${totalScore} / 23 分，距 ≥ 8 分阈值尚差 ${8 - totalScore} 分。`;
+        clinicalTip = '注意与焦磷酸钙沉积病（假性痛风）、化脓性关节炎、反应性关节炎或银屑病关节炎鉴别；发作期抽液检查 MSU 结晶仍为诊断金标准。';
+      } else {
+        status = 'incomplete'; badge = `进行中 ${radioAnswered}/7`;
+        headline = `评估进行中（当前 ${totalScore} 分，阈值 ≥ 8 分）`;
+        detail = `已完成 ${radioAnswered} / 7 个单选维度（症状特征已选 ${charList.length} 项），请继续完成其余条目确认。`;
+      }
+
+      return { totalScore, maxScore: 23, threshold: 8, breakdown, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSS() {
+      const s = state.ss;
+      const activeExclusions = SS_EXCLUSIONS.filter(e => !!s.exclusions[e.id]);
+      const checkedItems = SS_CRITERIA_ITEMS.filter(it => !!s.checked[it.id]);
+      const totalScore = checkedItems.reduce((sum, it) => sum + it.score, 0);
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请先确认入组条件、排除标准并勾选客观指标';
+      let detail = '2016 ACR/EULAR 要求：满足口干/眼干或 ESSDAI 系统表现入组 + 无 7 项排除情况 + 5 项加权总分 ≥ 4 分（满分 9 分）。';
+      let clinicalTip = '提示：抗 SSA（Ro）阳性（3分）与唇腺活检阳性（3分）为两大高权重项；若服用抗胆碱能药物，应在停药足够时间后再评估泪液和唾液试验。';
+
+      if (activeExclusions.length > 0) {
+        status = 'ineligible'; badge = '存在排除标准';
+        headline = '不符合原发性干燥综合征分类标准（存在排除情况）';
+        detail = `已勾选排除项：${activeExclusions.map(e => e.label).join('、')}。依据 2016 ACR/EULAR 标准，存在上述疾病/病史时不能归类为原发性干燥综合征（当前客观试算 ${totalScore} 分）。`;
+        clinicalTip = '请优先针对已勾选的排除病因（如 IgG4 相关性疾病、结节病、丙肝或放疗后唾液腺损伤等）进行专科诊治与鉴别。';
+      } else if (s.inclusionMet === false) {
+        status = 'ineligible'; badge = '未达入组前提';
+        headline = '暂不适用 2016 ACR/EULAR 干燥综合征分类标准';
+        detail = '患者既无眼干/口干主观症状，也无怀疑 pSS 所致的 ESSDAI 系统受累表现，暂不符合入组条件。';
+        clinicalTip = '对无症状但偶发抗 SSA 抗体阳性者，建议定期随访口眼症状及系统表现（尤其育龄期女性需关注妊娠期新生儿狼疮风险）。';
+      } else if (s.inclusionMet === null) {
+        status = 'incomplete'; badge = '待确认入组';
+        headline = totalScore >= 4 ? `客观指标试算 ${totalScore} 分，请先确认入组条件` : `待确认入组条件（当前试算 ${totalScore} 分）`;
+        detail = '请先在左侧「入组前提条件」选择「是」或「否」，并核对排除标准。';
+      } else if (totalScore >= 4) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2016 ACR/EULAR 原发性干燥综合征分类标准';
+        detail = `入组条件满足且无排除情况，客观加权总分 ${totalScore} / 9 分（达到 ≥ 4 分阈值），可分类/诊断为原发性干燥综合征（pSS）。`;
+        clinicalTip = '确诊后建议进一步采用 ESSDAI 与 ESSPRI 评估系统与主观活动度（可通过顶部「量表入口」跳转），并定期随访肺部、肾小管及淋巴瘤风险。';
+      } else {
+        status = checkedItems.length === 0 ? 'incomplete' : 'negative';
+        badge = checkedItems.length === 0 ? '待勾选客观项' : '暂未达标';
+        headline = checkedItems.length === 0 ? '请勾选患者符合的 5 项客观评估指标' : '暂不符合 2016 ACR/EULAR 原发性干燥综合征分类标准';
+        detail = `入组条件满足且无排除情况，当前客观总分 ${totalScore} / 9 分，距 ≥ 4 分阈值尚差 ${4 - totalScore} 分。`;
+        clinicalTip = '若仅抗 SSA 阴性或单项眼/口干试验阳性（未达 4 分）而临床高度怀疑，可考虑完善唇腺活检（+3 分）及眼科眼表染色评分（OSS）以明确诊断。';
+      }
+
+      return { totalScore, maxScore: 9, threshold: 4, activeExclusions, checkedItems, status, badge, headline, detail, clinicalTip };
+    }
+
+    // =========================================================================
+    // 6. Copyable EMR Summary Generator (All 5 Diseases)
+    // =========================================================================
     function buildSummaryText() {
       const today = new Date().toISOString().slice(0, 10);
-      if (state.raVersion === '2010') {
-        const res = evaluateRA2010();
-        const d = state.ra2010;
-        const p1 = d.hasSynovitis === true ? '是' : d.hasSynovitis === false ? '否' : '未确认';
-        const p2 = d.noBetterExplanation === true ? '是' : d.noBetterExplanation === false ? '否' : '未确认';
+      if (state.activeDisease === 'ra') {
+        if (state.raVersion === '2010') {
+          const r = evaluateRA2010();
+          const d = state.ra2010;
+          const yn = v => v === true ? '是' : v === false ? '否' : '未确认';
+          const lines = [
+            '【类风湿关节炎（RA）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2010 ACR/EULAR 类风湿关节炎分类标准',
+            `前提条件：明确临床滑膜炎（${yn(d.hasSynovitis)}）；除外其他疾病解释（${yn(d.noBetterExplanation)}）`
+          ];
+          if (d.typicalErosion) lines.push('影像学豁免：存在典型 RA 骨侵蚀改变（是）');
+          lines.push('得分明细：');
+          r.breakdown.forEach(b => lines.push(`- ${b.domain.code}. ${b.domain.title}：${b.option ? `${b.option.label}（${b.score}分）` : '未选择'}`));
+          lines.push(`总分：${r.totalScore} / 10 分（判定阈值 ≥ 6 分）`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else {
+          const r = evaluateRA1987();
+          return [
+            '【类风湿关节炎（RA）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：1987 ACR 类风湿关节炎分类标准',
+            `满足条目：${r.count} / 7 项（判定阈值 ≥ 4 项）`,
+            r.checkedItems.length ? '已满足项：\n' + r.checkedItems.map(i => `- ${i.index}. ${i.title}${i.requireDuration ? '（≥6周）' : ''}`).join('\n') : '已满足项：无',
+            `评估结论：${r.headline}`
+          ].join('\n');
+        }
+      }
+
+      if (state.activeDisease === 'sle') {
+        const r = evaluateSLE();
+        const ana = state.sle.anaPositive === true ? '是（≥1:80）' : state.sle.anaPositive === false ? '否（阴性）' : '未确认';
         const lines = [
-          '【类风湿关节炎（RA）分类标准评估】',
+          '【系统性红斑狼疮（SLE）分类标准评估】',
           `评估日期：${today}`,
-          '依据标准：2010 ACR/EULAR 类风湿关节炎分类标准',
-          `前提条件：明确临床滑膜炎（${p1}）；除外其他疾病解释（${p2}）`
+          '依据标准：2019 EULAR/ACR 系统性红斑狼疮分类标准',
+          `入组前提：ANA ≥ 1:80（${ana}）`,
+          '各域得分明细（域内取最高分）：'
         ];
-        if (d.typicalErosion) lines.push('影像学豁免：存在典型 RA 骨侵蚀改变（是）');
-        lines.push('得分明细：');
-        res.breakdown.forEach(b => {
-          lines.push(`- ${b.domain.code}. ${b.domain.title}：${b.option ? `${b.option.label}（${b.score}分）` : '未选择'}`);
-        });
-        lines.push(`总分：${res.totalScore} / 10 分（判定阈值 ≥ 6 分）`);
-        lines.push(`评估结论：${res.headline}`);
-        return lines.join('\n');
-      } else {
-        const res = evaluateRA1987();
-        const lines = [
-          '【类风湿关节炎（RA）分类标准评估】',
-          `评估日期：${today}`,
-          '依据标准：1987 ACR 类风湿关节炎分类标准',
-          `满足条目：${res.count} / 7 项（判定阈值 ≥ 4 项）`
-        ];
-        if (res.checkedItems.length) {
-          lines.push('已满足项：');
-          res.checkedItems.forEach(it => {
-            lines.push(`- ${it.index}. ${it.title}${it.requireDuration ? '（持续 ≥ 6 周）' : ''}`);
+        const scored = r.domainResults.filter(x => x.selected.length > 0);
+        if (scored.length) {
+          scored.forEach(x => {
+            const names = x.selected.map(i => `${i.label}(${i.score}分)`).join('、');
+            lines.push(`- ${x.domain.title}：计 ${x.score} 分（勾选：${names}）`);
           });
         } else {
-          lines.push('已满足项：无');
+          lines.push('- 暂未勾选阳性域');
         }
-        lines.push(`评估结论：${res.headline}`);
+        lines.push(`总分：${r.totalScore} 分（临床域 ${r.clinicalScore} 分 + 免疫域 ${r.immunoScore} 分；阈值 ≥ 10 分且 ≥ 1 项临床条目）`);
+        lines.push(`评估结论：${r.headline}`);
         return lines.join('\n');
       }
+
+      if (state.activeDisease === 'spa') {
+        if (state.spaVersion === 'asas2009') {
+          const r = evaluateSpaAsas();
+          const a = state.spaAsas;
+          const yn = v => v === true ? '是' : v === false ? '否' : '未确认';
+          return [
+            '【中轴型脊柱关节炎（axSpA）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2009 ASAS 中轴型 SpA 分类标准',
+            `入组前提：慢性腰背痛 ≥ 3 个月（${yn(a.chronicBackPain)}）；起病年龄 < 45 岁（${yn(a.ageUnder45)}）`,
+            `核心分支指标：影像学骶髂关节炎（${a.sacroiliitis ? '阳性' : '阴性/未做'}）；HLA-B27（${a.hlaB27 ? '阳性' : '阴性/未做'}）`,
+            `其他 SpA 特征（${r.otherCount} 项）：${r.checkedFeatures.length ? r.checkedFeatures.map(f => f.label).join('、') : '无'}`,
+            `分支判定：影像学分支（${r.imagingArmMet ? '满足' : '未满足'}）；临床分支（${r.clinicalArmMet ? '满足' : '未满足'}）`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        } else {
+          const r = evaluateSpaNy();
+          const rad = r.radio === true ? '满足（双侧≥II级或单侧III-IV级）' : r.radio === false ? '未满足' : '未确认';
+          return [
+            '【强直性脊柱炎（AS）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：1984 修订纽约标准',
+            `放射学标准：${rad}`,
+            `临床标准（${r.cCount} / 3 项）：${r.checkedClinical.length ? r.checkedClinical.map(c => c.title).join('、') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        }
+      }
+
+      if (state.activeDisease === 'gout') {
+        const r = evaluateGout();
+        const g = state.gout;
+        const yn = v => v === true ? '是' : v === false ? '否' : '未确认';
+        const lines = [
+          '【痛风（Gout）分类标准评估】',
+          `评估日期：${today}`,
+          '依据标准：2015 ACR/EULAR 痛风分类标准',
+          `入组前提：外周关节/滑囊肿痛发作 ≥ 1 次（${yn(g.entryMet)}）`,
+          `充分标准：滑液/痛风石证实 MSU 结晶（${g.msuProven ? '是' : '否/未检'}）`
+        ];
+        if (!g.msuProven) {
+          lines.push('得分明细：');
+          r.breakdown.forEach(b => lines.push(`- ${b.label}：${b.detail}（${b.score > 0 ? '+' : ''}${b.score}分）`));
+          lines.push(`总分：${r.totalScore} / 23 分（判定阈值 ≥ 8 分）`);
+        }
+        lines.push(`评估结论：${r.headline}`);
+        return lines.join('\n');
+      }
+
+      if (state.activeDisease === 'ss') {
+        const r = evaluateSS();
+        const inc = state.ss.inclusionMet === true ? '是' : state.ss.inclusionMet === false ? '否' : '未确认';
+        return [
+          '【原发性干燥综合征（pSS）分类标准评估】',
+          `评估日期：${today}`,
+          '依据标准：2016 ACR/EULAR 原发性干燥综合征分类标准',
+          `入组前提（口干/眼干或 ESSDAI 系统表现）：${inc}`,
+          `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
+          `阳性客观条目（${r.totalScore} / 9 分，阈值 ≥ 4 分）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.title}(+${i.score}分)`).join('、') : '无'}`,
+          `评估结论：${r.headline}`
+        ].join('\n');
+      }
+
+      return '';
     }
 
     // =========================================================================
-    // Rendering
+    // 7. Reusable UI Snippets
     // =========================================================================
-    function renderDiseaseTabs() {
-      const el = document.getElementById('disease-tabs');
-      el.innerHTML = DISEASES.map(d => {
-        const active = state.activeDisease === d.id;
+    const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    const COPY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+
+    function renderPrereqRow(action, field, title, desc, val) {
+      return `
+        <div class="prereq-row">
+          <div>
+            <div class="prereq-title">${title}</div>
+            <div class="prereq-desc">${desc}</div>
+          </div>
+          <div class="yn-group" role="group" aria-label="${title}">
+            <button type="button" data-action="${action}" data-field="${field}" data-val="true" class="yn-btn ${val === true ? 'yes-on' : ''}">是</button>
+            <button type="button" data-action="${action}" data-field="${field}" data-val="false" class="yn-btn ${val === false ? 'no-on' : ''}">否</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuickBar() {
+      return `
+        <div class="quick-bar">
+          <span class="quick-label">快捷操作：</span>
+          <button type="button" data-action="demo-positive" class="chip-btn">填入典型阳性病例</button>
+          <button type="button" data-action="demo-borderline" class="chip-btn">填入临界未达标病例</button>
+          <button type="button" data-action="reset-current" class="chip-btn">清空重置</button>
+        </div>
+      `;
+    }
+
+    function renderRadioCard(action, domain, opt, selectedId) {
+      const sel = selectedId === opt.id;
+      const isNeg = opt.score < 0;
+      const ptsLabel = `${opt.score > 0 ? '+' : ''}${opt.score} 分`;
+      return `
+        <button
+          type="button"
+          role="radio"
+          aria-checked="${sel}"
+          data-action="${action}"
+          data-domain="${domain}"
+          data-opt="${opt.id}"
+          data-selected="${sel}"
+          class="opt-card"
+        >
+          <div class="opt-left">
+            <span class="radio-dot">${sel ? '<span class="radio-dot-inner"></span>' : ''}</span>
+            <div>
+              <div class="opt-label">${opt.label}</div>
+              ${opt.desc ? `<div class="opt-desc">${opt.desc}</div>` : ''}
+            </div>
+          </div>
+          <span class="opt-pts tabular ${isNeg ? 'neg' : ''}">${ptsLabel}</span>
+        </button>
+      `;
+    }
+
+    function renderCheckCard(action, itemId, label, desc, checked, rightBadgeHtml = '', extraClass = '') {
+      return `
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked="${checked}"
+          data-action="${action}"
+          data-item="${itemId}"
+          data-selected="${checked}"
+          class="opt-card ${extraClass}"
+        >
+          <div class="opt-left">
+            <span class="check-box">${checked ? CHECK_SVG : ''}</span>
+            <div>
+              <div class="opt-label">${label}</div>
+              ${desc ? `<div class="opt-desc">${desc}</div>` : ''}
+            </div>
+          </div>
+          ${rightBadgeHtml}
+        </button>
+      `;
+    }
+
+    function renderMeter(label, value, max, unit, threshold, status, minVal = 0) {
+      const range = max - minVal;
+      const clamped = Math.max(minVal, Math.min(max, value));
+      const pct = Math.round(((clamped - minVal) / range) * 100);
+      const markerPct = (((threshold - minVal) / range) * 100).toFixed(1);
+      return `
+        <div class="meter-wrap">
+          <div class="meter-head">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:600;">${label}</span>
+            <div class="tabular">
+              <span class="meter-big c-${status}">${value}</span>
+              <span style="font-size:13px;color:var(--muted);"> / ${max} ${unit}</span>
+            </div>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill c-${status}" style="width:${pct}%;"></div>
+            <div class="meter-marker" style="left:${markerPct}%;" title="判定阈值：${threshold} ${unit}"></div>
+          </div>
+          <div class="meter-scale tabular">
+            <span>${minVal} ${unit}</span>
+            <strong style="color:var(--ink);">≥ ${threshold} ${unit}阈值</strong>
+            <span>${max} ${unit}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummaryShell(res, topRightText, meterHtml, breakdownHtml) {
+      return `
+        <aside id="verdict-panel" class="summary-aside">
+          <div class="card">
+            <div class="verdict-box status-${res.status}">
+              <div class="verdict-top">
+                <span class="verdict-badge">${res.badge}</span>
+                <span class="tabular" style="font-size:12px;color:var(--muted);">${topRightText}</span>
+              </div>
+              <div class="verdict-title">${res.headline}</div>
+              <p class="verdict-desc">${res.detail}</p>
+            </div>
+            ${meterHtml}
+            ${breakdownHtml}
+            <div class="tip-box"><strong>临床提示：</strong>${res.clinicalTip}</div>
+            <button type="button" data-action="copy-summary" class="action-btn">
+              ${COPY_SVG}
+              复制规范化病历评估摘要
+            </button>
+          </div>
+        </aside>
+      `;
+    }
+
+    // =========================================================================
+    // 8. Disease Workspaces
+    // =========================================================================
+
+    // --- RA ---
+    function renderRAWorkspace() {
+      const formHtml = state.raVersion === '2010' ? (() => {
+        const d = state.ra2010;
+        const autoId = matchJointOptionFromCounts(d.largeJointCount, d.smallJointCount);
+        const autoOpt = RA_2010_DOMAINS[0].options.find(o => o.id === autoId);
+
+        const domainsHtml = RA_2010_DOMAINS.map(domain => {
+          const selId = d.selections[domain.id];
+          const selOpt = domain.options.find(o => o.id === selId);
+          const helperHtml = domain.hasJointHelper ? `
+            <div>
+              <button type="button" data-action="toggle-joint-helper" class="helper-toggle">
+                <span>${d.showJointHelper ? '▾ 收起关节计数辅助器' : '▸ 展开关节计数辅助器（输入大小关节数自动匹配档位）'}</span>
+              </button>
+              ${d.showJointHelper ? `
+                <div class="helper-box">
+                  <div class="helper-grid">
+                    <div class="stepper-card">
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">中大关节数（0–10）</div>
+                        <div style="font-size:12px;color:var(--muted);">肩、肘、髋、膝、踝</div>
+                      </div>
+                      <div class="stepper-controls">
+                        <button type="button" data-action="joint-step" data-kind="large" data-delta="-1" class="step-btn" aria-label="减少中大关节数">−</button>
+                        <span class="step-val tabular">${d.largeJointCount}</span>
+                        <button type="button" data-action="joint-step" data-kind="large" data-delta="1" class="step-btn" aria-label="增加中大关节数">+</button>
+                      </div>
+                    </div>
+                    <div class="stepper-card">
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">小关节数（0–30）</div>
+                        <div style="font-size:12px;color:var(--muted);">MCP、PIP、MTP2–5、拇指IP、腕</div>
+                      </div>
+                      <div class="stepper-controls">
+                        <button type="button" data-action="joint-step" data-kind="small" data-delta="-1" class="step-btn" aria-label="减少小关节数">−</button>
+                        <span class="step-val tabular">${d.smallJointCount}</span>
+                        <button type="button" data-action="joint-step" data-kind="small" data-delta="1" class="step-btn" aria-label="增加小关节数">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="helper-meta">
+                    <span>合计 <strong class="tabular" style="color:var(--ink);">${d.largeJointCount + d.smallJointCount}</strong> 个受累关节 ${autoOpt ? `→ 已自动匹配：<strong style="color:var(--primary);">${autoOpt.label}（${autoOpt.score} 分）</strong>` : '→ 请增加关节数'}</span>
+                    <span>排除：DIP、第1腕掌、第1跖趾关节</span>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : '';
+
+          return `
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">${domain.code}</span>
+                    <h3 class="card-title">${domain.title}</h3>
+                  </div>
+                  <p class="card-sub">${domain.subtitle}</p>
+                </div>
+                <span class="score-pill tabular ${selOpt ? 'active' : ''}">
+                  ${selOpt ? `${selOpt.score} / ${domain.maxScore} 分` : `最高 ${domain.maxScore} 分`}
+                </span>
+              </div>
+              ${helperHtml}
+              <div class="option-list" role="radiogroup" aria-label="${domain.title}">
+                ${domain.options.map(opt => renderRadioCard('ra2010-select', domain.id, opt, selId)).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+
         return `
-          <button
-            type="button"
-            role="tab"
-            id="tab-${d.id}"
-            aria-selected="${active}"
-            data-disease-tab="${d.id}"
-            class="disease-tab"
-          >
-            <span>${d.name}</span>
-            <span class="tab-short">${d.short}</span>
-            <span class="tab-pill ${d.ready ? 'ready' : ''}">${d.badge}</span>
-          </button>
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">入组前提条件（必选筛查）</h3>
+                  <p class="card-sub">需同时满足以下 2 项前提，方可应用 2010 ACR/EULAR 积分系统</p>
+                </div>
+                <span class="score-pill">前置核查</span>
+              </div>
+              <div class="stack" style="gap:10px;">
+                ${renderPrereqRow('ra2010-prereq', 'hasSynovitis', '1. 至少有 1 个关节存在明确临床滑膜炎（关节肿胀）', '由临床体格检查确认的关节滑膜肿胀（非单纯骨性膨大或无肿胀的关节痛）', d.hasSynovitis)}
+                ${renderPrereqRow('ra2010-prereq', 'noBetterExplanation', '2. 该滑膜炎不能用其他疾病更好地解释', '已除外痛风、系统性红斑狼疮、银屑病关节炎、感染性关节炎等更符合的诊断', d.noBetterExplanation)}
+                <label class="override-box ${d.typicalErosion ? 'checked' : ''}">
+                  <input data-toggle-box="ra2010-erosion" type="checkbox" ${d.typicalErosion ? 'checked' : ''} />
+                  <span class="override-text">
+                    <strong>影像学典型骨侵蚀豁免（可选）：</strong>
+                    若患者已有典型的 RA 骨侵蚀影像学表现（EULAR 定义：至少 3 个独立关节存在明确皮质骨破坏），可直接归类为 RA，不受 6 分积分限制。
+                  </span>
+                </label>
+              </div>
+            </section>
+            ${domainsHtml}
+          </div>
         `;
-      }).join('');
+      })() : `
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">1987 ACR 分类标准（7 项条目核对）</h3>
+              <p class="card-sub">满足任意 ≥ 4 项即可归类为 RA；注意第 1–4 项临床表现必须持续至少 6 周</p>
+            </div>
+            <span class="score-pill active tabular">阈值 ≥ 4 / 7 项</span>
+          </div>
+          <div class="option-list">
+            ${RA_1987_ITEMS.map(it => renderCheckCard(
+              'ra1987-toggle',
+              it.id,
+              `${it.index}. ${it.title}${it.requireDuration ? '<span class="warn-tag">须持续 ≥ 6 周</span>' : ''}`,
+              it.desc,
+              !!state.ra1987.checked[it.id]
+            )).join('')}
+          </div>
+        </section>
+      `;
+
+      const summaryHtml = state.raVersion === '2010' ? (() => {
+        const res = evaluateRA2010();
+        const meter = renderMeter('当前累计积分', res.totalScore, 10, '分', 6, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">各维度得分明细</div>
+            ${res.breakdown.map(b => `
+              <div class="breakdown-row">
+                <div>
+                  <div style="font-weight:600;">${b.domain.code}. ${b.domain.title}</div>
+                  <div class="breakdown-sub">${b.option ? b.option.label : '未选择'}</div>
+                </div>
+                <span class="breakdown-pts tabular" style="color:${b.option ? 'var(--ink)' : 'var(--faint)'};">${b.option ? `+${b.score}` : '—'}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return renderSummaryShell(res, '阈值 ≥ 6 分', meter, breakdown);
+      })() : (() => {
+        const res = evaluateRA1987();
+        const meter = renderMeter('已满足条目数', res.count, 7, '项', 4, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选条目汇总</div>
+            ${res.checkedItems.length
+              ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span></div>`).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>'}
+          </div>
+        `;
+        return renderSummaryShell(res, '阈值 ≥ 4 项', meter, breakdown);
+      })();
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">类风湿关节炎（Rheumatoid Arthritis, RA）</h2>
+            <p class="subbar-desc">支持国际现行 2010 ACR/EULAR 积分标准与经典 1987 ACR 条目标准切换对照</p>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="RA 标准版本切换">
+            <button type="button" role="tab" aria-selected="${state.raVersion === '2010'}" data-action="ra-version" data-val="2010" class="seg-btn">2010 ACR/EULAR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${state.raVersion === '1987'}" data-action="ra-version" data-val="1987" class="seg-btn">1987 ACR 标准</button>
+          </div>
+        </div>
+        ${renderQuickBar()}
+        <div class="workspace">
+          <div>${formHtml}</div>
+          ${summaryHtml}
+        </div>
+      `;
     }
 
+    // --- SLE (2019 EULAR/ACR) ---
+    function renderSLEWorkspace() {
+      const res = evaluateSLE();
+      const renderDomainCard = (domRes) => {
+        const { domain, selected, score } = domRes;
+        const multiNote = selected.length > 1 ? `已选 ${selected.length} 项 · 域内取最高` : '';
+        return `
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-row">
+                  <span class="domain-badge">${domain.code}</span>
+                  <h3 class="card-title">${domain.title}</h3>
+                  ${multiNote ? `<span class="info-tag">${multiNote}</span>` : ''}
+                </div>
+                <p class="card-sub">域内仅计最高分（不重复累加），既往或目前出现且无更合理解释即可勾选</p>
+              </div>
+              <span class="score-pill tabular ${score > 0 ? 'active' : ''}">
+                ${score > 0 ? `+${score} 分` : `最高 ${domain.maxScore} 分`}
+              </span>
+            </div>
+            <div class="option-list">
+              ${domain.items.map(it => renderCheckCard(
+                'sle-toggle',
+                it.id,
+                it.label,
+                it.desc,
+                !!state.sle.checked[it.id],
+                `<span class="opt-pts tabular">+${it.score} 分</span>`
+              )).join('')}
+            </div>
+          </section>
+        `;
+      };
+
+      const clinicalDomCards = res.domainResults.filter(r => r.domain.group === 'clinical').map(renderDomainCard).join('');
+      const immunoDomCards = res.domainResults.filter(r => r.domain.group === 'immunology').map(renderDomainCard).join('');
+
+      const meter = renderMeter('当前总积分（临床 + 免疫）', res.totalScore, 20, '分', 10, res.status);
+      const scoredDomains = res.domainResults.filter(r => r.selected.length > 0);
+      const breakdown = `
+        <div class="breakdown">
+          <div class="breakdown-title">分域计分汇总（临床 ${res.clinicalScore} 分 · 免疫 ${res.immunoScore} 分）</div>
+          ${scoredDomains.length ? scoredDomains.map(r => `
+            <div class="breakdown-row">
+              <div>
+                <div style="font-weight:600;">${r.domain.title}</div>
+                <div class="breakdown-sub">${r.maxItem.label}${r.selected.length > 1 ? `（等 ${r.selected.length} 项，取最高）` : ''}</div>
+              </div>
+              <span class="breakdown-pts tabular">+${r.score}</span>
+            </div>
+          `).join('') : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何临床或免疫学条目</div>'}
+        </div>
+      `;
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">系统性红斑狼疮（SLE · 2019 EULAR/ACR 分类标准）</h2>
+            <p class="subbar-desc">强制入组条件：ANA ≥ 1:80；临床 + 免疫 10 大域（每域取最高分）总分 ≥ 10 分且至少含 1 项临床条目</p>
+          </div>
+          <span class="score-pill active tabular">阈值 ≥ 10 分</span>
+        </div>
+        ${renderQuickBar()}
+        <div class="workspace">
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">入组前提条件（Entry Criterion）</h3>
+                  <p class="card-sub">若 ANA 从未阳性（< 1:80），则不能使用 2019 EULAR/ACR 标准归类为 SLE</p>
+                </div>
+                <span class="score-pill">强制入组</span>
+              </div>
+              ${renderPrereqRow('sle-ana', 'anaPositive', '既往或目前抗核抗体 ANA ≥ 1:80（HEp-2 细胞或等效检测阳性）', '不必与临床症状同时出现，病史中任何一次阳性即满足入组前提', state.sle.anaPositive)}
+            </section>
+
+            <div class="section-group-label">临床域（7 个维度 · 至少满足 1 项）</div>
+            ${clinicalDomCards}
+
+            <div class="section-group-label">免疫学域（3 个维度）</div>
+            ${immunoDomCards}
+          </div>
+          ${renderSummaryShell(res, 'ANA+ 且 ≥10 分', meter, breakdown)}
+        </div>
+      `;
+    }
+
+    // --- SpA / AS ---
+    function renderSpAWorkspace() {
+      const formHtml = state.spaVersion === 'asas2009' ? (() => {
+        const a = state.spaAsas;
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">入组前提条件（必选筛查）</h3>
+                  <p class="card-sub">须同时满足慢性腰背痛 ≥ 3 个月且起病年龄 < 45 岁，方可应用 2009 ASAS 中轴型 SpA 标准</p>
+                </div>
+                <span class="score-pill">前置核查</span>
+              </div>
+              <div class="stack" style="gap:10px;">
+                ${renderPrereqRow('spa-prereq', 'chronicBackPain', '1. 慢性腰背痛持续 ≥ 3 个月', '以中轴下腰背痛为主诉，病程已持续满 3 个月或以上', a.chronicBackPain)}
+                ${renderPrereqRow('spa-prereq', 'ageUnder45', '2. 症状起病年龄 < 45 岁', '首次出现相关慢性腰背痛时的年龄小于 45 岁', a.ageUnder45)}
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">分支</span>
+                    <h3 class="card-title">核心分支指标（影像学与 HLA-B27）</h3>
+                  </div>
+                  <p class="card-sub">影像学分支：骶髂关节炎 + ≥1 项 SpA 特征（含 HLA-B27）；临床分支：HLA-B27 阳性 + ≥2 项其他 SpA 特征</p>
+                </div>
+              </div>
+              <div class="option-list">
+                ${renderCheckCard(
+                  'spa-core',
+                  'sacroiliitis',
+                  '影像学证实骶髂关节炎',
+                  'MRI 显示活动性（急性）骶髂关节炎症（骨髓水肿），或 X 线符合 1984 修订纽约标准（双侧 ≥ II 级或单侧 III–IV 级）',
+                  a.sacroiliitis,
+                  '<span class="opt-pts">影像分支入口</span>'
+                )}
+                ${renderCheckCard(
+                  'spa-core',
+                  'hlaB27',
+                  'HLA-B27 阳性',
+                  '同时作为临床分支入口（须另伴 ≥2 项其他 SpA 特征），在影像学分支中亦可直接计为 1 项 SpA 特征',
+                  a.hlaB27,
+                  '<span class="opt-pts">临床分支入口</span>'
+                )}
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">特征</span>
+                    <h3 class="card-title">其他 SpA 特征清单（10 项）</h3>
+                  </div>
+                  <p class="card-sub">勾选患者既往或目前存在的 SpA 临床与实验室特征</p>
+                </div>
+                <span class="score-pill active tabular">已选 ${SPA_ASAS_FEATURES.filter(f => !!a.features[f.id]).length} / 10 项</span>
+              </div>
+              <div class="option-list">
+                ${SPA_ASAS_FEATURES.map(f => renderCheckCard('spa-feature', f.id, f.label, f.desc, !!a.features[f.id])).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      })() : `
+        <div class="stack">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">放射学标准（必需项）</h3>
+                <p class="card-sub">1984 修订纽约标准确诊明确 AS 必须具备典型 X 线骶髂关节炎表现</p>
+              </div>
+              <span class="score-pill">影像核查</span>
+            </div>
+            ${renderPrereqRow('spany-radio', 'radiographic', 'X 线证实骶髂关节炎：双侧 ≥ II 级 或 单侧 III–IV 级', '依据骨盆正位 X 线或骶髂关节 CT 分级标准判定', state.spaNy.radiographic)}
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">临床标准（3 项 · 明确 AS 需满足 ≥ 1 项）</h3>
+                <p class="card-sub">满足放射学标准 + 至少 1 项临床标准即可诊断为明确强直性脊柱炎（AS）</p>
+              </div>
+              <span class="score-pill active tabular">已选 ${SPA_NY_CLINICAL.filter(c => !!state.spaNy.clinical[c.id]).length} / 3 项</span>
+            </div>
+            <div class="option-list">
+              ${SPA_NY_CLINICAL.map(c => renderCheckCard('spany-clinical', c.id, `${c.index}. ${c.title}`, c.desc, !!state.spaNy.clinical[c.id])).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      const summaryHtml = state.spaVersion === 'asas2009' ? (() => {
+        const res = evaluateSpaAsas();
+        const armsHtml = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.imagingArmMet ? 'met' : ''}">
+              <div class="arm-title">影像学分支 ${res.imagingArmMet ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">骶髂关节炎（${state.spaAsas.sacroiliitis ? '有' : '无'}）+ SpA 特征 ${res.totalWithHla}/1 项</div>
+            </div>
+            <div class="arm-card ${res.clinicalArmMet ? 'met' : ''}">
+              <div class="arm-title">临床分支 ${res.clinicalArmMet ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">HLA-B27（${state.spaAsas.hlaB27 ? '+' : '-'}）+ 其他特征 ${res.otherCount}/2 项</div>
+            </div>
+          </div>
+        `;
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选 SpA 特征（其他 ${res.otherCount} 项）</div>
+            ${res.checkedFeatures.length
+              ? res.checkedFeatures.map(f => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${f.label}</span></div>`).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选其他 SpA 特征</div>'}
+          </div>
+        `;
+        return renderSummaryShell(res, '任一分支达标', armsHtml, breakdown);
+      })() : (() => {
+        const res = evaluateSpaNy();
+        const meter = renderMeter('已满足临床标准', res.cCount, 3, '项', 1, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">核对明细</div>
+            <div class="breakdown-row">
+              <span style="font-weight:600;">放射学骶髂关节炎</span>
+              <span class="breakdown-pts">${res.radio === true ? '✓ 满足' : res.radio === false ? '✕ 未满足' : '未确认'}</span>
+            </div>
+            ${res.checkedClinical.map(c => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${c.index}. ${c.title}</span></div>`).join('')}
+          </div>
+        `;
+        return renderSummaryShell(res, '影像 + ≥1 临床', meter, breakdown);
+      })();
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">脊柱关节炎 / 强直性脊柱炎（SpA / AS）</h2>
+            <p class="subbar-desc">支持早期识别的 2009 ASAS 中轴型 SpA 双分支标准，以及经典 1984 修订纽约标准</p>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="SpA 标准版本切换">
+            <button type="button" role="tab" aria-selected="${state.spaVersion === 'asas2009'}" data-action="spa-version" data-val="asas2009" class="seg-btn">2009 ASAS（推荐）</button>
+            <button type="button" role="tab" aria-selected="${state.spaVersion === 'ny1984'}" data-action="spa-version" data-val="ny1984" class="seg-btn">1984 修订纽约标准</button>
+          </div>
+        </div>
+        ${renderQuickBar()}
+        <div class="workspace">
+          <div>${formHtml}</div>
+          ${summaryHtml}
+        </div>
+      `;
+    }
+
+    // --- Gout (2015 ACR/EULAR) ---
+    function renderGoutWorkspace() {
+      const g = state.gout;
+      const res = evaluateGout();
+      const charCount = GOUT_CHAR_ITEMS.filter(c => !!g.chars[c.id]).length;
+
+      const renderGoutSection = (code, title, sub, maxTxt, opts, field) => {
+        const cur = opts.find(o => o.id === g[field]);
+        const pillCls = cur ? (cur.score < 0 ? 'negative' : 'active') : '';
+        return `
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-row">
+                  <span class="domain-badge">${code}</span>
+                  <h3 class="card-title">${title}</h3>
+                </div>
+                <p class="card-sub">${sub}</p>
+              </div>
+              <span class="score-pill tabular ${pillCls}">
+                ${cur ? `${cur.score > 0 ? '+' : ''}${cur.score} 分` : maxTxt}
+              </span>
+            </div>
+            <div class="option-list" role="radiogroup" aria-label="${title}">
+              ${opts.map(o => renderRadioCard('gout-radio', field, o, g[field])).join('')}
+            </div>
+          </section>
+        `;
+      };
+
+      const meter = renderMeter('当前累计积分（满分 23 分）', res.totalScore, 23, '分', 8, res.status, -6);
+      const breakdown = `
+        <div class="breakdown">
+          <div class="breakdown-title">各维度得分明细</div>
+          ${res.breakdown.map(b => `
+            <div class="breakdown-row">
+              <div>
+                <div style="font-weight:600;">${b.label}</div>
+                <div class="breakdown-sub">${b.detail}</div>
+              </div>
+              <span class="breakdown-pts tabular" style="color:${b.score < 0 ? 'var(--error)' : (b.answered ? 'var(--ink)' : 'var(--faint)')};">
+                ${b.answered ? `${b.score > 0 ? '+' : ''}${b.score}` : '—'}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">痛风（Gout · 2015 ACR/EULAR 分类标准）</h2>
+            <p class="subbar-desc">外周关节/滑囊肿痛发作入组；证实 MSU 结晶直接归类，否则 8 维度累计积分 ≥ 8 分（含负分项）</p>
+          </div>
+          <span class="score-pill active tabular">阈值 ≥ 8 / 23 分</span>
+        </div>
+        ${renderQuickBar()}
+        <div class="workspace">
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">步骤 1 & 2 · 入组标准与充分标准</h3>
+                  <p class="card-sub">须有外周关节/滑囊肿痛发作史；若检出尿酸盐（MSU）结晶可直接归类</p>
+                </div>
+                <span class="score-pill">前置核查</span>
+              </div>
+              <div class="stack" style="gap:10px;">
+                ${renderPrereqRow('gout-entry', 'entryMet', '步骤 1（入组）：至少有 1 次外周关节或滑囊肿胀、疼痛或压痛发作', '排除单纯无症状高尿酸血症', g.entryMet)}
+                <label class="override-box ${g.msuProven ? 'checked' : ''}">
+                  <input data-toggle-box="gout-msu" type="checkbox" ${g.msuProven ? 'checked' : ''} />
+                  <span class="override-text">
+                    <strong>步骤 2（充分标准）：症状性关节/滑囊滑液或痛风石中证实存在尿酸盐（MSU）结晶</strong>
+                    — 勾选此项可直接归类为痛风，无需继续评分。
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <div class="section-group-label">临床表现维度</div>
+            ${renderGoutSection('C1', '受累关节 / 滑囊模式', '评估曾经或目前发作涉及的关节部位', '最高 2 分', GOUT_PATTERN_OPTS, 'pattern')}
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">C2</span>
+                    <h3 class="card-title">发作症状特征（多选计分）</h3>
+                  </div>
+                  <p class="card-sub">每满足 1 项得 1 分（0 项=0分，1 项=1分，2 项=2分，3 项=3分）</p>
+                </div>
+                <span class="score-pill tabular ${charCount > 0 ? 'active' : ''}">+${charCount} / 3 分</span>
+              </div>
+              <div class="option-list">
+                ${GOUT_CHAR_ITEMS.map(c => renderCheckCard('gout-char', c.id, c.label, c.desc, !!g.chars[c.id], '<span class="opt-pts tabular">+1 分</span>')).join('')}
+              </div>
+            </section>
+
+            ${renderGoutSection('C3', '发作时间特征', '典型发作须满足以下 ≥2 项：24h 内达峰、≤14 天完全缓解、间期完全无症状', '最高 2 分', GOUT_TIME_OPTS, 'timeCourse')}
+            ${renderGoutSection('C4', '临床痛风石证据', '体格检查所见的皮下白垩样/引流结节', '最高 4 分', GOUT_TOPHUS_OPTS, 'tophus')}
+
+            <div class="section-group-label">实验室检查维度（含负分项）</div>
+            ${renderGoutSection('L1', '血尿酸水平（SUA）', '应取发作间期且未服降尿酸药时的最高值（同时附 μmol/L 与 mg/dL 换算）', '-4 至 +4 分', GOUT_SUA_OPTS, 'sua')}
+            ${renderGoutSection('L2', '滑液 MSU 结晶检查', '仅在已抽液但偏振光镜检阴性时扣 2 分；未检查计 0 分', '-2 或 0 分', GOUT_SF_OPTS, 'synovialFluid')}
+
+            <div class="section-group-label">影像学检查维度</div>
+            ${renderGoutSection('I1', '尿酸盐沉积影像证据', '受累关节/滑囊超声双轨征或双能 CT（DECT）沉积证据', '最高 4 分', GOUT_IMG_DEPOSIT_OPTS, 'imgDeposit')}
+            ${renderGoutSection('I2', '痛风相关关节损伤影像', '手和/或足常规 X 线片见至少 1 处典型痛风性骨侵蚀', '最高 4 分', GOUT_IMG_EROSION_OPTS, 'imgErosion')}
+          </div>
+          ${renderSummaryShell(res, 'MSU+ 或 ≥ 8 分', meter, breakdown)}
+        </div>
+      `;
+    }
+
+    // --- pSS (2016 ACR/EULAR) ---
+    function renderSSWorkspace() {
+      const s = state.ss;
+      const res = evaluateSS();
+
+      const meter = renderMeter('客观指标加权积分', res.totalScore, 9, '分', 4, res.status);
+      const breakdown = `
+        <div class="breakdown">
+          <div class="breakdown-title">已勾选客观指标汇总</div>
+          ${res.checkedItems.length
+            ? res.checkedItems.map(it => `
+                <div class="breakdown-row">
+                  <span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span>
+                  <span class="breakdown-pts tabular">+${it.score}</span>
+                </div>
+              `).join('')
+            : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何客观条目</div>'}
+        </div>
+      `;
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">原发性干燥综合征（pSS · 2016 ACR/EULAR 分类标准）</h2>
+            <p class="subbar-desc">满足口干/眼干或 ESSDAI 系统表现入组，且除外 7 类继发/鉴别疾病后，5 项加权总分 ≥ 4 分归类</p>
+          </div>
+          <span class="score-pill active tabular">阈值 ≥ 4 / 9 分</span>
+        </div>
+        ${renderQuickBar()}
+        <div class="workspace">
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">前提 1 · 入组标准（Inclusion Criteria）</h3>
+                  <p class="card-sub">存在眼干/口干主观症状，或存在怀疑 pSS 所致的至少 1 项 ESSDAI 系统受累即可入组</p>
+                </div>
+                <span class="score-pill">前置核查</span>
+              </div>
+              ${renderPrereqRow('ss-inclusion', 'inclusionMet', '存在 ≥1 项眼干或口干症状，或存在 ≥1 个 ESSDAI 系统受累域', '例：每日眼干/口干持续 >3 个月、吞咽干食需饮水，或腮腺肿大、紫癜、肾小管酸中毒、ILD 等', s.inclusionMet)}
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">前提 2 · 排除标准核查（若存在以下任一项则排除 pSS）</h3>
+                  <p class="card-sub">默认均不存在；仅在患者明确存在下列情况时勾选</p>
+                </div>
+                <span class="score-pill tabular ${res.activeExclusions.length ? 'negative' : ''}">
+                  ${res.activeExclusions.length ? `已触发 ${res.activeExclusions.length} 项排除` : '无排除项'}
+                </span>
+              </div>
+              <div class="option-grid-2">
+                ${SS_EXCLUSIONS.map(ex => renderCheckCard('ss-exclusion', ex.id, ex.label, '', !!s.exclusions[ex.id], '', 'danger-opt')).join('')}
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">5 项加权客观评分条目（总分 ≥ 4 分达标）</h3>
+                  <p class="card-sub">逐项勾选患者经检查证实阳性的指标（唇腺活检与抗 SSA 各占 3 分）</p>
+                </div>
+                <span class="score-pill active tabular">${res.totalScore} / 9 分</span>
+              </div>
+              <div class="option-list">
+                ${SS_CRITERIA_ITEMS.map(it => renderCheckCard(
+                  'ss-item',
+                  it.id,
+                  `${it.index}. ${it.title}`,
+                  it.desc,
+                  !!s.checked[it.id],
+                  `<span class="opt-pts tabular">+${it.score} 分</span>`
+                )).join('')}
+              </div>
+            </section>
+          </div>
+          ${renderSummaryShell(res, '无排除且 ≥ 4 分', meter, breakdown)}
+        </div>
+      `;
+    }
+
+    // --- Planned Diseases ---
     function renderPlannedView(d) {
+      const readyList = DISEASES.filter(x => x.ready);
       return `
         <section class="card">
           <div class="card-head" style="margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--border);">
@@ -1540,7 +2899,7 @@
               <h2 class="subbar-title">${d.name}（${d.short}）</h2>
               <p class="subbar-desc">规划依据：${d.plannedStandard}</p>
             </div>
-            <button type="button" data-disease-tab="ra" class="chip-btn primary">返回类风湿关节炎（RA）</button>
+            <span class="score-pill">待扩展模块</span>
           </div>
           <div class="planned-grid">
             <div class="planned-box">
@@ -1554,370 +2913,71 @@
               </ul>
             </div>
           </div>
-        </section>
-      `;
-    }
-
-    function renderRA2010Form() {
-      const d = state.ra2010;
-      const autoId = matchJointOptionFromCounts(d.largeJointCount, d.smallJointCount);
-      const autoOpt = RA_2010_DOMAINS[0].options.find(o => o.id === autoId);
-
-      const prereqRow = (field, title, desc, val) => `
-        <div class="prereq-row">
-          <div>
-            <div class="prereq-title">${title}</div>
-            <div class="prereq-desc">${desc}</div>
-          </div>
-          <div class="yn-group" role="group" aria-label="${title}">
-            <button type="button" data-prereq="${field}" data-value="true" class="yn-btn ${val === true ? 'yes-on' : ''}">是</button>
-            <button type="button" data-prereq="${field}" data-value="false" class="yn-btn ${val === false ? 'no-on' : ''}">否</button>
-          </div>
-        </div>
-      `;
-
-      const domainsHtml = RA_2010_DOMAINS.map(domain => {
-        const selectedId = d.selections[domain.id];
-        const selectedOpt = domain.options.find(o => o.id === selectedId);
-
-        const helperHtml = domain.hasJointHelper ? `
-          <div>
-            <button type="button" id="btn-toggle-joint-helper" class="helper-toggle">
-              <span>${d.showJointHelper ? '▾ 收起关节计数辅助器' : '▸ 展开关节计数辅助器（输入大小关节数自动匹配档位）'}</span>
-            </button>
-            ${d.showJointHelper ? `
-              <div class="helper-box">
-                <div class="helper-grid">
-                  <div class="stepper-card">
-                    <div>
-                      <div style="font-size:13px;font-weight:600;">中大关节数（0–10）</div>
-                      <div style="font-size:12px;color:var(--muted);">肩、肘、髋、膝、踝</div>
-                    </div>
-                    <div class="stepper-controls">
-                      <button type="button" data-joint-step="large" data-delta="-1" class="step-btn" aria-label="减少中大关节数">−</button>
-                      <span class="step-val tabular">${d.largeJointCount}</span>
-                      <button type="button" data-joint-step="large" data-delta="1" class="step-btn" aria-label="增加中大关节数">+</button>
-                    </div>
-                  </div>
-                  <div class="stepper-card">
-                    <div>
-                      <div style="font-size:13px;font-weight:600;">小关节数（0–30）</div>
-                      <div style="font-size:12px;color:var(--muted);">MCP、PIP、MTP2–5、拇指IP、腕</div>
-                    </div>
-                    <div class="stepper-controls">
-                      <button type="button" data-joint-step="small" data-delta="-1" class="step-btn" aria-label="减少小关节数">−</button>
-                      <span class="step-val tabular">${d.smallJointCount}</span>
-                      <button type="button" data-joint-step="small" data-delta="1" class="step-btn" aria-label="增加小关节数">+</button>
-                    </div>
-                  </div>
-                </div>
-                <div class="helper-meta">
-                  <span>合计 <strong class="tabular" style="color:var(--ink);">${d.largeJointCount + d.smallJointCount}</strong> 个受累关节 ${autoOpt ? `→ 已自动匹配：<strong style="color:var(--primary);">${autoOpt.label}（${autoOpt.score} 分）</strong>` : '→ 请增加关节数'}</span>
-                  <span>排除：DIP、第1腕掌、第1跖趾关节</span>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        ` : '';
-
-        return `
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title-row">
-                  <span class="domain-badge">${domain.code}</span>
-                  <h3 class="card-title">${domain.title}</h3>
-                </div>
-                <p class="card-sub">${domain.subtitle}</p>
-              </div>
-              <span class="score-pill tabular ${selectedOpt ? 'active' : ''}">
-                ${selectedOpt ? `${selectedOpt.score} / ${domain.maxScore} 分` : `最高 ${domain.maxScore} 分`}
-              </span>
-            </div>
-
-            ${helperHtml}
-
-            <div class="option-list" role="radiogroup" aria-label="${domain.title}">
-              ${domain.options.map(opt => {
-                const sel = selectedId === opt.id;
-                return `
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked="${sel}"
-                    data-domain="${domain.id}"
-                    data-option="${opt.id}"
-                    data-selected="${sel}"
-                    class="opt-card"
-                  >
-                    <div class="opt-left">
-                      <span class="radio-dot">${sel ? '<span class="radio-dot-inner"></span>' : ''}</span>
-                      <div>
-                        <div class="opt-label">${opt.label}</div>
-                        <div class="opt-desc">${opt.desc}</div>
-                      </div>
-                    </div>
-                    <span class="opt-pts tabular">+${opt.score} 分</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        `;
-      }).join('');
-
-      return `
-        <div class="stack">
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">入组前提条件（必选筛查）</h3>
-                <p class="card-sub">需同时满足以下 2 项前提，方可应用 2010 ACR/EULAR 积分系统</p>
-              </div>
-              <span class="score-pill">前置核查</span>
-            </div>
-            <div class="stack" style="gap:10px;">
-              ${prereqRow('hasSynovitis', '1. 至少有 1 个关节存在明确临床滑膜炎（关节肿胀）', '由临床体格检查确认的关节滑膜肿胀（非单纯骨性膨大或无肿胀的关节痛）', d.hasSynovitis)}
-              ${prereqRow('noBetterExplanation', '2. 该滑膜炎不能用其他疾病更好地解释', '已除外痛风、系统性红斑狼疮、银屑病关节炎、感染性关节炎等更符合的诊断', d.noBetterExplanation)}
-              <label class="erosion-box">
-                <input id="chk-typical-erosion" type="checkbox" ${d.typicalErosion ? 'checked' : ''} />
-                <span class="erosion-text">
-                  <strong>影像学典型骨侵蚀豁免（可选）：</strong>
-                  若患者已有典型的 RA 骨侵蚀影像学表现（EULAR 定义：至少 3 个独立关节存在明确皮质骨破坏），可直接归类为 RA，不受 6 分积分限制。
-                </span>
-              </label>
-            </div>
-          </section>
-          ${domainsHtml}
-        </div>
-      `;
-    }
-
-    function renderRA1987Form() {
-      return `
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">1987 ACR 分类标准（7 项条目核对）</h3>
-              <p class="card-sub">满足任意 ≥ 4 项即可归类为 RA；注意第 1–4 项临床表现必须持续至少 6 周</p>
-            </div>
-            <span class="score-pill active tabular">阈值 ≥ 4 / 7 项</span>
-          </div>
-          <div class="option-list">
-            ${RA_1987_ITEMS.map(it => {
-              const checked = !!state.ra1987.checked[it.id];
-              return `
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked="${checked}"
-                  data-acr-item="${it.id}"
-                  data-selected="${checked}"
-                  class="opt-card"
-                >
-                  <div class="opt-left">
-                    <span class="check-box">
-                      ${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
-                    </span>
-                    <div>
-                      <div class="opt-label">
-                        ${it.index}. ${it.title}
-                        ${it.requireDuration ? '<span class="warn-tag">须持续 ≥ 6 周</span>' : ''}
-                      </div>
-                      <div class="opt-desc">${it.desc}</div>
-                    </div>
-                  </div>
-                </button>
-              `;
-            }).join('')}
+          <div class="roadmap-chips">
+            <span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px;">当前已上线病种：</span>
+            ${readyList.map(r => `<button type="button" data-action="disease-tab" data-val="${r.id}" class="chip-btn">${r.name}（${r.short}）</button>`).join('')}
           </div>
         </section>
       `;
     }
 
-    function renderSummaryPanel() {
-      if (state.raVersion === '2010') {
-        const res = evaluateRA2010();
-        const pct = Math.min(100, Math.round((res.totalScore / res.maxScore) * 100));
-        return `
-          <aside id="verdict-panel" class="summary-aside">
-            <div class="card">
-              <div class="verdict-box status-${res.status}">
-                <div class="verdict-top">
-                  <span class="verdict-badge">${res.badge}</span>
-                  <span class="tabular" style="font-size:12px;color:var(--muted);">阈值 ≥ 6 分</span>
-                </div>
-                <div class="verdict-title">${res.headline}</div>
-                <p class="verdict-desc">${res.detail}</p>
-              </div>
-
-              <div class="meter-wrap">
-                <div class="meter-head">
-                  <span style="font-size:12.5px;color:var(--muted);font-weight:600;">当前累计积分</span>
-                  <div class="tabular">
-                    <span class="meter-big c-${res.status}">${res.totalScore}</span>
-                    <span style="font-size:13px;color:var(--muted);"> / 10 分</span>
-                  </div>
-                </div>
-                <div class="meter-track">
-                  <div class="meter-fill c-${res.status}" style="width:${pct}%;"></div>
-                  <div class="meter-marker" style="left:60%;" title="阈值：6 分"></div>
-                </div>
-                <div class="meter-scale tabular">
-                  <span>0 分</span>
-                  <strong style="color:var(--ink);">6 分阈值</strong>
-                  <span>10 分</span>
-                </div>
-              </div>
-
-              <div class="breakdown">
-                <div class="breakdown-title">各维度得分明细</div>
-                ${res.breakdown.map(b => `
-                  <div class="breakdown-row">
-                    <div>
-                      <div style="font-weight:600;">${b.domain.code}. ${b.domain.title}</div>
-                      <div class="breakdown-sub">${b.option ? b.option.label : '未选择'}</div>
-                    </div>
-                    <span class="breakdown-pts tabular" style="color:${b.option ? 'var(--ink)' : 'var(--faint)'};">
-                      ${b.option ? `+${b.score}` : '—'}
-                    </span>
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="tip-box"><strong>临床提示：</strong>${res.clinicalTip}</div>
-
-              <button type="button" id="btn-copy-summary" class="action-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                复制规范化病历评估摘要
-              </button>
-            </div>
-          </aside>
-        `;
-      } else {
-        const res = evaluateRA1987();
-        const pct = Math.min(100, Math.round((res.count / res.total) * 100));
-        const markerPct = ((res.threshold / res.total) * 100).toFixed(1);
-        return `
-          <aside id="verdict-panel" class="summary-aside">
-            <div class="card">
-              <div class="verdict-box status-${res.status}">
-                <div class="verdict-top">
-                  <span class="verdict-badge">${res.badge}</span>
-                  <span class="tabular" style="font-size:12px;color:var(--muted);">阈值 ≥ 4 项</span>
-                </div>
-                <div class="verdict-title">${res.headline}</div>
-                <p class="verdict-desc">${res.detail}</p>
-              </div>
-
-              <div class="meter-wrap">
-                <div class="meter-head">
-                  <span style="font-size:12.5px;color:var(--muted);font-weight:600;">已满足条目数</span>
-                  <div class="tabular">
-                    <span class="meter-big c-${res.status}">${res.count}</span>
-                    <span style="font-size:13px;color:var(--muted);"> / 7 项</span>
-                  </div>
-                </div>
-                <div class="meter-track">
-                  <div class="meter-fill c-${res.status}" style="width:${pct}%;"></div>
-                  <div class="meter-marker" style="left:${markerPct}%;" title="阈值：4 项"></div>
-                </div>
-                <div class="meter-scale tabular">
-                  <span>0 项</span>
-                  <strong style="color:var(--ink);">4 项阈值</strong>
-                  <span>7 项</span>
-                </div>
-              </div>
-
-              <div class="breakdown">
-                <div class="breakdown-title">已勾选条目汇总</div>
-                ${res.checkedItems.length
-                  ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span></div>`).join('')
-                  : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>'}
-              </div>
-
-              <div class="tip-box"><strong>临床提示：</strong>${res.clinicalTip}</div>
-
-              <button type="button" id="btn-copy-summary" class="action-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                复制规范化病历评估摘要
-              </button>
-            </div>
-          </aside>
-        `;
-      }
+    // =========================================================================
+    // 9. Tabs, Mobile Dock, and Master Render
+    // =========================================================================
+    function renderDiseaseTabs() {
+      const el = document.getElementById('disease-tabs');
+      const ready = DISEASES.filter(d => d.ready);
+      const planned = DISEASES.filter(d => !d.ready);
+      const tabBtn = d => `
+        <button
+          type="button"
+          role="tab"
+          id="tab-${d.id}"
+          aria-selected="${state.activeDisease === d.id}"
+          data-action="disease-tab"
+          data-val="${d.id}"
+          class="disease-tab ${d.ready ? '' : 'planned'}"
+        >
+          <span>${d.name}</span>
+          <span class="tab-short">${d.short}</span>
+          <span class="tab-pill ${d.ready ? 'ready' : ''}">${d.badge}</span>
+        </button>
+      `;
+      el.innerHTML = ready.map(tabBtn).join('') + '<span class="tab-divider" aria-hidden="true"></span>' + planned.map(tabBtn).join('');
     }
 
     function renderMobileDock() {
       const dock = document.getElementById('mobile-dock');
-      if (state.activeDisease !== 'ra') {
+      const cur = DISEASES.find(d => d.id === state.activeDisease);
+      if (!cur || !cur.ready) {
         dock.style.display = 'none';
         return;
       }
       dock.style.display = '';
-      if (state.raVersion === '2010') {
-        const res = evaluateRA2010();
-        dock.innerHTML = `
-          <div class="dock-info">
-            <div class="dock-score tabular">
-              <span>2010 RA 积分：${res.totalScore} / 10</span>
-              <span class="verdict-badge status-${res.status}" style="font-size:12px;">${res.badge}</span>
-            </div>
-            <div class="dock-status">${res.headline}</div>
-          </div>
-          <button type="button" id="btn-jump-verdict" class="dock-btn">查看结论</button>
-        `;
-      } else {
-        const res = evaluateRA1987();
-        dock.innerHTML = `
-          <div class="dock-info">
-            <div class="dock-score tabular">
-              <span>1987 RA 条目：${res.count} / 7</span>
-              <span class="verdict-badge status-${res.status}" style="font-size:12px;">${res.badge}</span>
-            </div>
-            <div class="dock-status">${res.headline}</div>
-          </div>
-          <button type="button" id="btn-jump-verdict" class="dock-btn">查看结论</button>
-        `;
+      let titleText = '', res = null;
+      if (state.activeDisease === 'ra') {
+        if (state.raVersion === '2010') { res = evaluateRA2010(); titleText = `2010 RA：${res.totalScore}/10 分`; }
+        else { res = evaluateRA1987(); titleText = `1987 RA：${res.count}/7 项`; }
+      } else if (state.activeDisease === 'sle') {
+        res = evaluateSLE(); titleText = `2019 SLE：${res.totalScore} 分`;
+      } else if (state.activeDisease === 'spa') {
+        if (state.spaVersion === 'asas2009') { res = evaluateSpaAsas(); titleText = `2009 ASAS SpA`; }
+        else { res = evaluateSpaNy(); titleText = `1984 纽约 AS：${res.cCount}/3 临床`; }
+      } else if (state.activeDisease === 'gout') {
+        res = evaluateGout(); titleText = `2015 痛风：${res.totalScore}/23 分`;
+      } else if (state.activeDisease === 'ss') {
+        res = evaluateSS(); titleText = `2016 干燥：${res.totalScore}/9 分`;
       }
-    }
 
-    function renderRAWorkspace() {
-      return `
-        <div class="subbar">
-          <div>
-            <h2 class="subbar-title">类风湿关节炎（Rheumatoid Arthritis, RA）</h2>
-            <p class="subbar-desc">支持国际现行 2010 ACR/EULAR 积分标准与经典 1987 ACR 条目标准切换对照</p>
+      dock.innerHTML = `
+        <div class="dock-info">
+          <div class="dock-score tabular">
+            <span>${titleText}</span>
+            <span class="verdict-badge status-${res.status}" style="font-size:12px;">${res.badge}</span>
           </div>
-          <div class="subbar-controls">
-            <div class="seg-group" role="tablist" aria-label="RA 标准版本切换">
-              <button type="button" role="tab" aria-selected="${state.raVersion === '2010'}" data-ra-version="2010" class="seg-btn">
-                2010 ACR/EULAR（推荐）
-              </button>
-              <button type="button" role="tab" aria-selected="${state.raVersion === '1987'}" data-ra-version="1987" class="seg-btn">
-                1987 ACR 标准
-              </button>
-            </div>
-          </div>
+          <div class="dock-status">${res.headline}</div>
         </div>
-
-        <div class="quick-bar">
-          <span class="quick-label">快捷操作：</span>
-          <button type="button" id="btn-demo-positive" class="chip-btn">填入典型阳性病例</button>
-          <button type="button" id="btn-demo-borderline" class="chip-btn">填入临界未达标病例</button>
-          <button type="button" id="btn-reset" class="chip-btn">清空重置</button>
-        </div>
-
-        <div class="workspace">
-          <div>${state.raVersion === '2010' ? renderRA2010Form() : renderRA1987Form()}</div>
-          ${renderSummaryPanel()}
-        </div>
+        <button type="button" data-action="jump-verdict" class="dock-btn">查看结论</button>
       `;
     }
 
@@ -1925,13 +2985,109 @@
       renderDiseaseTabs();
       const main = document.getElementById('app-main');
       const cur = DISEASES.find(d => d.id === state.activeDisease);
-      main.innerHTML = state.activeDisease === 'ra' ? renderRAWorkspace() : renderPlannedView(cur);
+
+      if (state.activeDisease === 'ra') main.innerHTML = renderRAWorkspace();
+      else if (state.activeDisease === 'sle') main.innerHTML = renderSLEWorkspace();
+      else if (state.activeDisease === 'spa') main.innerHTML = renderSpAWorkspace();
+      else if (state.activeDisease === 'gout') main.innerHTML = renderGoutWorkspace();
+      else if (state.activeDisease === 'ss') main.innerHTML = renderSSWorkspace();
+      else main.innerHTML = renderPlannedView(cur);
+
       renderMobileDock();
+      const readyCount = DISEASES.filter(d => d.ready).length;
+      const stats = document.getElementById('footer-stats');
+      if (stats) stats.textContent = `已上线病种：${readyCount} / ${DISEASES.length}`;
     }
 
     // =========================================================================
-    // Utilities & Actions
+    // 10. Demo Presets, Reset, Share, Clipboard
     // =========================================================================
+    function resetCurrent() {
+      if (state.activeDisease === 'ra') {
+        if (state.raVersion === '2010') {
+          state.ra2010 = {
+            hasSynovitis: null, noBetterExplanation: null, typicalErosion: false,
+            showJointHelper: state.ra2010.showJointHelper, largeJointCount: 0, smallJointCount: 0,
+            selections: { joints: null, serology: null, apr: null, duration: null }
+          };
+        } else {
+          state.ra1987.checked = {};
+        }
+      } else if (state.activeDisease === 'sle') {
+        state.sle = { anaPositive: null, checked: {} };
+      } else if (state.activeDisease === 'spa') {
+        if (state.spaVersion === 'asas2009') {
+          state.spaAsas = { chronicBackPain: null, ageUnder45: null, sacroiliitis: false, hlaB27: false, features: {} };
+        } else {
+          state.spaNy = { radiographic: null, clinical: {} };
+        }
+      } else if (state.activeDisease === 'gout') {
+        state.gout = {
+          entryMet: null, msuProven: false, pattern: null, chars: {}, timeCourse: null,
+          tophus: null, sua: null, synovialFluid: null, imgDeposit: null, imgErosion: null
+        };
+      } else if (state.activeDisease === 'ss') {
+        state.ss = { inclusionMet: null, exclusions: {}, checked: {} };
+      }
+      render();
+      showToast('已重置当前病种评估');
+    }
+
+    function applyDemo(type) {
+      const pos = type === 'positive';
+      if (state.activeDisease === 'ra') {
+        if (state.raVersion === '2010') {
+          state.ra2010.hasSynovitis = true;
+          state.ra2010.noBetterExplanation = true;
+          state.ra2010.typicalErosion = false;
+          state.ra2010.largeJointCount = pos ? 2 : 1;
+          state.ra2010.smallJointCount = pos ? 6 : 2;
+          state.ra2010.selections = pos
+            ? { joints: 'j3', serology: 's3', apr: 'a1', duration: 'd1' }
+            : { joints: 'j2', serology: 's2', apr: 'a1', duration: 'd0' };
+        } else {
+          state.ra1987.checked = pos ? { c1: true, c2: true, c3: true, c4: true, c6: true } : { c1: true, c3: true, c6: true };
+        }
+      } else if (state.activeDisease === 'sle') {
+        state.sle.anaPositive = true;
+        state.sle.checked = pos
+          ? { sle_acle: true, sle_oral_ulcer: true, sle_leukopenia: true, sle_c_both: true, sle_dsdna_sm: true }
+          : { sle_alopecia: true, sle_leukopenia: true, sle_c_one: true };
+      } else if (state.activeDisease === 'spa') {
+        if (state.spaVersion === 'asas2009') {
+          state.spaAsas.chronicBackPain = true;
+          state.spaAsas.ageUnder45 = true;
+          state.spaAsas.sacroiliitis = pos;
+          state.spaAsas.hlaB27 = true;
+          state.spaAsas.features = pos ? { f_ibp: true, f_nsaid: true, f_crp: true } : { f_ibp: true };
+        } else {
+          state.spaNy.radiographic = pos;
+          state.spaNy.clinical = pos ? { ny1: true, ny2: true } : { ny1: true, ny2: true };
+        }
+      } else if (state.activeDisease === 'gout') {
+        state.gout.entryMet = true;
+        state.gout.msuProven = false;
+        if (pos) {
+          Object.assign(state.gout, {
+            pattern: 'gp2', chars: { gc1: true, gc2: true, gc3: true }, timeCourse: 'gt2',
+            tophus: 'gto0', sua: 'gsu3', synovialFluid: 'gsf0', imgDeposit: 'gid4', imgErosion: 'gie0'
+          });
+        } else {
+          Object.assign(state.gout, {
+            pattern: 'gp1', chars: { gc1: true, gc2: true }, timeCourse: 'gt1',
+            tophus: 'gto0', sua: 'gsu2', synovialFluid: 'gsf0', imgDeposit: 'gid0', imgErosion: 'gie0'
+          });
+        }
+      } else if (state.activeDisease === 'ss') {
+        state.ss.inclusionMet = true;
+        state.ss.exclusions = {};
+        state.ss.checked = pos
+          ? { ss_ssa: true, ss_schirmer: true, ss_uws: true }
+          : { ss_schirmer: true, ss_uws: true };
+      }
+      render();
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -1942,9 +3098,7 @@
 
     function copyText(text, okMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(okMsg))
-          .catch(() => fallbackCopy(text, okMsg));
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
       } else {
         fallbackCopy(text, okMsg);
       }
@@ -1957,142 +3111,178 @@
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(okMsg);
-      } catch {
-        showToast('复制失败，请手动复制');
-      }
+      try { document.execCommand('copy'); showToast(okMsg); }
+      catch { showToast('复制失败，请手动复制'); }
       document.body.removeChild(ta);
     }
 
     function shareUrl() {
       const url = window.location.href;
+      const cur = DISEASES.find(d => d.id === state.activeDisease);
+      const title = cur ? `风湿诊断标准 · ${cur.name}（${cur.short}）` : '风湿免疫疾病诊断/分类标准助手';
       if (navigator.share) {
-        navigator.share({
-          title: '风湿免疫疾病诊断/分类标准助手',
-          text: '风湿免疫科诊断标准实时评估工具（类风湿关节炎 2010/1987 双标准）',
-          url
-        }).catch(() => {});
+        navigator.share({ title, text: '风湿免疫科多病种诊断标准实时评估工具（手机与电脑端可用）', url }).catch(() => {});
       } else {
-        copyText(url, '已复制网页链接，可直接粘贴到微信分享给同事');
+        copyText(url, '已复制当前病种网址，可直接分享至微信');
       }
     }
 
-    function resetCurrent() {
-      if (state.raVersion === '2010') {
-        state.ra2010 = {
-          hasSynovitis: null,
-          noBetterExplanation: null,
-          typicalErosion: false,
-          showJointHelper: state.ra2010.showJointHelper,
-          largeJointCount: 0,
-          smallJointCount: 0,
-          selections: { joints: null, serology: null, apr: null, duration: null }
-        };
-      } else {
-        state.ra1987.checked = {};
-      }
-      render();
-      showToast('已重置当前评估项');
-    }
-
-    function applyDemo(type) {
-      if (state.raVersion === '2010') {
-        if (type === 'positive') {
-          state.ra2010.hasSynovitis = true;
-          state.ra2010.noBetterExplanation = true;
-          state.ra2010.typicalErosion = false;
-          state.ra2010.largeJointCount = 2;
-          state.ra2010.smallJointCount = 6;
-          state.ra2010.selections = { joints: 'j3', serology: 's3', apr: 'a1', duration: 'd1' };
-        } else {
-          state.ra2010.hasSynovitis = true;
-          state.ra2010.noBetterExplanation = true;
-          state.ra2010.typicalErosion = false;
-          state.ra2010.largeJointCount = 1;
-          state.ra2010.smallJointCount = 2;
-          state.ra2010.selections = { joints: 'j2', serology: 's2', apr: 'a1', duration: 'd0' };
-        }
-      } else {
-        state.ra1987.checked = type === 'positive'
-          ? { c1: true, c2: true, c3: true, c4: true, c6: true }
-          : { c1: true, c3: true, c6: true };
-      }
-      render();
-    }
-
-    // Event delegation
+    // =========================================================================
+    // 11. Unified Event Delegation (Zero digit-after-hyphen dataset issues)
+    // =========================================================================
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
 
       if (btn.id === 'btn-theme') { toggleTheme(); return; }
       if (btn.id === 'btn-share') { shareUrl(); return; }
-      if (btn.id === 'btn-reset') { resetCurrent(); return; }
-      if (btn.id === 'btn-demo-positive') { applyDemo('positive'); return; }
-      if (btn.id === 'btn-demo-borderline') { applyDemo('borderline'); return; }
-      if (btn.id === 'btn-copy-summary') {
-        copyText(buildSummaryText(), '已复制规范化病历评估摘要');
-        return;
-      }
-      if (btn.id === 'btn-jump-verdict') {
-        const target = document.getElementById('verdict-panel');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (btn.id === 'btn-toggle-joint-helper') {
-        state.ra2010.showJointHelper = !state.ra2010.showJointHelper;
-        render();
-        return;
-      }
-      if (btn.dataset.diseaseTab) {
-        state.activeDisease = btn.dataset.diseaseTab;
-        render();
-        return;
-      }
-      if (btn.dataset.raVersion) {
-        state.raVersion = btn.dataset.raVersion;
-        render();
-        return;
-      }
-      if (btn.dataset.prereq) {
-        state.ra2010[btn.dataset.prereq] = btn.dataset.value === 'true';
-        render();
-        return;
-      }
-      if (btn.dataset.jointStep) {
-        const delta = parseInt(btn.dataset.delta, 10);
-        if (btn.dataset.jointStep === 'large') {
-          state.ra2010.largeJointCount = Math.max(0, Math.min(10, state.ra2010.largeJointCount + delta));
-        } else {
-          state.ra2010.smallJointCount = Math.max(0, Math.min(30, state.ra2010.smallJointCount + delta));
+
+      const action = btn.dataset.action;
+      if (!action) return;
+
+      switch (action) {
+        case 'disease-tab':
+          state.activeDisease = btn.dataset.val;
+          syncUrlDisease(state.activeDisease);
+          render();
+          return;
+        case 'ra-version':
+          state.raVersion = btn.dataset.val;
+          render();
+          return;
+        case 'spa-version':
+          state.spaVersion = btn.dataset.val;
+          render();
+          return;
+        case 'demo-positive':
+          applyDemo('positive');
+          return;
+        case 'demo-borderline':
+          applyDemo('borderline');
+          return;
+        case 'reset-current':
+          resetCurrent();
+          return;
+        case 'copy-summary':
+          copyText(buildSummaryText(), '已复制规范化病历评估摘要');
+          return;
+        case 'jump-verdict': {
+          const el = document.getElementById('verdict-panel');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
         }
-        state.ra2010.selections.joints = matchJointOptionFromCounts(state.ra2010.largeJointCount, state.ra2010.smallJointCount);
-        render();
-        return;
-      }
-      if (btn.dataset.domain && btn.dataset.option) {
-        state.ra2010.selections[btn.dataset.domain] = btn.dataset.option;
-        render();
-        return;
-      }
-      if (btn.dataset.acrItem) {
-        const id = btn.dataset.acrItem;
-        state.ra1987.checked[id] = !state.ra1987.checked[id];
-        render();
-        return;
+        case 'ra2010-prereq':
+          state.ra2010[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'toggle-joint-helper':
+          state.ra2010.showJointHelper = !state.ra2010.showJointHelper;
+          render();
+          return;
+        case 'joint-step': {
+          const delta = parseInt(btn.dataset.delta, 10);
+          if (btn.dataset.kind === 'large') {
+            state.ra2010.largeJointCount = Math.max(0, Math.min(10, state.ra2010.largeJointCount + delta));
+          } else {
+            state.ra2010.smallJointCount = Math.max(0, Math.min(30, state.ra2010.smallJointCount + delta));
+          }
+          state.ra2010.selections.joints = matchJointOptionFromCounts(state.ra2010.largeJointCount, state.ra2010.smallJointCount);
+          render();
+          return;
+        }
+        case 'ra2010-select':
+          state.ra2010.selections[btn.dataset.domain] = btn.dataset.opt;
+          render();
+          return;
+        case 'ra1987-toggle': {
+          const id = btn.dataset.item;
+          state.ra1987.checked[id] = !state.ra1987.checked[id];
+          render();
+          return;
+        }
+        case 'sle-ana':
+          state.sle.anaPositive = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'sle-toggle': {
+          const id = btn.dataset.item;
+          state.sle.checked[id] = !state.sle.checked[id];
+          render();
+          return;
+        }
+        case 'spa-prereq':
+          state.spaAsas[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'spa-core': {
+          const id = btn.dataset.item;
+          state.spaAsas[id] = !state.spaAsas[id];
+          render();
+          return;
+        }
+        case 'spa-feature': {
+          const id = btn.dataset.item;
+          state.spaAsas.features[id] = !state.spaAsas.features[id];
+          render();
+          return;
+        }
+        case 'spany-radio':
+          state.spaNy.radiographic = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'spany-clinical': {
+          const id = btn.dataset.item;
+          state.spaNy.clinical[id] = !state.spaNy.clinical[id];
+          render();
+          return;
+        }
+        case 'gout-entry':
+          state.gout.entryMet = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'gout-radio':
+          state.gout[btn.dataset.domain] = btn.dataset.opt;
+          render();
+          return;
+        case 'gout-char': {
+          const id = btn.dataset.item;
+          state.gout.chars[id] = !state.gout.chars[id];
+          render();
+          return;
+        }
+        case 'ss-inclusion':
+          state.ss.inclusionMet = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'ss-exclusion': {
+          const id = btn.dataset.item;
+          state.ss.exclusions[id] = !state.ss.exclusions[id];
+          render();
+          return;
+        }
+        case 'ss-item': {
+          const id = btn.dataset.item;
+          state.ss.checked[id] = !state.ss.checked[id];
+          render();
+          return;
+        }
       }
     });
 
     document.addEventListener('change', (e) => {
-      if (e.target && e.target.id === 'chk-typical-erosion') {
+      const box = e.target && e.target.dataset && e.target.dataset.toggleBox;
+      if (!box) return;
+      if (box === 'ra2010-erosion') {
         state.ra2010.typicalErosion = e.target.checked;
+        render();
+      } else if (box === 'gout-msu') {
+        state.gout.msuProven = e.target.checked;
         render();
       }
     });
 
     initTheme();
+    initDiseaseFromUrl();
     render();
   </script>
 </body>

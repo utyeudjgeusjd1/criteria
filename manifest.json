@@ -1,7 +1,7 @@
 {
   "name": "风湿免疫疾病诊断/分类标准助手",
   "short_name": "风湿诊断标准",
-  "description": "多病种风湿免疫疾病诊断与分类标准实时评估工具（支持类风湿关节炎 2010 ACR/EULAR 与 1987 ACR 标准）",
+  "description": "多病种风湿免疫疾病诊断与分类标准实时评估工具（已上线 RA、SLE、SpA/AS、痛风、原发性干燥综合征五大国际标准）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
