@@ -1506,6 +1506,30 @@
       }
     ];
 
+    // --- SLE 2012 SLICC ---
+    const SLE_SLICC_CLINICAL = [
+      { id: 'slicc_c1', index: 1, title: '急性皮肤型红斑狼疮（ACLE）', desc: '颧部蝶形红斑（非盘状）、大疱性狼疮、TEN 样狼疮、斑丘疹/光敏性狼疮疹（无皮肌炎）或亚急性皮肤型红斑狼疮（SCLE）' },
+      { id: 'slicc_c2', index: 2, title: '慢性皮肤型红斑狼疮（CCLE）', desc: '经典盘状红斑（局限/泛发）、肥厚性狼疮、狼疮性脂膜炎、黏膜狼疮、肿胀性狼疮、冻疮样狼疮、盘状红斑/扁平苔藓重叠' },
+      { id: 'slicc_c3', index: 3, title: '口腔或鼻咽部溃疡', desc: '上腭、颊黏膜、舌或鼻黏膜溃疡（除外血管炎、白塞病、疱疹感染、IBD 及药物/食物刺激等其他原因）' },
+      { id: 'slicc_c4', index: 4, title: '非瘢痕性脱发', desc: '弥漫性毛发稀疏或毛发脆性增加伴断发（除外斑秃、药物、缺铁及雄激素性脱发等其他原因）' },
+      { id: 'slicc_c5', index: 5, title: '滑膜炎（关节炎）', desc: '≥ 2 个关节肿胀或积液，或 ≥ 2 个关节压痛伴 ≥ 30 分钟晨僵' },
+      { id: 'slicc_c6', index: 6, title: '浆膜炎', desc: '典型胸膜炎痛 >1 天 / 胸腔积液 / 胸膜摩擦音；或典型心包痛 >1 天 / 心包积液 / 心包摩擦音 / 心包炎心电图改变（除外感染、尿毒症等）' },
+      { id: 'slicc_c7', index: 7, title: '肾脏病变', desc: '尿蛋白/肌酐比值或 24 小时尿蛋白 ≥ 500 mg / 24h，或尿检见红细胞管型' },
+      { id: 'slicc_c8', index: 8, title: '神经系统病变', desc: '癫痫发作、精神病、多发性单神经炎、脊髓炎、外周或颅神经病变、急性意识模糊状态（均需除外其他明确病因）' },
+      { id: 'slicc_c9', index: 9, title: '溶血性贫血', desc: '自身免疫性溶血性贫血（若勾选本项，免疫学第 6 项直接 Coombs 试验不再重复计分）' },
+      { id: 'slicc_c10', index: 10, title: '白细胞减少或淋巴细胞减少', desc: '白细胞 < 4,000 /mm³（< 4.0×10⁹/L）至少 1 次，或淋巴细胞 < 1,000 /mm³（< 1.0×10⁹/L）至少 1 次（除外药物、感染、门脉高压等）' },
+      { id: 'slicc_c11', index: 11, title: '血小板减少', desc: '血小板 < 100,000 /mm³（< 100×10⁹/L）至少 1 次（除外药物、门脉高压、TTP 等其他原因）' }
+    ];
+
+    const SLE_SLICC_IMMUNO = [
+      { id: 'slicc_i1', index: 1, title: 'ANA 阳性', desc: '抗核抗体滴度高于实验室参考值范围' },
+      { id: 'slicc_i2', index: 2, title: '抗 dsDNA 抗体阳性', desc: '高于实验室参考范围（若采用 ELISA 法，需 2 次超过实验室参考范围）' },
+      { id: 'slicc_i3', index: 3, title: '抗 Sm 抗体阳性', desc: '存在针对 Sm 核抗原的自身抗体' },
+      { id: 'slicc_i4', index: 4, title: '抗磷脂抗体阳性', desc: '狼疮抗凝物阳性、梅毒血清学假阳性、抗心磷脂抗体（IgA/IgG/IgM）中高滴度阳性或抗 β2-GP1 抗体阳性' },
+      { id: 'slicc_i5', index: 5, title: '低补体', desc: '血清 C3 降低、C4 降低 或 CH50 降低' },
+      { id: 'slicc_i6', index: 6, title: '直接 Coombs 试验阳性（无溶血性贫血时）', desc: '仅在不存在溶血性贫血时计入本项；若已勾选临床第 9 项溶血性贫血则不重复计分' }
+    ];
+
     // --- SpA 2009 ASAS Axial SpA ---
     const SPA_ASAS_FEATURES = [
       { id: 'f_ibp', label: '炎性腰背痛（IBP）', desc: '符合 ASAS 定义（5 项满 ≥ 4 项：起病 < 40 岁、隐匿起病、活动后改善、休息不缓解、夜间痛起床后改善）' },
@@ -1599,6 +1623,7 @@
     const state = {
       activeDisease: 'ra',
       raVersion: '2010',
+      sleVersion: 'eular2019',
       spaVersion: 'asas2009',
       ra2010: {
         hasSynovitis: null,
@@ -1615,6 +1640,11 @@
       sle: {
         anaPositive: null, // true | false | null
         checked: {}        // { itemId: true }
+      },
+      sleSlicc: {
+        biopsyLN: false,
+        clinical: {},
+        immuno: {}
       },
       spaAsas: {
         chronicBackPain: null, // >= 3 months
@@ -1832,6 +1862,66 @@
       }
 
       return { totalScore, clinicalScore, immunoScore, threshold: 10, hasClinicalItem, domainResults, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSLESlicc() {
+      const s = state.sleSlicc;
+      const checkedClinical = SLE_SLICC_CLINICAL.filter(it => !!s.clinical[it.id]);
+      const hasHemolysis = !!s.clinical.slicc_c9;
+      const rawImmuno = SLE_SLICC_IMMUNO.filter(it => !!s.immuno[it.id]);
+      const coombsExcluded = hasHemolysis && !!s.immuno.slicc_i6;
+      const countedImmuno = rawImmuno.filter(it => !(it.id === 'slicc_i6' && hasHemolysis));
+
+      const clinicalCount = checkedClinical.length;
+      const immunoCount = countedImmuno.length;
+      const totalCount = clinicalCount + immunoCount;
+      const hasAnaOrDsdna = !!s.immuno.slicc_i1 || !!s.immuno.slicc_i2;
+
+      const biopsyPathMet = !!s.biopsyLN && hasAnaOrDsdna;
+      const standardPathMet = totalCount >= 4 && clinicalCount >= 1 && immunoCount >= 1;
+
+      let status = 'incomplete', badge = '待勾选';
+      let headline = '请勾选患者符合的临床与免疫学条目';
+      let detail = '2012 SLICC 标准满足任一路径即可归类：累计 ≥ 4 项（含 ≥ 1 项临床 + ≥ 1 项免疫），或肾活检证实狼疮性肾炎 + ANA/抗dsDNA 阳性。';
+      let clinicalTip = '2012 SLICC 标准相比旧版 1997 ACR 灵敏度更高（纳入了独立低补体、非瘢痕性脱发及肾活检直接归类路径）；也可切换至「2019 EULAR/ACR 标准」交叉核对。';
+
+      if (biopsyPathMet) {
+        status = 'positive'; badge = '符合标准（肾活检路径）';
+        headline = '符合 2012 SLICC 系统性红斑狼疮分类标准（肾活检直接归类）';
+        detail = `经肾活检证实狼疮性肾炎，且合并 ${s.immuno.slicc_i1 && s.immuno.slicc_i2 ? 'ANA 与抗 dsDNA 抗体阳性' : (s.immuno.slicc_i1 ? 'ANA 阳性' : '抗 dsDNA 抗体阳性')}，满足直接归类路径（当前另已勾选 ${totalCount} 项条目）。`;
+        clinicalTip = '建议完善 SLEDAI-2000 活动度评估及肾功能/24h 尿蛋白监测，并依据肾脏病理分型制定规范免疫抑制治疗方案。';
+      } else if (standardPathMet) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2012 SLICC 系统性红斑狼疮分类标准';
+        detail = `共满足 ${totalCount} 项有效标准（临床 ${clinicalCount} 项 + 免疫 ${immunoCount} 项），达到 ≥ 4 项且临床、免疫各至少 1 项的分类阈值，可归类为 SLE。`;
+        clinicalTip = '建议进一步完善 SLEDAI-2000 疾病活动度评分（可通过顶部「量表入口」跳转）及重要脏器受累评估。';
+      } else if (s.biopsyLN && !hasAnaOrDsdna) {
+        status = 'negative'; badge = '缺少 ANA/dsDNA';
+        headline = '已勾选肾活检狼疮性肾炎，尚需确认 ANA 或抗 dsDNA 阳性';
+        detail = `2012 SLICC 肾活检直接归类路径要求同时合并 ANA 阳性或抗 dsDNA 阳性（当前累计 ${totalCount} 项条目，临床 ${clinicalCount} + 免疫 ${immunoCount}）。`;
+      } else if (totalCount >= 4 && clinicalCount === 0) {
+        status = 'negative'; badge = '缺少临床条目';
+        headline = '暂不符合 2012 SLICC 分类标准（缺少 ≥ 1 项临床标准）';
+        detail = `免疫学标准已勾选 ${immunoCount} 项（≥ 4 项），但 2012 SLICC 要求必须至少包含 1 项临床标准，单纯免疫指标异常不能归类为 SLE。`;
+      } else if (totalCount >= 4 && immunoCount === 0) {
+        status = 'negative'; badge = '缺少免疫条目';
+        headline = '暂不符合 2012 SLICC 分类标准（缺少 ≥ 1 项免疫学标准）';
+        detail = `临床标准已勾选 ${clinicalCount} 项（≥ 4 项），但 2012 SLICC 要求必须至少包含 1 项免疫学标准，请核对 ANA、自身抗体及补体结果。`;
+      } else if (totalCount > 0) {
+        status = 'negative'; badge = '暂未达标';
+        const lacks = [];
+        if (totalCount < 4) lacks.push(`距 ≥ 4 项尚差 ${4 - totalCount} 项`);
+        if (clinicalCount === 0) lacks.push('尚缺临床标准');
+        if (immunoCount === 0) lacks.push('尚缺免疫学标准');
+        headline = '暂不符合 2012 SLICC 系统性红斑狼疮分类标准';
+        detail = `当前有效条目合计 ${totalCount} 项（临床 ${clinicalCount} 项 + 免疫 ${immunoCount} 项），${lacks.join('，')}。`;
+      }
+
+      return {
+        checkedClinical, countedImmuno, clinicalCount, immunoCount, totalCount,
+        coombsExcluded, hasAnaOrDsdna, biopsyPathMet, standardPathMet,
+        status, badge, headline, detail, clinicalTip
+      };
     }
 
     function evaluateSpaAsas() {
@@ -2057,27 +2147,45 @@
       }
 
       if (state.activeDisease === 'sle') {
-        const r = evaluateSLE();
-        const ana = state.sle.anaPositive === true ? '是（≥1:80）' : state.sle.anaPositive === false ? '否（阴性）' : '未确认';
-        const lines = [
-          '【系统性红斑狼疮（SLE）分类标准评估】',
-          `评估日期：${today}`,
-          '依据标准：2019 EULAR/ACR 系统性红斑狼疮分类标准',
-          `入组前提：ANA ≥ 1:80（${ana}）`,
-          '各域得分明细（域内取最高分）：'
-        ];
-        const scored = r.domainResults.filter(x => x.selected.length > 0);
-        if (scored.length) {
-          scored.forEach(x => {
-            const names = x.selected.map(i => `${i.label}(${i.score}分)`).join('、');
-            lines.push(`- ${x.domain.title}：计 ${x.score} 分（勾选：${names}）`);
-          });
+        if (state.sleVersion === 'eular2019') {
+          const r = evaluateSLE();
+          const ana = state.sle.anaPositive === true ? '是（≥1:80）' : state.sle.anaPositive === false ? '否（阴性）' : '未确认';
+          const lines = [
+            '【系统性红斑狼疮（SLE）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2019 EULAR/ACR 系统性红斑狼疮分类标准',
+            `入组前提：ANA ≥ 1:80（${ana}）`,
+            '各域得分明细（域内取最高分）：'
+          ];
+          const scored = r.domainResults.filter(x => x.selected.length > 0);
+          if (scored.length) {
+            scored.forEach(x => {
+              const names = x.selected.map(i => `${i.label}(${i.score}分)`).join('、');
+              lines.push(`- ${x.domain.title}：计 ${x.score} 分（勾选：${names}）`);
+            });
+          } else {
+            lines.push('- 暂未勾选阳性域');
+          }
+          lines.push(`总分：${r.totalScore} 分（临床域 ${r.clinicalScore} 分 + 免疫域 ${r.immunoScore} 分；阈值 ≥ 10 分且 ≥ 1 项临床条目）`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
         } else {
-          lines.push('- 暂未勾选阳性域');
+          const r = evaluateSLESlicc();
+          const lines = [
+            '【系统性红斑狼疮（SLE）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2012 SLICC 系统性红斑狼疮分类标准',
+            `肾活检狼疮性肾炎：${state.sleSlicc.biopsyLN ? '是' : '否/未行'}`,
+            `临床标准（${r.clinicalCount} / 11 项）：${r.checkedClinical.length ? r.checkedClinical.map(c => c.title).join('、') : '无'}`,
+            `免疫学标准（${r.immunoCount} / 6 项）：${r.countedImmuno.length ? r.countedImmuno.map(i => i.title).join('、') : '无'}`
+          ];
+          if (r.coombsExcluded) {
+            lines.push('注：已存在溶血性贫血，直接 Coombs 试验阳性不重复计入免疫学条目。');
+          }
+          lines.push(`累计有效条目：${r.totalCount} 项（标准阈值 ≥ 4 项且临床、免疫各 ≥ 1 项，或肾活检狼疮肾炎 + ANA/抗dsDNA 阳性）`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
         }
-        lines.push(`总分：${r.totalScore} 分（临床域 ${r.clinicalScore} 分 + 免疫域 ${r.immunoScore} 分；阈值 ≥ 10 分且 ≥ 1 项临床条目）`);
-        lines.push(`评估结论：${r.headline}`);
-        return lines.join('\n');
       }
 
       if (state.activeDisease === 'spa') {
@@ -2452,91 +2560,202 @@
       `;
     }
 
-    // --- SLE (2019 EULAR/ACR) ---
+    // --- SLE (2019 EULAR/ACR & 2012 SLICC) ---
     function renderSLEWorkspace() {
-      const res = evaluateSLE();
-      const renderDomainCard = (domRes) => {
-        const { domain, selected, score } = domRes;
-        const multiNote = selected.length > 1 ? `已选 ${selected.length} 项 · 域内取最高` : '';
-        return `
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title-row">
-                  <span class="domain-badge">${domain.code}</span>
-                  <h3 class="card-title">${domain.title}</h3>
-                  ${multiNote ? `<span class="info-tag">${multiNote}</span>` : ''}
+      const is2019 = state.sleVersion === 'eular2019';
+
+      const formAndSummary = is2019 ? (() => {
+        const res = evaluateSLE();
+        const renderDomainCard = (domRes) => {
+          const { domain, selected, score } = domRes;
+          const multiNote = selected.length > 1 ? `已选 ${selected.length} 项 · 域内取最高` : '';
+          return `
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">${domain.code}</span>
+                    <h3 class="card-title">${domain.title}</h3>
+                    ${multiNote ? `<span class="info-tag">${multiNote}</span>` : ''}
+                  </div>
+                  <p class="card-sub">域内仅计最高分（不重复累加），既往或目前出现且无更合理解释即可勾选</p>
                 </div>
-                <p class="card-sub">域内仅计最高分（不重复累加），既往或目前出现且无更合理解释即可勾选</p>
+                <span class="score-pill tabular ${score > 0 ? 'active' : ''}">
+                  ${score > 0 ? `+${score} 分` : `最高 ${domain.maxScore} 分`}
+                </span>
               </div>
-              <span class="score-pill tabular ${score > 0 ? 'active' : ''}">
-                ${score > 0 ? `+${score} 分` : `最高 ${domain.maxScore} 分`}
-              </span>
-            </div>
-            <div class="option-list">
-              ${domain.items.map(it => renderCheckCard(
-                'sle-toggle',
-                it.id,
-                it.label,
-                it.desc,
-                !!state.sle.checked[it.id],
-                `<span class="opt-pts tabular">+${it.score} 分</span>`
-              )).join('')}
-            </div>
-          </section>
+              <div class="option-list">
+                ${domain.items.map(it => renderCheckCard(
+                  'sle-toggle',
+                  it.id,
+                  it.label,
+                  it.desc,
+                  !!state.sle.checked[it.id],
+                  `<span class="opt-pts tabular">+${it.score} 分</span>`
+                )).join('')}
+              </div>
+            </section>
+          `;
+        };
+
+        const clinicalDomCards = res.domainResults.filter(r => r.domain.group === 'clinical').map(renderDomainCard).join('');
+        const immunoDomCards = res.domainResults.filter(r => r.domain.group === 'immunology').map(renderDomainCard).join('');
+        const meter = renderMeter('当前总积分（临床 + 免疫）', res.totalScore, 20, '分', 10, res.status);
+        const scoredDomains = res.domainResults.filter(r => r.selected.length > 0);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">分域计分汇总（临床 ${res.clinicalScore} 分 · 免疫 ${res.immunoScore} 分）</div>
+            ${scoredDomains.length ? scoredDomains.map(r => `
+              <div class="breakdown-row">
+                <div>
+                  <div style="font-weight:600;">${r.domain.title}</div>
+                  <div class="breakdown-sub">${r.maxItem.label}${r.selected.length > 1 ? `（等 ${r.selected.length} 项，取最高）` : ''}</div>
+                </div>
+                <span class="breakdown-pts tabular">+${r.score}</span>
+              </div>
+            `).join('') : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何临床或免疫学条目</div>'}
+          </div>
         `;
-      };
 
-      const clinicalDomCards = res.domainResults.filter(r => r.domain.group === 'clinical').map(renderDomainCard).join('');
-      const immunoDomCards = res.domainResults.filter(r => r.domain.group === 'immunology').map(renderDomainCard).join('');
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">入组前提条件（Entry Criterion）</h3>
+                    <p class="card-sub">若 ANA 从未阳性（< 1:80），则不能使用 2019 EULAR/ACR 标准归类为 SLE</p>
+                  </div>
+                  <span class="score-pill">强制入组</span>
+                </div>
+                ${renderPrereqRow('sle-ana', 'anaPositive', '既往或目前抗核抗体 ANA ≥ 1:80（HEp-2 细胞或等效检测阳性）', '不必与临床症状同时出现，病史中任何一次阳性即满足入组前提', state.sle.anaPositive)}
+              </section>
 
-      const meter = renderMeter('当前总积分（临床 + 免疫）', res.totalScore, 20, '分', 10, res.status);
-      const scoredDomains = res.domainResults.filter(r => r.selected.length > 0);
-      const breakdown = `
-        <div class="breakdown">
-          <div class="breakdown-title">分域计分汇总（临床 ${res.clinicalScore} 分 · 免疫 ${res.immunoScore} 分）</div>
-          ${scoredDomains.length ? scoredDomains.map(r => `
-            <div class="breakdown-row">
-              <div>
-                <div style="font-weight:600;">${r.domain.title}</div>
-                <div class="breakdown-sub">${r.maxItem.label}${r.selected.length > 1 ? `（等 ${r.selected.length} 项，取最高）` : ''}</div>
-              </div>
-              <span class="breakdown-pts tabular">+${r.score}</span>
+              <div class="section-group-label">临床域（7 个维度 · 至少满足 1 项）</div>
+              ${clinicalDomCards}
+
+              <div class="section-group-label">免疫学域（3 个维度）</div>
+              ${immunoDomCards}
             </div>
-          `).join('') : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何临床或免疫学条目</div>'}
-        </div>
-      `;
+            ${renderSummaryShell(res, 'ANA+ 且 ≥10 分', meter, breakdown)}
+          </div>
+        `;
+      })() : (() => {
+        const s = state.sleSlicc;
+        const res = evaluateSLESlicc();
+        const hasHemolysis = !!s.clinical.slicc_c9;
+
+        const armsHtml = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.standardPathMet ? 'met' : ''}">
+              <div class="arm-title">条目路径 ${res.standardPathMet ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">合计 ${res.totalCount}/4 项（临床 ${res.clinicalCount} + 免疫 ${res.immunoCount}，各 ≥1）</div>
+            </div>
+            <div class="arm-card ${res.biopsyPathMet ? 'met' : ''}">
+              <div class="arm-title">肾活检路径 ${res.biopsyPathMet ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">狼疮肾炎病理（${s.biopsyLN ? '有' : '无'}）+ ANA/dsDNA（${res.hasAnaOrDsdna ? '+' : '-'}）</div>
+            </div>
+          </div>
+        `;
+
+        const meter = renderMeter('已满足条目总数（临床 + 免疫）', res.totalCount, 17, '项', 4, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选条目汇总（临床 ${res.clinicalCount} 项 · 免疫 ${res.immunoCount} 项）</div>
+            ${s.biopsyLN ? '<div class="breakdown-row"><span><strong style="color:var(--primary);margin-right:6px;">★</strong>肾活检证实狼疮性肾炎</span></div>' : ''}
+            ${res.checkedClinical.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>[临床${it.index}] ${it.title}</span></div>`).join('')}
+            ${res.countedImmuno.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>[免疫${it.index}] ${it.title}</span></div>`).join('')}
+            ${res.coombsExcluded ? '<div class="breakdown-row"><span style="color:var(--warning);">! 直接 Coombs 阳性已合并溶血性贫血，不重复计分</span></div>' : ''}
+            ${!s.biopsyLN && res.totalCount === 0 ? '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何临床或免疫学条目</div>' : ''}
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">肾活检直接归类路径（可选豁免）</h3>
+                    <p class="card-sub">若经肾活检证实狼疮性肾炎，且合并 ANA 阳性或抗 dsDNA 阳性，可直接归类为 SLE（不受 4 项限制）</p>
+                  </div>
+                  <span class="score-pill">直接归类</span>
+                </div>
+                <label class="override-box ${s.biopsyLN ? 'checked' : ''}">
+                  <input data-toggle-box="slicc-biopsy" type="checkbox" ${s.biopsyLN ? 'checked' : ''} />
+                  <span class="override-text">
+                    <strong>经肾活检病理证实为狼疮性肾炎（Lupus Nephritis）</strong>
+                    — 请同时在下方免疫学标准中确认 ANA 阳性或抗 dsDNA 抗体阳性。
+                  </span>
+                </label>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">临床</span>
+                      <h3 class="card-title">临床标准（11 项 · 至少满足 1 项）</h3>
+                    </div>
+                    <p class="card-sub">各项不必同时存在，病程中累计出现且无其他更合理解释即可勾选</p>
+                  </div>
+                  <span class="score-pill active tabular">已选 ${res.clinicalCount} / 11 项</span>
+                </div>
+                <div class="option-list">
+                  ${SLE_SLICC_CLINICAL.map(it => renderCheckCard(
+                    'slicc-clinical',
+                    it.id,
+                    `${it.index}. ${it.title}`,
+                    it.desc,
+                    !!s.clinical[it.id]
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">免疫</span>
+                      <h3 class="card-title">免疫学标准（6 项 · 至少满足 1 项）</h3>
+                    </div>
+                    <p class="card-sub">满足总计 ≥ 4 项（含 ≥ 1 项临床 + ≥ 1 项免疫）即符合 2012 SLICC 分类标准</p>
+                  </div>
+                  <span class="score-pill active tabular">有效 ${res.immunoCount} / 6 项</span>
+                </div>
+                <div class="option-list">
+                  ${SLE_SLICC_IMMUNO.map(it => {
+                    const isCoombsBlocked = it.id === 'slicc_i6' && hasHemolysis;
+                    const extraTag = isCoombsBlocked ? '<span class="warn-tag">已计溶血性贫血，本项不重复计分</span>' : '';
+                    return renderCheckCard(
+                      'slicc-immuno',
+                      it.id,
+                      `${it.index}. ${it.title}${extraTag}`,
+                      it.desc,
+                      !!s.immuno[it.id]
+                    );
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '≥4 项或肾活检路径', armsHtml + meter, breakdown)}
+          </div>
+        `;
+      })();
 
       return `
         <div class="subbar">
           <div>
-            <h2 class="subbar-title">系统性红斑狼疮（SLE · 2019 EULAR/ACR 分类标准）</h2>
-            <p class="subbar-desc">强制入组条件：ANA ≥ 1:80；临床 + 免疫 10 大域（每域取最高分）总分 ≥ 10 分且至少含 1 项临床条目</p>
+            <h2 class="subbar-title">系统性红斑狼疮（Systemic Lupus Erythematosus, SLE）</h2>
+            <p class="subbar-desc">支持国际现行 2019 EULAR/ACR 加权积分标准与经典 2012 SLICC 条目标准切换对照</p>
           </div>
-          <span class="score-pill active tabular">阈值 ≥ 10 分</span>
+          <div class="seg-group" role="tablist" aria-label="SLE 标准版本切换">
+            <button type="button" role="tab" aria-selected="${is2019}" data-action="sle-version" data-val="eular2019" class="seg-btn">2019 EULAR/ACR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${!is2019}" data-action="sle-version" data-val="slicc2012" class="seg-btn">2012 SLICC 标准</button>
+          </div>
         </div>
         ${renderQuickBar()}
-        <div class="workspace">
-          <div class="stack">
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">入组前提条件（Entry Criterion）</h3>
-                  <p class="card-sub">若 ANA 从未阳性（< 1:80），则不能使用 2019 EULAR/ACR 标准归类为 SLE</p>
-                </div>
-                <span class="score-pill">强制入组</span>
-              </div>
-              ${renderPrereqRow('sle-ana', 'anaPositive', '既往或目前抗核抗体 ANA ≥ 1:80（HEp-2 细胞或等效检测阳性）', '不必与临床症状同时出现，病史中任何一次阳性即满足入组前提', state.sle.anaPositive)}
-            </section>
-
-            <div class="section-group-label">临床域（7 个维度 · 至少满足 1 项）</div>
-            ${clinicalDomCards}
-
-            <div class="section-group-label">免疫学域（3 个维度）</div>
-            ${immunoDomCards}
-          </div>
-          ${renderSummaryShell(res, 'ANA+ 且 ≥10 分', meter, breakdown)}
-        </div>
+        ${formAndSummary}
       `;
     }
 
@@ -2959,7 +3178,13 @@
         if (state.raVersion === '2010') { res = evaluateRA2010(); titleText = `2010 RA：${res.totalScore}/10 分`; }
         else { res = evaluateRA1987(); titleText = `1987 RA：${res.count}/7 项`; }
       } else if (state.activeDisease === 'sle') {
-        res = evaluateSLE(); titleText = `2019 SLE：${res.totalScore} 分`;
+        if (state.sleVersion === 'eular2019') {
+          res = evaluateSLE();
+          titleText = `2019 SLE：${res.totalScore} 分`;
+        } else {
+          res = evaluateSLESlicc();
+          titleText = `2012 SLICC：${res.totalCount} 项`;
+        }
       } else if (state.activeDisease === 'spa') {
         if (state.spaVersion === 'asas2009') { res = evaluateSpaAsas(); titleText = `2009 ASAS SpA`; }
         else { res = evaluateSpaNy(); titleText = `1984 纽约 AS：${res.cCount}/3 临床`; }
@@ -3014,7 +3239,11 @@
           state.ra1987.checked = {};
         }
       } else if (state.activeDisease === 'sle') {
-        state.sle = { anaPositive: null, checked: {} };
+        if (state.sleVersion === 'eular2019') {
+          state.sle = { anaPositive: null, checked: {} };
+        } else {
+          state.sleSlicc = { biopsyLN: false, clinical: {}, immuno: {} };
+        }
       } else if (state.activeDisease === 'spa') {
         if (state.spaVersion === 'asas2009') {
           state.spaAsas = { chronicBackPain: null, ageUnder45: null, sacroiliitis: false, hlaB27: false, features: {} };
@@ -3049,10 +3278,20 @@
           state.ra1987.checked = pos ? { c1: true, c2: true, c3: true, c4: true, c6: true } : { c1: true, c3: true, c6: true };
         }
       } else if (state.activeDisease === 'sle') {
-        state.sle.anaPositive = true;
-        state.sle.checked = pos
-          ? { sle_acle: true, sle_oral_ulcer: true, sle_leukopenia: true, sle_c_both: true, sle_dsdna_sm: true }
-          : { sle_alopecia: true, sle_leukopenia: true, sle_c_one: true };
+        if (state.sleVersion === 'eular2019') {
+          state.sle.anaPositive = true;
+          state.sle.checked = pos
+            ? { sle_acle: true, sle_oral_ulcer: true, sle_leukopenia: true, sle_c_both: true, sle_dsdna_sm: true }
+            : { sle_alopecia: true, sle_leukopenia: true, sle_c_one: true };
+        } else {
+          state.sleSlicc.biopsyLN = false;
+          state.sleSlicc.clinical = pos
+            ? { slicc_c1: true, slicc_c5: true, slicc_c10: true }
+            : { slicc_c4: true, slicc_c10: true };
+          state.sleSlicc.immuno = pos
+            ? { slicc_i1: true, slicc_i2: true, slicc_i5: true }
+            : { slicc_i1: true };
+        }
       } else if (state.activeDisease === 'spa') {
         if (state.spaVersion === 'asas2009') {
           state.spaAsas.chronicBackPain = true;
@@ -3150,6 +3389,10 @@
           state.raVersion = btn.dataset.val;
           render();
           return;
+        case 'sle-version':
+          state.sleVersion = btn.dataset.val;
+          render();
+          return;
         case 'spa-version':
           state.spaVersion = btn.dataset.val;
           render();
@@ -3207,6 +3450,18 @@
         case 'sle-toggle': {
           const id = btn.dataset.item;
           state.sle.checked[id] = !state.sle.checked[id];
+          render();
+          return;
+        }
+        case 'slicc-clinical': {
+          const id = btn.dataset.item;
+          state.sleSlicc.clinical[id] = !state.sleSlicc.clinical[id];
+          render();
+          return;
+        }
+        case 'slicc-immuno': {
+          const id = btn.dataset.item;
+          state.sleSlicc.immuno[id] = !state.sleSlicc.immuno[id];
           render();
           return;
         }
@@ -3277,6 +3532,9 @@
         render();
       } else if (box === 'gout-msu') {
         state.gout.msuProven = e.target.checked;
+        render();
+      } else if (box === 'slicc-biopsy') {
+        state.sleSlicc.biopsyLN = e.target.checked;
         render();
       }
     });
