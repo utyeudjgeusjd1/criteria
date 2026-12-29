@@ -1823,6 +1823,123 @@
       { id: 'bp5', index: 5, isRash: true, title: '特征性皮肌炎皮疹', desc: '上眼睑紫红色水肿性红斑（向阳疹）及/或掌指、指间关节、肘、膝伸侧紫红色鳞屑性斑丘疹（Gottron 丘疹/征）' }
     ];
 
+    // --- IIM 2020 ENMC Dermatomyositis Classification Criteria (239th ENMC Workshop, Mammen et al. 2020) ---
+    const IIM_ENMC_SKIN = [
+      {
+        id: 'enmc_gottron_sign',
+        label: 'Gottron 征（Gottron’s sign）',
+        desc: '掌指、指间、肘、膝、踝等关节伸侧对称性紫红色斑片/红斑（非丘疹）'
+      },
+      {
+        id: 'enmc_gottron_pap',
+        label: 'Gottron 丘疹（Gottron’s papules）或等效溃疡性皮损',
+        desc: 'MCP / PIP / DIP 关节伸侧紫红色丘疹伴鳞屑；注：MCP/PIP/DIP 伸侧溃疡性皮损（如抗 MDA5 阳性 DM）等同于 Gottron 丘疹'
+      },
+      {
+        id: 'enmc_heliotrope',
+        label: '向阳疹（Heliotrope rash）',
+        desc: '双上眼睑及眶周紫红色/淡紫色红斑，伴或不伴眼睑水肿'
+      }
+    ];
+
+    const IIM_ENMC_MUSCLE = [
+      {
+        id: 'enmc_m_weak',
+        index: 1,
+        label: '1. 近端肌无力（Proximal muscle weakness）',
+        desc: '临床查体证实的对称性四肢近端肌群（肩带肌、骨盆带肌）无力',
+        standalone: false
+      },
+      {
+        id: 'enmc_m_enzymes',
+        index: 2,
+        label: '2. 血清肌酶升高（Elevated muscle enzymes）',
+        desc: '血清 CK、醛缩酶、LDH、AST 或 ALT 升高超过正常上限',
+        standalone: false
+      },
+      {
+        id: 'enmc_m_sugg',
+        index: 3,
+        label: '3. 提示性 DM 肌肉活检表现（Suggestive DM biopsy）',
+        desc: '淋巴细胞浸润（常位于血管周围），伴束周病变证据（束周为主肌纤维 COX 染色浅染及/或 NCAM/CD56 染色阳性）',
+        standalone: false
+      },
+      {
+        id: 'enmc_m_def',
+        index: 4,
+        label: '4. 确诊性 DM 肌肉活检表现（Definitive DM biopsy）',
+        desc: '肌束周萎缩（Perifascicular atrophy）和/或肌束周 MxA 过表达，伴罕见或无肌束周坏死',
+        standalone: true
+      }
+    ];
+
+    const IIM_ENMC_DMSA = [
+      {
+        id: 'enmc_ab_tif1',
+        short: '抗 TIF1-γ',
+        label: '抗 TIF1-γ 抗体（Anti-TIF1-γ）',
+        subtype: '抗 TIF1-γ 阳性皮肌炎（Anti-TIF1-γ DM）',
+        desc: '成人患者与恶性肿瘤高度相关，常伴广泛皮肤红斑及吞咽困难',
+        tip: '抗 TIF1-γ 阳性成人 DM 恶性肿瘤风险显著增高，强烈建议完善全身肿瘤筛查（如胸部/腹盆部 CT、胃肠镜或必要时 PET-CT）并在随访 3 年内保持监测。'
+      },
+      {
+        id: 'enmc_ab_nxp2',
+        short: '抗 NXP2',
+        label: '抗 NXP2 抗体（Anti-NXP2）',
+        subtype: '抗 NXP2 阳性皮肌炎（Anti-NXP2 DM）',
+        desc: '常伴皮下钙质沉着、明显肌无力、皮下水肿及成人肿瘤风险',
+        tip: '抗 NXP2 阳性 DM 易伴显著肌无力、吞咽困难、皮下水肿/钙质沉着，且成人恶性肿瘤风险增高，建议加强肿瘤排查及肌力/吞咽功能评估。'
+      },
+      {
+        id: 'enmc_ab_mi2',
+        short: '抗 Mi2',
+        label: '抗 Mi2 抗体（Anti-Mi2）',
+        subtype: '抗 Mi2 阳性皮肌炎（Anti-Mi2 DM）',
+        desc: '多呈经典皮肌炎皮疹与较高 CK 升高，对激素治疗反应通常良好',
+        tip: '抗 Mi2 阳性 DM 多呈典型皮疹及较明显肌酶升高，通常对糖皮质激素反应良好，合并 ILD 及恶性肿瘤的风险相对较低。'
+      },
+      {
+        id: 'enmc_ab_mda5',
+        short: '抗 MDA5',
+        label: '抗 MDA5 抗体（Anti-MDA5）',
+        subtype: '抗 MDA5 阳性皮肌炎（Anti-MDA5 DM）',
+        desc: '常呈无肌病性/低肌病性皮肌炎（CADM）、皮肤溃疡/掌侧丘疹，高危合并快速进展型间质性肺病（RP-ILD）',
+        tip: '【高危预警】抗 MDA5 阳性 DM 极高危合并快速进展型间质性肺病（RP-ILD），建议立即行胸部 HRCT、肺功能（含 DLCO）、血气及铁蛋白评估，并及早启动联合免疫抑制治疗。'
+      },
+      {
+        id: 'enmc_ab_sae',
+        short: '抗 SAE',
+        label: '抗 SAE 抗体（Anti-SAE）',
+        subtype: '抗 SAE 阳性皮肌炎（Anti-SAE DM）',
+        desc: '常以广泛皮肤红斑首发、后续出现肌炎及吞咽困难',
+        tip: '抗 SAE 阳性 DM 常先以广泛皮损起病，数月后可进展出现肌无力及吞咽困难，建议定期随访肌力、肌酶、肺部 HRCT 及肿瘤筛查。'
+      }
+    ];
+
+    const IIM_ENMC_EXCLUDE = [
+      {
+        id: 'enmc_ex_ars',
+        label: '抗合成酶抗体阳性（Jo-1 / PL-7 / PL-12 / EJ / OJ / KS / Ha / Zo）',
+        desc: 'ENMC 2020 明确规定归类为「抗合成酶综合征（ASS）」，而非 DM',
+        noRashName: '抗合成酶综合征（Anti-synthetase syndrome, ASS）',
+        withRashName: '伴皮肌炎样皮疹的抗合成酶综合征（ASS with a DM-like rash）'
+      },
+      {
+        id: 'enmc_ex_hmgcr',
+        label: '抗 HMGCR 抗体阳性（Anti-HMGCR）',
+        desc: 'ENMC 2020 明确规定归类为「免疫介导坏死性肌病（IMNM）」，而非 DM',
+        noRashName: '抗 HMGCR 阳性免疫介导坏死性肌病（Anti-HMGCR IMNM）',
+        withRashName: '伴皮肌炎样皮疹的抗 HMGCR 肌病（Anti-HMGCR myopathy with a DM-like rash）'
+      },
+      {
+        id: 'enmc_ex_srp',
+        label: '抗 SRP 抗体阳性（Anti-SRP）',
+        desc: 'ENMC 2020 明确规定归类为「免疫介导坏死性肌病（IMNM）」，而非 DM',
+        noRashName: '抗 SRP 阳性免疫介导坏死性肌病（Anti-SRP IMNM）',
+        withRashName: '伴皮肌炎样皮疹的抗 SRP 肌病（Anti-SRP myopathy with a DM-like rash）'
+      }
+    ];
+
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -1906,6 +2023,13 @@
         noBetterExplanation: null,
         ageGroup: null,
         checked: {}
+      },
+      iimEnmc: {
+        skinSigns: {},
+        skinBiopsy: false,
+        muscle: {},
+        dmsa: {},
+        excludeAb: {}
       },
       iimBP: {
         checked: {}
@@ -2621,6 +2745,119 @@
       };
     }
 
+    function evaluateIIMEnmc() {
+      const s = state.iimEnmc;
+      const checkedSkin = IIM_ENMC_SKIN.filter(it => !!s.skinSigns[it.id]);
+      const skinCount = checkedSkin.length;
+      const skinBiopsy = !!s.skinBiopsy;
+
+      const weak = !!s.muscle.enmc_m_weak;
+      const enzymes = !!s.muscle.enmc_m_enzymes;
+      const suggBiopsy = !!s.muscle.enmc_m_sugg;
+      const defBiopsy = !!s.muscle.enmc_m_def;
+      const checkedMuscle = IIM_ENMC_MUSCLE.filter(it => !!s.muscle[it.id]);
+
+      const muscleComboLabel = defBiopsy
+        ? '确诊性 DM 肌肉活检（第 4 项）'
+        : (weak && enzymes)
+          ? '近端肌无力 + 肌酶升高（1 + 2）'
+          : (weak && suggBiopsy)
+            ? '近端肌无力 + 提示性肌肉活检（1 + 3）'
+            : (enzymes && suggBiopsy)
+              ? '肌酶升高 + 提示性肌肉活检（2 + 3）'
+              : null;
+      const muscleFeatureMet = !!muscleComboLabel;
+
+      const checkedDmsa = IIM_ENMC_DMSA.filter(it => !!s.dmsa[it.id]);
+      const dmsaCount = checkedDmsa.length;
+      const checkedExclude = IIM_ENMC_EXCLUDE.filter(it => !!s.excludeAb[it.id]);
+
+      const pathSkinBiopsy = skinCount >= 2 && skinBiopsy;
+      const pathSkinMuscleOrAb = skinCount >= 1 && (muscleFeatureMet || dmsaCount > 0);
+      const anyChecked = skinCount > 0 || skinBiopsy || checkedMuscle.length > 0 || dmsaCount > 0 || checkedExclude.length > 0;
+
+      let subtype = null;
+      let cadmHint = false;
+      let status = 'incomplete', badge = '待勾选';
+      let headline = '请勾选典型皮肤表现、皮肤活检、肌肉特征及肌炎抗体';
+      let detail = '2020 ENMC 标准要求必须具备皮肌炎典型皮损：满足「路径一（≥2 项皮损 + 界面皮炎）」或「路径二（≥1 项皮损 + DM 肌肉特征或 DMSA 阳性）」，且除外抗合成酶 / 抗 HMGCR / 抗 SRP 抗体。';
+      let clinicalTip = '2020 ENMC（第 239 届国际研讨会）首次将 5 种皮肌炎特异性抗体（TIF1-γ、NXP2、Mi2、MDA5、SAE）及肌束周 MxA 过表达纳入核心分类体系，并实现基于抗体的精准亚型分层。';
+
+      if (checkedExclude.length > 0) {
+        status = 'ineligible';
+        badge = '归类为非 DM 肌炎';
+        const reclassNames = checkedExclude.map(ex => skinCount > 0 ? ex.withRashName : ex.noRashName);
+        subtype = reclassNames.join(' / ');
+        headline = `不归类为皮肌炎（DM），按 2020 ENMC 归类为：${subtype}`;
+        detail = `已检出排除性肌炎抗体（${checkedExclude.map(e => e.label.split('（')[0]).join('、')}）。2020 ENMC 明确规定此类患者应归类为抗合成酶综合征（ASS）或免疫介导坏死性肌病（IMNM），即使伴发皮肌炎样皮疹亦不归类为 DM。`;
+        clinicalTip = checkedExclude.some(e => e.id === 'enmc_ex_ars')
+          ? '抗合成酶综合征（ASS）高发间质性肺病（ILD）、技工手、关节炎及雷诺现象，建议完善胸部 HRCT 与肺功能评估。'
+          : '免疫介导坏死性肌病（IMNM，抗 HMGCR/SRP）多表现为显著肌酸激酶升高与近端肌无力，建议排查他汀暴露史（抗 HMGCR）、恶性肿瘤及早期强化免疫治疗。';
+      } else if (!anyChecked) {
+        // keep default incomplete
+      } else if (skinCount === 0) {
+        status = 'negative';
+        badge = '缺乏特征皮损';
+        headline = '暂不符合 2020 ENMC 皮肌炎（DM）分类标准（缺乏典型皮肤表现）';
+        detail = '2020 ENMC 明确规定：在缺乏典型皮肌炎皮肤体征（Gottron 征 / Gottron 丘疹 / 向阳疹）时，不可按本标准归类为 DM。';
+        clinicalTip = (muscleFeatureMet || dmsaCount > 0)
+          ? '患者已具备肌肉受累证据或 DMSA 阳性但尚无典型皮疹：临床上需警惕早期皮损尚未出现或「无皮疹皮肌炎（DM sine dermatitis）」，建议结合肌肉活检 MxA 免疫组化并切换「2017 EULAR/ACR 标准」综合评估。'
+          : '请先仔细查体评估双上眼睑、掌指/指间关节伸侧及肘膝伸侧皮损（包括抗 MDA5 常见的伸侧皮肤溃疡）。';
+      } else if (pathSkinBiopsy || pathSkinMuscleOrAb) {
+        status = 'positive';
+        badge = '符合 DM 分类';
+        if (dmsaCount === 1) {
+          subtype = checkedDmsa[0].subtype;
+        } else if (dmsaCount > 1) {
+          subtype = `${checkedDmsa.map(d => d.short).join(' + ')} 阳性皮肌炎`;
+        } else {
+          subtype = '自身抗体阴性皮肌炎（Autoantibody-negative DM）';
+        }
+        cadmHint = !muscleFeatureMet && !weak;
+
+        const paths = [];
+        if (pathSkinBiopsy) paths.push('路径一（≥2 项典型皮损 + 皮肤活检界面皮炎）');
+        if (pathSkinMuscleOrAb) {
+          const ev = [];
+          if (muscleFeatureMet) ev.push(`DM 肌肉特征[${muscleComboLabel}]`);
+          if (dmsaCount > 0) ev.push(`DMSA 阳性[${checkedDmsa.map(d => d.short).join('、')}]`);
+          paths.push(`路径二（≥1 项典型皮损 + ${ev.join(' 且 ')}）`);
+        }
+
+        headline = `符合 2020 ENMC 皮肌炎分类标准：${subtype}`;
+        detail = `已通过 ${paths.join(' 且 ')} 达标。${cadmHint ? '当前未见明确肌炎/近端肌无力表现，临床呈无肌病性皮肌炎（CADM）表型倾向。' : '合并肌肉受累特征，符合经典皮肌炎表型。'}`;
+
+        if (dmsaCount === 1) {
+          clinicalTip = checkedDmsa[0].tip;
+        } else if (dmsaCount > 1) {
+          clinicalTip = checkedDmsa.map(d => `${d.short}：${d.tip}`).join(' ');
+        } else {
+          clinicalTip = '归类为「自身抗体阴性皮肌炎」：建议复核是否已完整检测 5 种 DMSA（抗 TIF1-γ、NXP2、Mi2、MDA5、SAE），并常规完善胸部 HRCT 排查 ILD 及个体化肿瘤筛查。';
+        }
+      } else {
+        status = 'negative';
+        badge = '暂未达标';
+        headline = '暂不符合 2020 ENMC 皮肌炎（DM）分类标准';
+        if (skinCount >= 2) {
+          detail = `已具备 ${skinCount} / 3 项典型皮损，但尚未满足皮肤活检界面皮炎（路径一），亦未满足 DM 肌肉特征或任一 DMSA 阳性（路径二）。`;
+        } else {
+          detail = '当前仅具备 1 / 3 项典型皮损，尚缺少 DM 肌肉特征或任一 DMSA 阳性（路径二），亦未达路径一所需的 ≥2 项皮损 + 皮肤活检界面皮炎。';
+        }
+        clinicalTip = checkedMuscle.length === 1 && !defBiopsy
+          ? '注意：单有近端肌无力、单有肌酶升高或单有提示性肌肉活检尚不足以构成「DM 肌肉特征」，需满足「1+2 / 1+3 / 2+3 或 单独4（肌束周萎缩/MxA）」组合；建议完善肌炎抗体谱或皮肤活检进一步明确。'
+          : '建议完善皮肌炎特异性抗体谱（TIF1-γ、NXP2、Mi2、MDA5、SAE）、血清肌酶谱、皮肤活检（评估界面皮炎）或肌肉 MRI/活检。';
+      }
+
+      return {
+        checkedSkin, skinCount, skinBiopsy,
+        checkedMuscle, muscleFeatureMet, muscleComboLabel,
+        checkedDmsa, dmsaCount, checkedExclude,
+        pathSkinBiopsy, pathSkinMuscleOrAb,
+        subtype, cadmHint,
+        status, badge, headline, detail, clinicalTip
+      };
+    }
+
     function evaluateIIMBP() {
       const checkedItems = IIM_BP_ITEMS.filter(it => !!state.iimBP.checked[it.id]);
       const hasRash = !!state.iimBP.checked.bp5;
@@ -2891,6 +3128,21 @@
           }
           lines.push(`总分：${r.totalScore.toFixed(1)} 分 · IIM 患病概率：${r.probabilityPct}%`);
           if (r.subgroup) lines.push(`2017 亚型分类树提示：${r.subgroup}`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else if (state.iimVersion === 'enmc2020') {
+          const r = evaluateIIMEnmc();
+          const lines = [
+            '【皮肌炎（DM）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2020 ENMC（第 239 届国际研讨会）皮肌炎分类标准',
+            `典型皮肤体征（${r.skinCount} / 3 项）：${r.checkedSkin.length ? r.checkedSkin.map(i => i.label).join('、') : '无'}`,
+            `皮肤活检界面皮炎：${r.skinBiopsy ? '阳性' : '阴性/未做'}`,
+            `DM 肌肉特征：${r.muscleFeatureMet ? `满足（${r.muscleComboLabel}）` : (r.checkedMuscle.length ? `未达组合要求（仅勾：${r.checkedMuscle.map(i => i.label).join('、')}）` : '无/未做')}`,
+            `皮肌炎特异性抗体（DMSAs）：${r.checkedDmsa.length ? r.checkedDmsa.map(i => i.short).join('、') : '均阴性/未检出'}`,
+            `排除性肌炎抗体（抗合成酶/HMGCR/SRP）：${r.checkedExclude.length ? r.checkedExclude.map(i => i.label).join('、') : '无'}`
+          ];
+          if (r.subtype) lines.push(`血清学/亚型归类：${r.subtype}${r.cadmHint ? '（无肌病性表型 / CADM 倾向）' : ''}`);
           lines.push(`评估结论：${r.headline}`);
           return lines.join('\n');
         } else {
@@ -4108,11 +4360,11 @@
       `;
     }
 
-    // --- IIM (2017 EULAR/ACR & 1975 Bohan & Peter) ---
+    // --- IIM (2017 EULAR/ACR, 2020 ENMC DM & 1975 Bohan & Peter) ---
     function renderIIMWorkspace() {
-      const is2017 = state.iimVersion === 'eular2017';
+      const ver = state.iimVersion;
 
-      const bodyHtml = is2017 ? (() => {
+      const bodyHtml = ver === 'eular2017' ? (() => {
         const s = state.iim2017;
         const res = evaluateIIM2017();
         const wb = s.withBiopsy;
@@ -4244,6 +4496,177 @@
             ${renderSummaryShell(res, wb ? '≥6.7 很可能 / ≥8.7 明确' : '≥5.5 很可能 / ≥7.5 明确', probCards + meter, breakdown)}
           </div>
         `;
+      })() : ver === 'enmc2020' ? (() => {
+        const s = state.iimEnmc;
+        const res = evaluateIIMEnmc();
+
+        const pathCards = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.pathSkinBiopsy && !res.checkedExclude.length ? 'met' : ''}">
+              <div class="arm-title">路径一（皮肤+活检 / CADM）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${res.pathSkinBiopsy && !res.checkedExclude.length ? 'var(--success)' : 'var(--muted)'};">
+                ${res.checkedExclude.length ? '已触发排除抗体' : (res.pathSkinBiopsy ? '✓ 已满足' : '未满足')}
+              </div>
+              <div class="arm-sub">典型皮损 ${res.skinCount}/2 · 界面皮炎${res.skinBiopsy ? '阳性' : '未选'}</div>
+            </div>
+            <div class="arm-card ${res.pathSkinMuscleOrAb && !res.checkedExclude.length ? 'met' : ''}">
+              <div class="arm-title">路径二（皮肤+肌肉或 DMSA）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${res.pathSkinMuscleOrAb && !res.checkedExclude.length ? 'var(--success)' : 'var(--muted)'};">
+                ${res.checkedExclude.length ? '已触发排除抗体' : (res.pathSkinMuscleOrAb ? '✓ 已满足' : '未满足')}
+              </div>
+              <div class="arm-sub">皮损 ${res.skinCount}/1 · 肌肉${res.muscleFeatureMet ? '达标' : '未达标'} · DMSA ${res.dmsaCount} 项</div>
+            </div>
+          </div>
+        `;
+
+        const subtypeBanner = res.subtype ? `
+          <div class="breakdown" style="margin-top:10px;border-color:${res.status === 'positive' ? 'var(--success)' : 'var(--danger)'};">
+            <div class="breakdown-title">${res.status === 'positive' ? '2020 ENMC 抗体/临床亚型归类' : '2020 ENMC 非 DM 重新归类'}</div>
+            <div style="font-size:13.5px;font-weight:700;color:${res.status === 'positive' ? 'var(--success)' : 'var(--danger)'};line-height:1.5;">
+              ${res.subtype}
+            </div>
+            ${res.cadmHint ? '<div style="font-size:12px;color:var(--muted);margin-top:4px;">表型备注：未见明确肌炎/近端肌无力，呈临床无肌病性皮肌炎（CADM）倾向</div>' : ''}
+          </div>
+        ` : '';
+
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">核心维度核对汇总</div>
+            <div class="breakdown-row">
+              <span>典型皮损（必需）</span>
+              <span class="tabular" style="font-weight:700;color:${res.skinCount > 0 ? 'var(--success)' : 'var(--muted)'};">${res.skinCount} / 3 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>皮肤活检界面皮炎</span>
+              <span style="font-weight:700;color:${res.skinBiopsy ? 'var(--success)' : 'var(--muted)'};">${res.skinBiopsy ? '阳性' : '无/未做'}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>DM 肌肉特征</span>
+              <span style="font-weight:700;color:${res.muscleFeatureMet ? 'var(--success)' : 'var(--muted)'};">${res.muscleFeatureMet ? '满足' : (res.checkedMuscle.length ? '组合不足' : '无/未做')}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>DMSA（5 项）</span>
+              <span style="font-weight:700;color:${res.dmsaCount > 0 ? 'var(--primary)' : 'var(--muted)'};">${res.dmsaCount ? res.checkedDmsa.map(d => d.short).join('、') : '均阴性/未做'}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>排除性抗体（ASS/IMNM）</span>
+              <span style="font-weight:700;color:${res.checkedExclude.length ? 'var(--danger)' : 'var(--success)'};">${res.checkedExclude.length ? `检出 ${res.checkedExclude.length} 项` : '无'}</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">皮肤</span>
+                      <h3 class="card-title">典型皮肌炎皮肤体征与皮肤活检（必需前提）</h3>
+                    </div>
+                    <p class="card-sub">无典型皮肤表现不可归类为 DM；路径一需 ≥2 项体征 + 皮肤活检界面皮炎，路径二需 ≥1 项体征 +（DM 肌肉特征或 DMSA）</p>
+                  </div>
+                  <span class="score-pill tabular ${res.skinCount > 0 ? 'active' : ''}">
+                    体征 ${res.skinCount} / 3 项
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ENMC_SKIN.map(it => renderCheckCard(
+                    'iim-enmc-skin',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.skinSigns[it.id]
+                  )).join('')}
+                  ${renderCheckCard(
+                    'iim-enmc-skin-biopsy',
+                    'enmc_interface_derm',
+                    '皮肤活检示界面皮炎（Interface dermatitis）<span class="info-tag">路径一 CADM 病理证据</span>',
+                    '基底细胞液化变性、真皮-表皮交界处炎症细胞浸润，常伴表皮萎缩及真皮黏蛋白沉积',
+                    !!s.skinBiopsy
+                  )}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">抗体</span>
+                      <h3 class="card-title">皮肌炎特异性自身抗体（DMSAs · 5 项）</h3>
+                    </div>
+                    <p class="card-sub">检出任一项并具备 ≥1 项典型皮损即可归类为 DM，并按对应抗体自动细分亚型；均阴性者达标后归为「自身抗体阴性皮肌炎」</p>
+                  </div>
+                  <span class="score-pill tabular ${res.dmsaCount > 0 ? 'active' : ''}">
+                    ${res.dmsaCount > 0 ? `阳性 ${res.dmsaCount} 项` : '5 项可选'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ENMC_DMSA.map(it => renderCheckCard(
+                    'iim-enmc-dmsa',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.dmsa[it.id]
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">肌肉</span>
+                      <h3 class="card-title">皮肌炎肌肉特征（DM Muscle Features · 4 项）</h3>
+                    </div>
+                    <p class="card-sub">满足「(1+2)、(1+3)、(2+3) 或 单独(4)」任一组合即认定存在 DM 肌肉特征（与 ≥1 项典型皮损构成路径二）</p>
+                  </div>
+                  <span class="score-pill tabular ${res.muscleFeatureMet ? 'active' : ''}">
+                    ${res.muscleFeatureMet ? '✓ 已满足肌肉特征' : '未达组合'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ENMC_MUSCLE.map(it => renderCheckCard(
+                    'iim-enmc-muscle',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.muscle[it.id],
+                    it.standalone ? '<span class="opt-pts">单项即达标</span>' : ''
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">排除</span>
+                      <h3 class="card-title">非 DM 肌炎特异性抗体核查（重新归类规则）</h3>
+                    </div>
+                    <p class="card-sub">默认均阴性；若检出抗合成酶、抗 HMGCR 或抗 SRP 抗体，按 2020 ENMC 不归类为 DM（即使合并皮肌炎样皮疹）</p>
+                  </div>
+                  <span class="score-pill tabular ${res.checkedExclude.length ? 'negative' : ''}">
+                    ${res.checkedExclude.length ? `已检出 ${res.checkedExclude.length} 项` : '无排除抗体'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ENMC_EXCLUDE.map(ex => renderCheckCard(
+                    'iim-enmc-exclude',
+                    ex.id,
+                    ex.label,
+                    ex.desc,
+                    !!s.excludeAb[ex.id],
+                    '',
+                    'danger-opt'
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '2020 ENMC（239th Workshop）', pathCards + subtypeBanner, breakdown)}
+          </div>
+        `;
       })() : (() => {
         const s = state.iimBP;
         const res = evaluateIIMBP();
@@ -4287,11 +4710,12 @@
         <div class="subbar">
           <div>
             <h2 class="subbar-title">特发性炎性肌病（Idiopathic Inflammatory Myopathies, IIM）</h2>
-            <p class="subbar-desc">支持 2017 EULAR/ACR 概率积分模型（含无活检/含活检双权重与亚型分类树）及 1975 Bohan & Peter 经典标准</p>
+            <p class="subbar-desc">支持 2017 EULAR/ACR 概率积分模型、2020 ENMC 皮肌炎（DM）分类与抗体分型标准及 1975 Bohan & Peter 经典标准</p>
           </div>
           <div class="seg-group" role="tablist" aria-label="特发性炎性肌病标准版本切换">
-            <button type="button" role="tab" aria-selected="${is2017}" data-action="iim-version" data-val="eular2017" class="seg-btn">2017 EULAR/ACR（推荐）</button>
-            <button type="button" role="tab" aria-selected="${!is2017}" data-action="iim-version" data-val="bp1975" class="seg-btn">1975 Bohan & Peter</button>
+            <button type="button" role="tab" aria-selected="${ver === 'eular2017'}" data-action="iim-version" data-val="eular2017" class="seg-btn">2017 EULAR/ACR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${ver === 'enmc2020'}" data-action="iim-version" data-val="enmc2020" class="seg-btn">2020 ENMC（DM）</button>
+            <button type="button" role="tab" aria-selected="${ver === 'bp1975'}" data-action="iim-version" data-val="bp1975" class="seg-btn">1975 Bohan & Peter</button>
           </div>
         </div>
         ${renderQuickBar()}
@@ -4372,6 +4796,9 @@
         if (state.iimVersion === 'eular2017') {
           res = evaluateIIM2017();
           titleText = `2017 IIM：${res.totalScore.toFixed(1)} 分 (${res.probabilityPct}%)`;
+        } else if (state.iimVersion === 'enmc2020') {
+          res = evaluateIIMEnmc();
+          titleText = `2020 ENMC DM：皮损 ${res.skinCount}/3`;
         } else {
           res = evaluateIIMBP();
           titleText = `1975 B&P：${res.hasRash ? 'DM' : 'PM'} ${res.coreCount}/4`;
@@ -4458,6 +4885,8 @@
       } else if (state.activeDisease === 'iim') {
         if (state.iimVersion === 'eular2017') {
           state.iim2017 = { withBiopsy: state.iim2017.withBiopsy, noBetterExplanation: null, ageGroup: null, checked: {} };
+        } else if (state.iimVersion === 'enmc2020') {
+          state.iimEnmc = { skinSigns: {}, skinBiopsy: false, muscle: {}, dmsa: {}, excludeAb: {} };
         } else {
           state.iimBP = { checked: {} };
         }
@@ -4566,6 +4995,22 @@
               ? { iim_w_upper: true, iim_w_lower: true, iim_heliotrope: true, iim_gottron_pap: true, iim_enzymes: true }
               : { iim_w_upper: true, iim_w_lower: true, iim_enzymes: true };
           }
+        } else if (state.iimVersion === 'enmc2020') {
+          state.iimEnmc = pos
+            ? {
+                skinSigns: { enmc_gottron_pap: true, enmc_heliotrope: true },
+                skinBiopsy: false,
+                muscle: {},
+                dmsa: { enmc_ab_mda5: true },
+                excludeAb: {}
+              }
+            : {
+                skinSigns: { enmc_gottron_sign: true },
+                skinBiopsy: false,
+                muscle: { enmc_m_weak: true },
+                dmsa: {},
+                excludeAb: {}
+              };
         } else {
           state.iimBP.checked = pos
             ? { bp1: true, bp3: true, bp4: true, bp5: true }
@@ -4836,6 +5281,34 @@
         case 'iim-item': {
           const id = btn.dataset.item;
           state.iim2017.checked[id] = !state.iim2017.checked[id];
+          render();
+          return;
+        }
+        case 'iim-enmc-skin': {
+          const id = btn.dataset.item;
+          state.iimEnmc.skinSigns[id] = !state.iimEnmc.skinSigns[id];
+          render();
+          return;
+        }
+        case 'iim-enmc-skin-biopsy':
+          state.iimEnmc.skinBiopsy = !state.iimEnmc.skinBiopsy;
+          render();
+          return;
+        case 'iim-enmc-muscle': {
+          const id = btn.dataset.item;
+          state.iimEnmc.muscle[id] = !state.iimEnmc.muscle[id];
+          render();
+          return;
+        }
+        case 'iim-enmc-dmsa': {
+          const id = btn.dataset.item;
+          state.iimEnmc.dmsa[id] = !state.iimEnmc.dmsa[id];
+          render();
+          return;
+        }
+        case 'iim-enmc-exclude': {
+          const id = btn.dataset.item;
+          state.iimEnmc.excludeAb[id] = !state.iimEnmc.excludeAb[id];
           render();
           return;
         }
