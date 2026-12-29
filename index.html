@@ -1711,7 +1711,7 @@
                   type="button"
                   role="checkbox"
                   aria-checked="${checked}"
-                  data-item-1987="${it.id}"
+                  data-acr-item="${it.id}"
                   data-selected="${checked}"
                   class="opt-card"
                 >
@@ -2077,8 +2077,8 @@
         render();
         return;
       }
-      if (btn.dataset.item1987) {
-        const id = btn.dataset.item1987;
+      if (btn.dataset.acrItem) {
+        const id = btn.dataset.acrItem;
         state.ra1987.checked[id] = !state.ra1987.checked[id];
         render();
         return;
