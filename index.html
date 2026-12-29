@@ -1312,7 +1312,7 @@
     <footer class="footer">
       <div>
         <strong style="color:var(--ink);">临床免责声明：</strong>
-        本工具依据公开发表的国际风湿病分类标准（ACR / EULAR / ASAS）构建，仅供医学专业人员学习与临床辅助核对，不替代执业医师的综合诊断与个体化决策。所有数据仅在本地浏览器实时计算，不上传服务器。
+        本工具依据公开发表的国际风湿病分类标准（ACR / EULAR / ASAS / ENMC）构建，仅供医学专业人员学习与临床辅助核对，不替代执业医师的综合诊断与个体化决策。所有数据仅在本地浏览器实时计算，不上传服务器。
       </div>
       <div id="footer-stats" class="tabular" style="white-space:nowrap;"></div>
     </footer>
@@ -1940,6 +1940,196 @@
       }
     ];
 
+    // --- IIM 2016 ENMC IMNM Classification Criteria (224th ENMC Workshop, Allenbach et al. 2018) ---
+    const IIM_IMNM_CLINICAL = [
+      {
+        id: 'imnm_weak',
+        label: '近端肌无力（Proximal muscle weakness）',
+        desc: '查体证实的对称性四肢近端肌群（肩带肌、骨盆带肌）无力，常呈急性或亚急性进展，下肢常重于上肢'
+      },
+      {
+        id: 'imnm_ck',
+        label: '血清肌酸激酶（CK）升高（Elevated serum CK）',
+        desc: '血清 CK 高于实验室正常值上限（IMNM 患者 CK 常显著升高，多 > 10× ULN）'
+      }
+    ];
+
+    const IIM_IMNM_AB = [
+      {
+        id: 'imnm_ab_srp',
+        short: '抗 SRP',
+        label: '抗 SRP 抗体阳性（Anti-SRP autoantibody）',
+        subtype: '抗 SRP 肌病（Anti-SRP myopathy）',
+        desc: '检出抗信号识别颗粒（SRP）抗体；具备近端肌无力 + CK 升高时，按 2016 ENMC 无需肌肉活检即可确诊该亚型',
+        tip: '抗 SRP 肌病常表现为严重近端肌无力、较快出现肌肉脂肪替代，且吞咽困难、心脏及间质性肺病（10%–20%）风险较高，一般无显著恶性肿瘤风险增高；建议早期积极联合治疗（糖皮质激素 + 甲氨蝶呤 / 利妥昔单抗 ± IVIG）。'
+      },
+      {
+        id: 'imnm_ab_hmgcr',
+        short: '抗 HMGCR',
+        label: '抗 HMGCR 抗体阳性（Anti-HMGCR autoantibody）',
+        subtype: '抗 HMGCR 肌病（Anti-HMGCR myopathy）',
+        desc: '检出抗羟甲基戊二酰辅酶 A 还原酶（HMGCR）抗体；具备近端肌无力 + CK 升高时，无需肌肉活检即可确诊该亚型',
+        tip: '抗 HMGCR 肌病在成人中与他汀类药物（或红曲等含天然他汀饮食）暴露密切相关且停药后持续进展，>50 岁成人恶性肿瘤风险轻中度增高，建议行年龄适配肿瘤筛查；该亚型对 IVIG 反应极佳（激素不耐受或禁忌者甚至可考虑 IVIG 单药或早期联合）。'
+      }
+    ];
+
+    const IIM_IMNM_BIOPSY_CORE = [
+      {
+        id: 'imnm_bx_necrosis',
+        label: '不同时期的显著肌纤维坏死、肌吞噬与再生',
+        desc: '肌纤维坏死（necrotic myofibers）散在分布于肌束内，同时可见不同阶段的坏死、巨噬细胞肌吞噬（myophagocytosis）与肌纤维再生'
+      },
+      {
+        id: 'imnm_bx_pauci',
+        label: '稀疏淋巴细胞浸润（以巨噬细胞为主）',
+        desc: '炎症浸润稀疏（paucilymphocytic），以巨噬细胞为主，无显著 T/B 淋巴细胞浸润（不同于 DM 血管周浸润或 IBM 肌内膜浸润）'
+      }
+    ];
+
+    const IIM_IMNM_BIOPSY_SUPPORT = [
+      {
+        id: 'imnm_bx_mhc',
+        label: '多灶性肌膜 MHC-I 表达上调（MHC-II 通常阴性）',
+        desc: '免疫组化示散在/多灶性肌膜 MHC class I 上调而 MHC class II 通常阴性，有助与遗传性肌营养不良及 ASyS/IBM 鉴别'
+      },
+      {
+        id: 'imnm_bx_mac',
+        label: '肌膜补体 MAC（C5b-9）沉积（伴或不伴退变纤维 p62 蓄积）',
+        desc: '部分非坏死及坏死肌纤维膜可见 C5b-9 补体沉积，支持免疫介导坏死机制'
+      }
+    ];
+
+    const IIM_IMNM_EXCLUDE = [
+      {
+        id: 'imnm_ex_dm',
+        label: '肌肉活检示典型皮肌炎病理（肌束周萎缩或肌束周 MxA 过表达）',
+        desc: '提示皮肌炎（DM），不符合自身抗体阴性 IMNM 病理要求'
+      },
+      {
+        id: 'imnm_ex_ibm',
+        label: '肌肉活检示包涵体肌炎特征（镶边空泡或肌内膜淋巴细胞浸润非坏死肌纤维）',
+        desc: '提示包涵体肌炎（IBM），不符合 IMNM'
+      },
+      {
+        id: 'imnm_ex_other_msa',
+        label: '检出其他肌炎特异性抗体（抗合成酶抗体或 DMSA：TIF1-γ / NXP2 / Mi2 / MDA5 / SAE）',
+        desc: '2016 ENMC 规定「自身抗体阴性 IMNM」必须无任何肌炎特异性抗体（MSA）阳性'
+      }
+    ];
+
+    // --- IIM 2024 ENMC Antisynthetase Syndrome Classification Criteria (273rd ENMC Workshop, Stenzel et al. 2024) ---
+    const IIM_ASS_ANTIBODIES = [
+      {
+        id: 'ass_ab_jo1',
+        short: '抗 Jo-1',
+        isJo1: true,
+        label: '抗 Jo-1 抗体（抗组氨酰 tRNA 合成酶）',
+        desc: '最常见（约占 ASyS 的 60%–72%）；常伴突出肌炎与关节炎，50%–80% 合并 ILD，商业化 ELISA / 免疫印迹检测相对可靠'
+      },
+      {
+        id: 'ass_ab_pl7',
+        short: '抗 PL-7',
+        isJo1: false,
+        label: '抗 PL-7 抗体（抗苏氨酰 tRNA 合成酶）',
+        desc: '非 Jo-1 常见亚型；常以 ILD 首发且肺功能损害更显著，可伴心包/心肌受累；单一印迹弱阳性假阳性风险较高'
+      },
+      {
+        id: 'ass_ab_pl12',
+        short: '抗 PL-12',
+        isJo1: false,
+        label: '抗 PL-12 抗体（抗丙氨酰 tRNA 合成酶）',
+        desc: '多表现为孤立性或优势性 ILD，肌炎常较轻或隐匿，极易误诊为特发性肺纤维化或隐源性机化性肺炎'
+      },
+      {
+        id: 'ass_ab_ej',
+        short: '抗 EJ',
+        isJo1: false,
+        label: '抗 EJ 抗体（抗甘氨酰 tRNA 合成酶）',
+        desc: '常以 NSIP / OP 型 ILD 起病，伴或不伴肌炎，初期对免疫抑制剂应答较好但停减药易复发'
+      },
+      {
+        id: 'ass_ab_oj',
+        short: '抗 OJ',
+        isJo1: false,
+        isOJ: true,
+        label: '抗 OJ 抗体（抗异亮氨酰 tRNA 合成酶）',
+        desc: '识别多酶复合物构象表位，常规商业线性印迹灵敏度极低（可近 0%），可靠检测常依赖免疫沉淀（IP）或 IP-MS'
+      },
+      {
+        id: 'ass_ab_rare',
+        short: '罕见抗 ARS（KS/Zo/Ha/Ly/VRS）',
+        isJo1: false,
+        isRare: true,
+        label: '罕见抗 ARS 抗体（抗 KS / Zo / Ha / Ly / VRS）',
+        desc: '包括抗天冬酰胺/苯丙氨酸/酪氨酸/半胱氨酸/缬氨酰 tRNA 合成酶抗体；极罕见，强烈建议参考实验室第二种方法学确证'
+      }
+    ];
+
+    const IIM_ASS_CONFIDENCE = [
+      {
+        id: 'high',
+        badge: '明确路径',
+        label: '高置信度阳性（High-confidence test）',
+        desc: '金标准免疫沉淀（IP / IP-MS）阳性；或抗 Jo-1 经可靠 ELISA/印迹强阳性；或非 Jo-1 抗体经两种不同方法学交叉确证（或强阳性 +++ 伴 HEp-2 胞浆荧光 AC-19/AC-20 等充分实验室确证）'
+      },
+      {
+        id: 'medium',
+        badge: '很可能路径',
+        label: '中等置信度阳性（Medium-confidence test）',
+        desc: '仅单一常规商品化线性印迹/斑点印迹（LIA / Dot-blot）阳性（尤其是罕见非 Jo-1 抗体、弱-中度阳性 +/++ 或尚未经第二种方法学复核确证）'
+      },
+      {
+        id: 'negative',
+        badge: '阴性/未检',
+        label: '抗 ARS 阴性或尚未检出（Negative / Not tested）',
+        desc: '常规肌炎抗体谱未检出抗合成酶抗体（注意抗 OJ 等在常规印迹上易假阴性；可结合特征性 ASyS 肌肉活检病理进一步评估）'
+      }
+    ];
+
+    const IIM_ASS_TRIAD = [
+      {
+        id: 'ass_ild',
+        short: '间质性肺病（ILD）',
+        label: '间质性肺病（Interstitial Lung Disease, ILD）',
+        desc: '胸部 HRCT 证实间质性肺改变（常见 NSIP、OP 或 NSIP+OP 混合型，偶见 UIP），伴或不伴 FVC/DLCO 下降；ASyS 核心预后决定因素'
+      },
+      {
+        id: 'ass_myositis',
+        short: '肌炎（Myositis）',
+        label: '炎性肌病 / 肌炎（Myositis）',
+        desc: '对称性近端肌无力和/或血清肌酶（CK 等）升高，伴肌肉 MRI 水肿、肌源性 EMG 改变或肌肉活检证实肌炎'
+      },
+      {
+        id: 'ass_arthritis',
+        short: '关节炎（Arthritis）',
+        label: '炎症性关节炎（Arthritis，除外 OA 常见关节）',
+        desc: '查体证实的关节肿胀或压痛（可由超声/MRI 滑膜炎证实），累及小关节（MCP/PIP/第2–5 MTP/拇指IP/腕）或大关节（肩/肘/髋/膝/踝）；明确排除 DIP、第 1 CMC 及第 1 MTP 关节'
+      }
+    ];
+
+    const IIM_ASS_SUPPORTING = [
+      {
+        id: 'ass_sup_mh',
+        label: '技工手（Mechanic’s hands）',
+        desc: '双侧拇指尺侧、食中指桡侧对称性角化过度、皲裂、鳞屑斑块（无水疱及明显瘙痒，外用激素常抵抗；合并 ILD 的强预测指标 OR≈10）'
+      },
+      {
+        id: 'ass_sup_rp',
+        label: '雷诺现象（Raynaud’s phenomenon）',
+        desc: '遇冷或情绪刺激诱发肢端苍白-青紫-潮红变色，常伴甲襞毛细血管镜微血管异常'
+      },
+      {
+        id: 'ass_sup_rash',
+        label: '皮肌炎样皮疹（DM-like rash）',
+        desc: '向阳疹、Gottron 丘疹/征、面部或胸背部红斑等；合并抗 ARS 时按 ENMC 共识归类为 ASyS 而非 DM'
+      },
+      {
+        id: 'ass_sup_fever',
+        label: '不明原因发热（Unexplained fever）',
+        desc: '排除感染、肿瘤及药物热后的反复或持续性发热，常提示肺部或全身疾病活动'
+      }
+    ];
+
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -2030,6 +2220,24 @@
         muscle: {},
         dmsa: {},
         excludeAb: {}
+      },
+      iimImnm: {
+        noMimic: null,
+        clinical: {},
+        ab: {},
+        biopsyCore: {},
+        biopsySupport: {},
+        biopsyExclude: {}
+      },
+      iimAss: {
+        noBetterExplanation: null,
+        antibodies: {},
+        confidence: null,
+        ro52: false,
+        hep2Cyto: false,
+        triad: {},
+        supporting: {},
+        asysBiopsy: false
       },
       iimBP: {
         checked: {}
@@ -2858,6 +3066,291 @@
       };
     }
 
+    function evaluateIIMImnm() {
+      const s = state.iimImnm;
+      const noMimic = s.noMimic;
+      const weak = !!s.clinical.imnm_weak;
+      const ck = !!s.clinical.imnm_ck;
+      const clinicalCount = (weak ? 1 : 0) + (ck ? 1 : 0);
+      const clinicalComplete = weak && ck;
+
+      const checkedAb = IIM_IMNM_AB.filter(it => !!s.ab[it.id]);
+      const abCount = checkedAb.length;
+      const checkedBxCore = IIM_IMNM_BIOPSY_CORE.filter(it => !!s.biopsyCore[it.id]);
+      const bxCoreCount = checkedBxCore.length;
+      const bxCoreComplete = bxCoreCount === IIM_IMNM_BIOPSY_CORE.length;
+      const checkedBxSupport = IIM_IMNM_BIOPSY_SUPPORT.filter(it => !!s.biopsySupport[it.id]);
+      const checkedExclude = IIM_IMNM_EXCLUDE.filter(it => !!s.biopsyExclude[it.id]);
+
+      const seropositivePath = clinicalComplete && abCount > 0;
+      const seronegativePath = clinicalComplete && abCount === 0 && bxCoreComplete && checkedExclude.length === 0;
+      const anyChecked = noMimic !== null || clinicalCount > 0 || abCount > 0 || bxCoreCount > 0 || checkedBxSupport.length > 0 || checkedExclude.length > 0;
+
+      let subtype = null;
+      let status = 'incomplete', badge = '待评估';
+      let headline = '请确认鉴别前提并勾选临床特征、IMNM 抗体及肌肉活检';
+      let detail = '2016 ENMC（第 224 届国际研讨会）IMNM 分类标准要求同时具备「近端肌无力 + 血清 CK 升高」：若抗 SRP 或抗 HMGCR 抗体阳性则无需肌肉活检；若均阴性则必须具备 IMNM 特征性肌肉活检。';
+      let clinicalTip = '2016 ENMC 将 IMNM 精准分为「抗 SRP 肌病」「抗 HMGCR 肌病」和「自身抗体阴性 IMNM」三类；三者在肿瘤风险、他汀关联及 IVIG/生物制剂疗效上存在显著差异。';
+
+      if (noMimic === false) {
+        status = 'ineligible';
+        badge = '不适用本标准';
+        headline = '存在其他更合理解释，暂不适用 2016 ENMC IMNM 分类标准';
+        detail = '需先排除可逆性药物/毒性肌病（如停药后自限缓解的他汀肌痛/肌病）、急性横纹肌溶解、遗传性肌营养不良（如 Dysferlinopathy / LGMD）及代谢内分泌肌病。注：他汀诱发但停药后仍持续进展且抗 HMGCR 阳性者属于 IMNM，应选「是」。';
+        clinicalTip = '若临床高度怀疑遗传性肌营养不良（尤其是青少年或缓慢进展、家族史阳性或抗体阴性者），建议同步完善肌营养不良相关基因检测与肌肉 MRI。';
+      } else if (!anyChecked) {
+        // default incomplete
+      } else if (abCount > 0) {
+        if (clinicalComplete) {
+          subtype = abCount === 1
+            ? checkedAb[0].subtype
+            : '抗 SRP + 抗 HMGCR 双阳性 IMNM（建议复核抗体特异性）';
+          if (noMimic === null) {
+            status = 'incomplete';
+            badge = '待确认前提';
+            headline = `已满足「${subtype}」核心条件，请先确认上方鉴别排除前提`;
+            detail = '已具备近端肌无力 + 血清 CK 升高 + IMNM 特异性抗体阳性（2016 ENMC 规定此路径无需肌肉活检），确认除外其他可逆/遗传性肌病后即可正式归类。';
+            clinicalTip = abCount === 1 ? checkedAb[0].tip : '抗 SRP 与抗 HMGCR 在同一患者中极少共存，若双阳性建议核查检测方法学（如 ELISA / 免疫沉淀复核）以排除商业线性印迹假阳性。';
+          } else {
+            status = 'positive';
+            badge = '符合 IMNM 分类';
+            headline = `符合 2016 ENMC 分类标准：${subtype}`;
+            detail = `已满足「近端肌无力 + 血清 CK 升高 + ${checkedAb.map(a => a.short).join(' / ')} 抗体阳性」。依据 2016 ENMC 标准，血清学阳性亚型无需肌肉活检即可确立分类。${bxCoreComplete ? '（已行肌肉活检亦符合坏死性肌病病理改变。）' : ''}`;
+            const baseTip = abCount === 1
+              ? checkedAb[0].tip
+              : '抗 SRP 与抗 HMGCR 极少同时阳性，强烈建议通过 ELISA 或免疫沉淀法复核抗体特异性以排除商业印迹假阳性。';
+            clinicalTip = checkedExclude.length > 0
+              ? `【病理/抗体冲突提醒】当前同时勾选了其他肌炎病理或 MSA 特征（${checkedExclude.map(e => e.label.split('（')[0]).join('、')}），建议结合临床与参考实验室复核结果综合判别。${baseTip}`
+              : baseTip;
+          }
+        } else if (ck && !weak) {
+          status = 'negative';
+          badge = '尚缺肌无力';
+          headline = '暂未完全达到 2016 ENMC IMNM 严格分类标准（仅 CK 升高、尚无近端肌无力）';
+          detail = `已检出 ${checkedAb.map(a => a.short).join(' / ')} 抗体及血清 CK 升高，但 2016 ENMC 严格标准要求同时具备「近端肌无力」与「CK 升高」。`;
+          clinicalTip = '临床上部分抗 HMGCR 或抗 SRP 抗体阳性患者早期可仅表现为无症状高 CK 血症；建议仔细检查近端肌力（尤其髋屈肌）、行下肢肌肉 MRI 排查水肿，并密切随访警惕早期 IMNM 进展。';
+        } else if (weak && !ck) {
+          status = 'negative';
+          badge = '尚缺 CK 升高';
+          headline = '暂未完全达到 2016 ENMC IMNM 严格分类标准（尚缺血清 CK 升高）';
+          detail = `已具备近端肌无力与 ${checkedAb.map(a => a.short).join(' / ')} 抗体阳性，但 2016 ENMC 要求伴随血清 CK 升高（注意核查激素治疗前的既往峰值 CK）。`;
+          clinicalTip = '若患者已使用糖皮质激素导致当前 CK 正常，请以病程中最高 CK 为准；若全程 CK 正常，需注意复核抗体真阳性（商业线性印迹抗 SRP 假阳性并不少见）并结合肌肉 MRI/活检鉴别。';
+        } else {
+          status = 'negative';
+          badge = '缺乏临床证据';
+          headline = '仅检出 IMNM 相关抗体，缺乏肌无力与 CK 升高，不可分类为 IMNM';
+          detail = `当前仅勾选 ${checkedAb.map(a => a.short).join(' / ')} 抗体阳性，未见近端肌无力及血清 CK 升高。`;
+          clinicalTip = '低先验概率下商业线性印迹检测抗 SRP/HMGCR 存在一定假阳性率，无肌炎临床与生化证据时切勿仅凭单一抗体报告启动免疫抑制治疗。';
+        }
+      } else {
+        // Seronegative IMNM pathway (no anti-SRP / anti-HMGCR)
+        if (checkedExclude.length > 0) {
+          status = 'ineligible';
+          badge = '符合排除特征';
+          headline = '不符合 2016 ENMC 自身抗体阴性 IMNM（存在排除性病理或其他 MSA）';
+          detail = `已勾选排除项：${checkedExclude.map(e => e.label.split('（')[0]).join('、')}。2016 ENMC 规定自身抗体阴性 IMNM 必须无其他肌炎特异性抗体（MSA）且肌肉活检无皮肌炎或包涵体肌炎特征。`;
+          clinicalTip = '请根据检出的特异性抗体或肌肉病理特征，切换至本页「2020 ENMC（DM）」「2024 ENMC（ASS）」或「2017 EULAR/ACR」标准进行对应亚型分类。';
+        } else if (clinicalComplete && bxCoreComplete) {
+          subtype = '自身抗体阴性免疫介导坏死性肌病（Seronegative IMNM）';
+          if (noMimic === null) {
+            status = 'incomplete';
+            badge = '待确认前提';
+            headline = '已满足「自身抗体阴性 IMNM」核心条件，请先确认上方鉴别排除前提';
+            detail = '已具备近端肌无力 + 血清 CK 升高 + 典型坏死性肌病肌肉活检（散在坏死/再生 + 稀疏淋巴细胞浸润），且无排除性抗体/病理；确认除外药物/遗传性肌病后即可正式归类。';
+            clinicalTip = '【重要预警】自身抗体阴性 IMNM 的恶性肿瘤合并风险显著高于抗 SRP/抗 HMGCR 亚型，确诊时及随后 ≥3 年内强烈建议系统性肿瘤筛查。';
+          } else {
+            status = 'positive';
+            badge = '符合 IMNM 分类';
+            headline = `符合 2016 ENMC 分类标准：${subtype}`;
+            detail = `已满足「近端肌无力 + 血清 CK 升高 + 无肌炎特异性抗体 + 特征性肌肉活检（显著肌纤维坏死/肌吞噬/再生 + 稀疏淋巴细胞浸润）」。${checkedBxSupport.length ? `支持性免疫组化阳性：${checkedBxSupport.map(b => b.label.split('（')[0]).join('、')}。` : ''}`;
+            clinicalTip = '【高危预警】自身抗体阴性 IMNM 伴发恶性肿瘤的风险显著增高，强烈建议确诊时及随后 3 年内每年行全面肿瘤筛查；同时注意确认已完成抗 HMGCR（需专用 ELISA/免疫沉淀，普通肌炎谱常不含）及抗 SRP 检测，并警惕遗传性肌营养不良或抗 Ku/PM-Scl 重叠肌炎。';
+          }
+        } else if (clinicalComplete && !bxCoreComplete) {
+          status = 'negative';
+          badge = '缺少必需活检';
+          headline = '暂不符合 2016 ENMC IMNM 标准（抗体阴性路径必须具备特征性肌肉活检）';
+          detail = `已具备近端肌无力 + 血清 CK 升高，但抗 SRP / 抗 HMGCR 抗体均未阳性；当前肌肉活检核心病理仅满足 ${bxCoreCount} / 2 项（需同时具备显著肌纤维坏死/再生及稀疏淋巴细胞浸润）。`;
+          clinicalTip = '请先核实是否已检测抗 HMGCR 抗体（部分常规肌炎 16 项印迹谱未涵盖抗 HMGCR，需单独加测）；若抗体确为阴性，建议在肌肉 MRI 引导下行肌肉活检以明确分类。';
+        } else {
+          status = 'negative';
+          badge = '暂未达标';
+          headline = '暂不符合 2016 ENMC IMNM 分类标准';
+          detail = `当前临床核心特征满足 ${clinicalCount} / 2 项（需同时具备近端肌无力与血清 CK 升高），IMNM 抗体阳性 ${abCount} 项，核心肌肉活检特征满足 ${bxCoreCount} / 2 项。`;
+          clinicalTip = 'IMNM 典型起病为急性/亚急性对称性近端肌无力伴 CK 显著升高（常 > 10× ULN）；建议完善抗 SRP、抗 HMGCR 抗体检测及肌肉 MRI 评估。';
+        }
+      }
+
+      return {
+        noMimic, weak, ck, clinicalCount, clinicalComplete,
+        checkedAb, abCount, checkedBxCore, bxCoreCount, bxCoreComplete,
+        checkedBxSupport, checkedExclude,
+        seropositivePath, seronegativePath,
+        subtype, status, badge, headline, detail, clinicalTip
+      };
+    }
+
+    function evaluateIIMAss() {
+      const s = state.iimAss;
+      const noBetter = s.noBetterExplanation;
+      const checkedAb = IIM_ASS_ANTIBODIES.filter(it => !!s.antibodies[it.id]);
+      const abCount = checkedAb.length;
+      const conf = s.confidence; // 'high' | 'medium' | 'negative' | null
+      const ro52 = !!s.ro52;
+      const hep2Cyto = !!s.hep2Cyto;
+      const asysBiopsy = !!s.asysBiopsy;
+
+      const hasILD = !!s.triad.ass_ild;
+      const hasMyositisRaw = !!s.triad.ass_myositis;
+      const hasMyositis = hasMyositisRaw || asysBiopsy;
+      const hasArthritis = !!s.triad.ass_arthritis;
+      const triadCount = (hasILD ? 1 : 0) + (hasMyositis ? 1 : 0) + (hasArthritis ? 1 : 0);
+      const activeTriadLabels = [];
+      if (hasILD) activeTriadLabels.push('间质性肺病（ILD）');
+      if (hasMyositis) activeTriadLabels.push(hasMyositisRaw ? '肌炎（Myositis）' : '肌炎（由特征性 ASyS 肌肉活检证实）');
+      if (hasArthritis) activeTriadLabels.push('炎症性关节炎（Arthritis）');
+
+      const checkedSupport = IIM_ASS_SUPPORTING.filter(it => !!s.supporting[it.id]);
+      const supportCount = checkedSupport.length;
+      const hasMH = !!s.supporting.ass_sup_mh;
+      const hasRash = !!s.supporting.ass_sup_rash;
+
+      const hasJo1 = checkedAb.some(a => a.isJo1);
+      const hasNonJo1 = checkedAb.some(a => !a.isJo1);
+      const hasOJ = checkedAb.some(a => a.isOJ);
+      const hasRare = checkedAb.some(a => a.isRare);
+
+      const abNames = checkedAb.map(a => a.short).join(' / ');
+      const anyInput = noBetter !== null || abCount > 0 || conf !== null || triadCount > 0 || supportCount > 0 || asysBiopsy || ro52 || hep2Cyto;
+
+      const buildClinicalTip = (isProbableOrMorph) => {
+        const tips = [];
+        if (hasNonJo1) {
+          tips.push('非抗 Jo-1 亚型（PL-7 / PL-12 / EJ / OJ 等）常以 ILD 首发且肺部受累更重，5 年生存率低于抗 Jo-1 型（约 70% vs 90%），建议严密监测胸部 HRCT、肺功能（FVC/DLCO）及肺动脉高压。');
+        } else if (hasJo1) {
+          tips.push('抗 Jo-1 型常以肌炎与关节炎突出、总体预后较好，但仍有 50%–80% 合并 ILD，初诊及随访均应常规完善胸部 HRCT 与肺功能。');
+        }
+        if (hasArthritis) {
+          tips.push('【重要用药警示】273rd ENMC 强调：ASyS 关节炎患者应避免使用抗 TNF-α 生物制剂（易诱发肌炎、ILD 或皮疹等关节外加重）；难治性关节炎优先考虑 MTX、利妥昔单抗（抗 CD20）、JAK 抑制剂或阿巴西普。');
+        }
+        if (ro52 || hasMH) {
+          tips.push(`${[ro52 ? '抗 Ro52 共阳性' : '', hasMH ? '合并技工手（OR≈10）' : ''].filter(Boolean).join('及')}与更频发、更易进展的 ILD 密切相关，需提高肺部监测频次。`);
+        }
+        if (isProbableOrMorph) {
+          tips.push('建议通过参考实验室第二种方法学（如免疫沉淀 IP / IP-MS 或 ELISA）复核抗体置信度，以升级至「明确 ASyS」并排除商业印迹假阳性或抗 OJ 假阴性。');
+        }
+        if (hasRash) {
+          tips.push('患者虽伴皮肌炎样皮疹，按 2020 & 2024 ENMC 共识合并抗 ARS 时仍归类为 ASyS 而非 DM。');
+        }
+        tips.push('注：273rd ENMC 指出与抗 TIF1-γ/NXP2 皮肌炎不同，ASyS 总体无显著升高的恶性肿瘤风险，行年龄适配常规筛查即可。');
+        return tips.join(' ');
+      };
+
+      let classification = null;
+      let subtype = null;
+      let status = 'incomplete', badge = '待评估';
+      let headline = '请确认前提、抗 ARS 抗体与置信度分级，并勾选核心临床三联征';
+      let detail = '2024 ENMC（第 273 届国际研讨会）ASyS 分类标准：明确 ASyS 需「高置信度抗 ARS 抗体阳性 + ≥1 项核心三联征（ILD / 肌炎 / 关节炎）」；很可能 ASyS 为「中等置信度抗 ARS 抗体阳性 + ≥1 项核心三联征」（或特征性 ASyS 肌肉病理提示）。';
+      let clinicalTip = '50%–70% 的 ASyS 患者起病时仅表现为三联征中的单一器官受累（如孤立 ILD 或类风湿样关节炎），仅少数初诊即呈完整三联征；因此标准仅需 ≥1 项核心表现，同时强调抗 ARS 检测方法学置信度以防误诊。';
+
+      if (noBetter === false) {
+        status = 'ineligible';
+        badge = '不适用本标准';
+        headline = '临床表现可用其他疾病更好解释，暂不归类为 ASyS';
+        detail = '2024 ENMC 要求核心临床表现（ILD / 肌炎 / 关节炎）不能由感染、药物性肺/肌损伤、职业尘肺、特发性肺纤维化或单纯其他结缔组织病等更好解释。';
+        clinicalTip = '若仅常规线性印迹弱阳性而临床更符合其他疾病，需高度警惕商业抗 ARS 印迹假阳性（真实世界筛查中低滴度阳性假阳性并不少见）。';
+      } else if (!anyInput) {
+        // keep default incomplete
+      } else if (abCount > 0 && (conf === null || conf === 'negative')) {
+        status = 'incomplete';
+        badge = '待选检测置信度';
+        headline = `已勾选 ${abNames}，请选择抗 ARS 检测置信度（高置信度 / 中等置信度）`;
+        detail = '2024 ENMC（Table 4）核心创新在于依据检测方法学区分「高置信度」与「中等置信度」：前者对应「明确 ASyS」，后者对应「很可能 ASyS」。';
+        clinicalTip = (hasOJ || hasRare)
+          ? '抗 OJ 及罕见抗 ARS（KS/Zo/Ha/Ly/VRS）在单一商业线性印迹上可靠性有限：未经免疫沉淀或第二种方法学确证时应归为「中等置信度」。'
+          : '若经免疫沉淀、可靠 ELISA/强阳性抗 Jo-1 或双方法学交叉确证，请选择「高置信度」；若仅单一常规线性印迹（尤其弱/中阳性）则选「中等置信度」。';
+      } else if (conf === 'high' && triadCount >= 1) {
+        classification = '明确抗合成酶综合征（Definite ASyS）';
+        subtype = abCount ? `${abNames} 阳性抗合成酶综合征` : '高置信度抗 ARS 阳性抗合成酶综合征';
+        if (noBetter === null) {
+          status = 'incomplete';
+          badge = '待确认前提';
+          headline = `已满足「明确 ASyS」核心条件，请先确认上方鉴别排除前提`;
+          detail = `已具备高置信度抗 ARS 阳性${abCount ? `（${abNames}）` : ''} + ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）；确认无其他更合理解释后即可归类为明确 ASyS。`;
+          clinicalTip = buildClinicalTip(false);
+        } else {
+          status = 'positive';
+          badge = '明确 ASyS';
+          headline = `符合 2024 ENMC 分类标准：明确抗合成酶综合征（Definite ASyS）`;
+          detail = `已满足「高置信度抗 ARS 阳性${abCount ? `（${abNames}）` : ''} + ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）」${supportCount ? `，伴可选支持表现：${checkedSupport.map(x => x.label.split('（')[0]).join('、')}` : ''}。`;
+          clinicalTip = buildClinicalTip(false);
+        }
+      } else if (conf === 'medium' && triadCount >= 1) {
+        classification = '很可能抗合成酶综合征（Probable ASyS）';
+        subtype = abCount ? `${abNames} 阳性（中等置信度）ASyS` : '中等置信度抗 ARS 阳性 ASyS';
+        if (noBetter === null) {
+          status = 'incomplete';
+          badge = '待确认前提';
+          headline = '已满足「很可能 ASyS」核心条件，请先确认上方鉴别排除前提';
+          detail = `已具备中等置信度抗 ARS 阳性${abCount ? `（${abNames}）` : ''} + ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）；确认前提后归类为很可能 ASyS。`;
+          clinicalTip = buildClinicalTip(true);
+        } else {
+          status = 'positive';
+          badge = '很可能 ASyS';
+          headline = `符合 2024 ENMC 分类标准：很可能抗合成酶综合征（Probable ASyS）`;
+          const extraSupport = [];
+          if (hep2Cyto) extraSupport.push('HEp-2 胞浆荧光 AC-19/AC-20 阳性');
+          if (ro52) extraSupport.push('抗 Ro52 共阳性');
+          if (asysBiopsy) extraSupport.push('特征性 ASyS 肌肉病理阳性');
+          detail = `已满足「中等置信度抗 ARS 阳性${abCount ? `（${abNames}）` : ''} + ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）」。${extraSupport.length ? `已具备额外强支持证据（${extraSupport.join('、')}），显著提高真阳性概率；` : ''}经第二种方法学或免疫沉淀复核确认后即可升级为「明确 ASyS」。`;
+          clinicalTip = buildClinicalTip(true);
+        }
+      } else if ((conf === 'negative' || conf === null) && abCount === 0 && asysBiopsy) {
+        classification = '很可能 ASyS（特征性肌肉病理提示）';
+        subtype = '常规抗体阴性 / 特征性 ASyS 肌肉病理表型';
+        if (noBetter === null) {
+          status = 'incomplete';
+          badge = '待确认前提';
+          headline = '肌肉活检呈特征性 ASyS 病理，请先确认上方鉴别排除前提';
+          detail = '活检示肌束周坏死 + 肌束膜水肿碎裂/碱性磷酸酶阳性 + 肌束周 MHC-I & MHC-II 联合强阳性且 MxA 阴性，高度提示 ASyS（即使常规商业印迹阴性）。';
+          clinicalTip = '商业线性印迹对抗 OJ（灵敏度可近 0%）及罕见抗 ARS（KS/Zo/Ha/Ly/VRS）易漏检；建议送检参考实验室蛋白/RNA 免疫沉淀（IP）或 IP-MS。';
+        } else {
+          status = 'positive';
+          badge = '病理提示 ASyS';
+          headline = '肌肉病理高度提示抗合成酶综合征（很可能 ASyS · 强烈建议 IP 复核罕见抗 ARS）';
+          detail = `常规抗 ARS 尚未检出，但肌肉活检呈现 273rd ENMC 特征性 ASyS 病理（MHC-I & II 联合阳性 + 肌束周坏死 + 肌束膜改变且 MxA 阴性），临床累及 ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）。`;
+          clinicalTip = '【防漏检提醒】抗 OJ 抗体针对多酶复合物构象表位，常规商业线性印迹灵敏度极低（报道可低至 0%），且部分面板未含 KS/Zo/Ha/Ly/VRS；强烈建议送检免疫沉淀（IP/IP-MS）并完善胸部 HRCT/肺功能筛查 ILD。';
+        }
+      } else if ((conf === 'high' || conf === 'medium') && triadCount === 0) {
+        status = 'negative';
+        badge = '尚缺三联征';
+        headline = '暂不符合 2024 ENMC ASyS 分类标准（尚无核心三联征表现）';
+        detail = `已检出${conf === 'high' ? '高置信度' : '中等置信度'}抗 ARS 抗体${abCount ? `（${abNames}）` : ''}，但尚未具备三联征（ILD、肌炎或关节炎）中任意一项；皮肤表现（如技工手、雷诺）和发热为可选支持特征，单独不足以完成分类。`;
+        clinicalTip = supportCount > 0
+          ? `患者已出现支持性特征（${checkedSupport.map(x => x.label.split('（')[0]).join('、')}）：技工手是 ASyS-ILD 的强预测指标，建议尽早完善胸部 HRCT、肺功能（含 DLCO）、肌酶谱及关节查体，警惕亚临床 ILD 或早期起病。`
+          : '若患者无任何临床症状且仅为单一商业印迹弱阳性，高度警惕假阳性；若确为高置信度阳性，建议完善基线胸部 HRCT 与肺功能并定期随访。';
+      } else if (triadCount >= 1 && abCount === 0 && conf !== 'high' && conf !== 'medium') {
+        status = 'negative';
+        badge = '缺乏抗体依据';
+        headline = '暂不符合 2024 ENMC ASyS 分类标准（尚未检出抗 ARS 抗体）';
+        detail = `已具备 ${triadCount} / 3 项核心三联征（${activeTriadLabels.join('、')}）${supportCount ? `及 ${supportCount} 项支持特征` : ''}，但尚无阳性抗合成酶抗体或特征性 ASyS 肌肉活检证据。`;
+        clinicalTip = '若临床高度怀疑 ASyS（例如 ILD + 技工手/关节炎/肌炎）而常规肌炎印迹阴性，需警惕抗 OJ 假阴性或面板未覆盖抗 KS/Zo/Ha/Ly/VRS，建议检查 HEp-2 胞浆荧光（AC-19/AC-20）、抗 Ro52，必要时行免疫沉淀或肌肉活检（必做 MHC-I、MHC-II 及 MxA 染色）。';
+      } else {
+        status = 'negative';
+        badge = '暂未达标';
+        headline = '暂不符合 2024 ENMC 抗合成酶综合征（ASyS）分类标准';
+        detail = '当前尚未同时具备阳性抗合成酶抗体（或特征性 ASyS 肌肉病理）与 ≥1 项核心三联征（ILD / 肌炎 / 关节炎）。';
+        clinicalTip = '建议针对疑似患者完善高分辨率胸部 CT（HRCT）、肺功能、肌酶谱、关节查体及完整抗合成酶抗体谱检测。';
+      }
+
+      return {
+        noBetter, checkedAb, abCount, abNames, conf, ro52, hep2Cyto, asysBiopsy,
+        hasILD, hasMyositis, hasMyositisRaw, hasArthritis, triadCount, activeTriadLabels,
+        checkedSupport, supportCount, hasJo1, hasNonJo1,
+        classification, subtype,
+        status, badge, headline, detail, clinicalTip
+      };
+    }
+
     function evaluateIIMBP() {
       const checkedItems = IIM_BP_ITEMS.filter(it => !!state.iimBP.checked[it.id]);
       const hasRash = !!state.iimBP.checked.bp5;
@@ -3143,6 +3636,45 @@
             `排除性肌炎抗体（抗合成酶/HMGCR/SRP）：${r.checkedExclude.length ? r.checkedExclude.map(i => i.label).join('、') : '无'}`
           ];
           if (r.subtype) lines.push(`血清学/亚型归类：${r.subtype}${r.cadmHint ? '（无肌病性表型 / CADM 倾向）' : ''}`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else if (state.iimVersion === 'imnm2016') {
+          const r = evaluateIIMImnm();
+          const yn = v => v === true ? '是（已除外可逆药物/遗传/代谢肌病）' : v === false ? '否（存在其他更合理解释）' : '未确认';
+          const lines = [
+            '【免疫介导坏死性肌病（IMNM）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2016 ENMC（第 224 届国际研讨会）IMNM 分类标准',
+            `适用前提：${yn(r.noMimic)}`,
+            `核心临床特征（${r.clinicalCount} / 2 项）：近端肌无力（${r.weak ? '有' : '无'}）；血清 CK 升高（${r.ck ? '有' : '无'}）`,
+            `IMNM 特异性抗体：${r.abCount ? r.checkedAb.map(a => a.short).join('、') : '抗 SRP / 抗 HMGCR 均阴性（抗体阴性路径须行肌肉活检）'}`,
+            `肌肉活检核心病理（${r.bxCoreCount} / 2 项）：${r.bxCoreCount ? r.checkedBxCore.map(b => b.label).join('；') : '未满足/未行'}`
+          ];
+          if (r.checkedBxSupport.length) {
+            lines.push(`支持性免疫组化：${r.checkedBxSupport.map(b => b.label.split('（')[0]).join('、')}`);
+          }
+          if (r.checkedExclude.length) {
+            lines.push(`排除性病理/其他 MSA：${r.checkedExclude.map(e => e.label.split('（')[0]).join('、')}`);
+          }
+          if (r.subtype) lines.push(`亚型归类：${r.subtype}`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else if (state.iimVersion === 'ass2024') {
+          const r = evaluateIIMAss();
+          const yn = v => v === true ? '是（无其他更合理解释）' : v === false ? '否（存在其他更合理解释）' : '未确认';
+          const confLabel = r.conf === 'high' ? '高置信度阳性' : r.conf === 'medium' ? '中等置信度阳性' : r.conf === 'negative' ? '阴性/未检出' : '未选择';
+          const lines = [
+            '【抗合成酶综合征（ASyS / ASS）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2024 ENMC（第 273 届国际研讨会）抗合成酶综合征分类标准',
+            `适用前提：${yn(r.noBetter)}`,
+            `抗合成酶抗体（Anti-ARS）：${r.abCount ? r.abNames : '未检出/阴性'} · 置信度分级：${confLabel}`,
+            `血清学辅助指标：HEp-2 胞浆荧光 AC-19/20（${r.hep2Cyto ? '阳性' : '阴性/未做'}）；抗 Ro52（${r.ro52 ? '阳性' : '阴性/未做'}）`,
+            `核心临床三联征（${r.triadCount} / 3 项，需 ≥ 1 项）：${r.triadCount ? r.activeTriadLabels.join('、') : '无'}`,
+            `可选支持表现：${r.supportCount ? r.checkedSupport.map(x => x.label.split('（')[0]).join('、') : '无'}`,
+            `ASyS 特征性肌肉活检（MHC-I/II 联合阳性 + 肌束周坏死 + MxA 阴性）：${r.asysBiopsy ? '阳性' : '未做/阴性'}`
+          ];
+          if (r.classification) lines.push(`分类级别：${r.classification}`);
           lines.push(`评估结论：${r.headline}`);
           return lines.join('\n');
         } else {
@@ -4520,9 +5052,9 @@
         `;
 
         const subtypeBanner = res.subtype ? `
-          <div class="breakdown" style="margin-top:10px;border-color:${res.status === 'positive' ? 'var(--success)' : 'var(--danger)'};">
+          <div class="breakdown" style="margin-top:10px;border-color:${res.status === 'positive' ? 'var(--success)' : 'var(--error)'};">
             <div class="breakdown-title">${res.status === 'positive' ? '2020 ENMC 抗体/临床亚型归类' : '2020 ENMC 非 DM 重新归类'}</div>
-            <div style="font-size:13.5px;font-weight:700;color:${res.status === 'positive' ? 'var(--success)' : 'var(--danger)'};line-height:1.5;">
+            <div style="font-size:13.5px;font-weight:700;color:${res.status === 'positive' ? 'var(--success)' : 'var(--error)'};line-height:1.5;">
               ${res.subtype}
             </div>
             ${res.cadmHint ? '<div style="font-size:12px;color:var(--muted);margin-top:4px;">表型备注：未见明确肌炎/近端肌无力，呈临床无肌病性皮肌炎（CADM）倾向</div>' : ''}
@@ -4550,7 +5082,7 @@
             </div>
             <div class="breakdown-row">
               <span>排除性抗体（ASS/IMNM）</span>
-              <span style="font-weight:700;color:${res.checkedExclude.length ? 'var(--danger)' : 'var(--success)'};">${res.checkedExclude.length ? `检出 ${res.checkedExclude.length} 项` : '无'}</span>
+              <span style="font-weight:700;color:${res.checkedExclude.length ? 'var(--error)' : 'var(--success)'};">${res.checkedExclude.length ? `检出 ${res.checkedExclude.length} 项` : '无'}</span>
             </div>
           </div>
         `;
@@ -4667,6 +5199,413 @@
             ${renderSummaryShell(res, '2020 ENMC（239th Workshop）', pathCards + subtypeBanner, breakdown)}
           </div>
         `;
+      })() : ver === 'imnm2016' ? (() => {
+        const s = state.iimImnm;
+        const res = evaluateIIMImnm();
+
+        const pathCards = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.seropositivePath && res.noMimic !== false ? 'met' : ''}">
+              <div class="arm-title">抗体阳性路径（SRP / HMGCR）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${res.seropositivePath && res.noMimic !== false ? 'var(--success)' : 'var(--muted)'};">
+                ${res.seropositivePath ? '✓ 已满足（免活检）' : '未满足'}
+              </div>
+              <div class="arm-sub">临床 ${res.clinicalCount}/2 · 抗体 ${res.abCount > 0 ? res.checkedAb.map(a => a.short).join('/') : '阴性'}</div>
+            </div>
+            <div class="arm-card ${res.seronegativePath && res.noMimic !== false ? 'met' : ''}">
+              <div class="arm-title">抗体阴性路径（必需肌肉活检）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${res.seronegativePath && res.noMimic !== false ? 'var(--success)' : 'var(--muted)'};">
+                ${res.abCount > 0 ? '已走抗体阳性路径' : (res.seronegativePath ? '✓ 已满足' : (res.checkedExclude.length ? '触发排除项' : '未满足'))}
+              </div>
+              <div class="arm-sub">临床 ${res.clinicalCount}/2 · 活检核心 ${res.bxCoreCount}/2</div>
+            </div>
+          </div>
+        `;
+
+        const subtypeBanner = res.subtype ? `
+          <div class="breakdown" style="margin-top:10px;border-color:${res.status === 'positive' ? 'var(--success)' : 'var(--primary)'};">
+            <div class="breakdown-title">2016 ENMC 坏死性肌病亚型归类</div>
+            <div style="font-size:13.5px;font-weight:700;color:${res.status === 'positive' ? 'var(--success)' : 'var(--primary)'};line-height:1.5;">
+              ${res.subtype}
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+              ${res.abCount > 0 ? '肌肉活检要求：非必需（临床 + CK + 特异性抗体即可分类）' : '肌肉活检要求：必需 · 注意常规及 3 年内肿瘤筛查'}
+            </div>
+          </div>
+        ` : '';
+
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">2016 ENMC 核心条目核对</div>
+            <div class="breakdown-row">
+              <span>近端肌无力 + CK 升高（必需）</span>
+              <span class="tabular" style="font-weight:700;color:${res.clinicalComplete ? 'var(--success)' : 'var(--muted)'};">${res.clinicalCount} / 2 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>抗 SRP / 抗 HMGCR 抗体</span>
+              <span style="font-weight:700;color:${res.abCount > 0 ? 'var(--primary)' : 'var(--muted)'};">${res.abCount ? res.checkedAb.map(a => a.short).join('、') : '均阴性/未检出'}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>肌肉活检核心病理${res.abCount > 0 ? '（非必需）' : '（阴性路径必需）'}</span>
+              <span class="tabular" style="font-weight:700;color:${res.bxCoreComplete ? 'var(--success)' : 'var(--muted)'};">${res.bxCoreCount} / 2 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>支持性免疫组化（MHC-I / C5b-9）</span>
+              <span class="tabular" style="font-weight:700;color:${res.checkedBxSupport.length ? 'var(--primary)' : 'var(--muted)'};">${res.checkedBxSupport.length} / 2 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>排除性病理或其他 MSA</span>
+              <span style="font-weight:700;color:${res.checkedExclude.length ? 'var(--error)' : 'var(--success)'};">${res.checkedExclude.length ? `检出 ${res.checkedExclude.length} 项` : '无'}</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">鉴别排除前提（2016 ENMC 224th Workshop）</h3>
+                    <p class="card-sub">确认已排除可逆性毒性肌病与遗传性肌病；注：他汀诱发但停药后仍持续进展的抗 HMGCR 肌病属于 IMNM，应选「是」</p>
+                  </div>
+                  <span class="score-pill">前提核查</span>
+                </div>
+                <div class="stack" style="gap:10px;">
+                  ${renderPrereqRow('iim-imnm-prereq', 'noMimic', '已除外自限性药物/毒性肌病、遗传性肌营养不良及代谢性肌病', '排除停药自愈的他汀肌病、横纹肌溶解、Dysferlinopathy/LGMD 及甲状腺/电解质肌病等', s.noMimic)}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">临床</span>
+                      <h3 class="card-title">核心临床与生化特征（3 种亚型均须同时具备）</h3>
+                    </div>
+                    <p class="card-sub">抗 SRP 肌病、抗 HMGCR 肌病及自身抗体阴性 IMNM 均要求同时存在「近端肌无力」与「血清 CK 升高」</p>
+                  </div>
+                  <span class="score-pill tabular ${res.clinicalComplete ? 'active' : ''}">
+                    已选 ${res.clinicalCount} / 2 项
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_IMNM_CLINICAL.map(it => renderCheckCard(
+                    'iim-imnm-clinical',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.clinical[it.id]
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">抗体</span>
+                      <h3 class="card-title">IMNM 特异性自身抗体（阳性时肌肉活检非必需）</h3>
+                    </div>
+                    <p class="card-sub">检出抗 SRP 或抗 HMGCR 并具备上述 2 项临床特征即可直接确立对应亚型；均阴性时则进入下方「自身抗体阴性 IMNM」活检路径</p>
+                  </div>
+                  <span class="score-pill tabular ${res.abCount > 0 ? 'active' : ''}">
+                    ${res.abCount > 0 ? `阳性 ${res.abCount} 项（免活检）` : '均阴性 / 待检'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_IMNM_AB.map(it => renderCheckCard(
+                    'iim-imnm-ab',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.ab[it.id],
+                    '<span class="opt-pts">免肌肉活检</span>'
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">活检</span>
+                      <h3 class="card-title">肌肉活检特征（抗体阴性 IMNM 必需；抗体阳性时可选支持）</h3>
+                    </div>
+                    <p class="card-sub">自身抗体阴性者须同时具备 2 项核心坏死性病理特征；MHC-I 上调与肌膜 C5b-9 沉积为重要免疫组化支持依据</p>
+                  </div>
+                  <span class="score-pill tabular ${res.bxCoreComplete ? 'active' : ''}">
+                    核心病理 ${res.bxCoreCount} / 2 项
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_IMNM_BIOPSY_CORE.map(it => renderCheckCard(
+                    'iim-imnm-biopsy-core',
+                    it.id,
+                    `${it.label}<span class="info-tag">阴性路径必需</span>`,
+                    it.desc,
+                    !!s.biopsyCore[it.id]
+                  )).join('')}
+                  ${IIM_IMNM_BIOPSY_SUPPORT.map(it => renderCheckCard(
+                    'iim-imnm-biopsy-support',
+                    it.id,
+                    `${it.label}<span class="info-tag">免疫组化支持</span>`,
+                    it.desc,
+                    !!s.biopsySupport[it.id]
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">排除</span>
+                      <h3 class="card-title">其他肌炎病理或非 IMNM 特异性抗体核查</h3>
+                    </div>
+                    <p class="card-sub">默认均无；若为抗体阴性路径但活检见典型 DM / IBM 特征，或检出抗合成酶/DMSA，则不归类为自身抗体阴性 IMNM</p>
+                  </div>
+                  <span class="score-pill tabular ${res.checkedExclude.length ? 'negative' : ''}">
+                    ${res.checkedExclude.length ? `已检出 ${res.checkedExclude.length} 项` : '无排除特征'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_IMNM_EXCLUDE.map(ex => renderCheckCard(
+                    'iim-imnm-biopsy-exclude',
+                    ex.id,
+                    ex.label,
+                    ex.desc,
+                    !!s.biopsyExclude[ex.id],
+                    '',
+                    'danger-opt'
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '2016 ENMC（224th Workshop）', pathCards + subtypeBanner, breakdown)}
+          </div>
+        `;
+      })() : ver === 'ass2024' ? (() => {
+        const s = state.iimAss;
+        const res = evaluateIIMAss();
+
+        const pathCards = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.conf === 'high' && res.triadCount >= 1 && res.noBetter !== false ? 'met' : ''}">
+              <div class="arm-title">明确 ASyS（Definite）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${res.conf === 'high' && res.triadCount >= 1 && res.noBetter !== false ? 'var(--success)' : 'var(--muted)'};">
+                ${res.conf === 'high' && res.triadCount >= 1 ? '✓ 已满足核心' : '未满足'}
+              </div>
+              <div class="arm-sub">高置信度抗 ARS · 三联征 ${res.triadCount}/3 (≥1)</div>
+            </div>
+            <div class="arm-card ${((res.conf === 'medium' && res.triadCount >= 1) || (res.abCount === 0 && (res.conf === 'negative' || res.conf === null) && res.asysBiopsy)) && res.noBetter !== false ? 'met' : ''}">
+              <div class="arm-title">很可能 ASyS（Probable）</div>
+              <div style="font-size:14px;font-weight:700;margin-top:2px;color:${((res.conf === 'medium' && res.triadCount >= 1) || (res.abCount === 0 && (res.conf === 'negative' || res.conf === null) && res.asysBiopsy)) && res.noBetter !== false ? 'var(--success)' : 'var(--muted)'};">
+                ${res.conf === 'medium' && res.triadCount >= 1 ? '✓ 中等置信度+三联征' : (res.abCount === 0 && (res.conf === 'negative' || res.conf === null) && res.asysBiopsy ? '✓ 特征肌肉病理提示' : '未满足')}
+              </div>
+              <div class="arm-sub">中等置信度抗 ARS 或 ASyS 病理提示</div>
+            </div>
+          </div>
+        `;
+
+        const subtypeBanner = res.classification ? `
+          <div class="breakdown" style="margin-top:10px;border-color:${res.status === 'positive' ? 'var(--success)' : 'var(--primary)'};">
+            <div class="breakdown-title">2024 ENMC 分类与表型分层</div>
+            <div style="font-size:13.5px;font-weight:700;color:${res.status === 'positive' ? 'var(--success)' : 'var(--primary)'};line-height:1.5;">
+              ${res.classification}
+            </div>
+            ${res.subtype ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">血清学/形态学亚型：${res.subtype}</div>` : ''}
+          </div>
+        ` : '';
+
+        const confText = res.conf === 'high' ? '高置信度阳性' : res.conf === 'medium' ? '中等置信度阳性' : res.conf === 'negative' ? '阴性/未检出' : '未选择';
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">2024 ENMC 核心维度核对</div>
+            <div class="breakdown-row">
+              <span>抗合成酶抗体（Anti-ARS）</span>
+              <span style="font-weight:700;color:${res.abCount > 0 ? 'var(--primary)' : 'var(--muted)'};">${res.abCount ? res.abNames : '未检出/未勾'}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>检测置信度分级（Table 4）</span>
+              <span style="font-weight:700;color:${res.conf === 'high' ? 'var(--success)' : (res.conf === 'medium' ? 'var(--warning)' : 'var(--muted)')};">${confText}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>核心三联征（需 ≥ 1 项）</span>
+              <span class="tabular" style="font-weight:700;color:${res.triadCount > 0 ? 'var(--success)' : 'var(--muted)'};">${res.triadCount} / 3 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>可选支持表现（皮肤/发热）</span>
+              <span class="tabular" style="font-weight:700;color:${res.supportCount > 0 ? 'var(--primary)' : 'var(--muted)'};">${res.supportCount} / 4 项</span>
+            </div>
+            <div class="breakdown-row">
+              <span>ASyS 特征性肌肉活检</span>
+              <span style="font-weight:700;color:${res.asysBiopsy ? 'var(--success)' : 'var(--muted)'};">${res.asysBiopsy ? '阳性（MHC-I/II+）' : '未做/阴性'}</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">鉴别排除前提（2024 ENMC 273rd Workshop）</h3>
+                    <p class="card-sub">确认核心受累器官（ILD / 肌炎 / 关节炎）不能由感染、药物毒性、特发性肺纤维化或其他明确结缔组织病更好解释</p>
+                  </div>
+                  <span class="score-pill">前提核查</span>
+                </div>
+                <div class="stack" style="gap:10px;">
+                  ${renderPrereqRow('iim-ass-prereq', 'noBetterExplanation', '核心临床表现（ILD / 肌炎 / 关节炎）无其他更合理解释', '已充分除外肺部感染、药物/职业性肺损伤、单纯骨关节炎及其他更符合的结缔组织病或肌病', s.noBetterExplanation)}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">抗体</span>
+                      <h3 class="card-title">抗合成酶抗体（Anti-ARS）及检测置信度分层（Table 4）</h3>
+                    </div>
+                    <p class="card-sub">2024 ENMC 强调依据检测方法学区分「高置信度」与「中等置信度」：前者 + ≥1 项三联征 = 明确 ASyS，后者 + ≥1 项三联征 = 很可能 ASyS</p>
+                  </div>
+                  <span class="score-pill tabular ${res.conf === 'high' || res.conf === 'medium' ? 'active' : ''}">
+                    ${confText}
+                  </span>
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">① 选择抗 ARS 检测置信度（单选，必选）</div>
+                <div class="option-list" role="radiogroup" aria-label="抗合成酶抗体检测置信度" style="margin-bottom:14px;">
+                  ${IIM_ASS_CONFIDENCE.map(opt => {
+                    const sel = s.confidence === opt.id;
+                    return `
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="${sel}"
+                        data-action="iim-ass-conf"
+                        data-opt="${opt.id}"
+                        data-selected="${sel}"
+                        class="opt-card"
+                      >
+                        <div class="opt-left">
+                          <span class="radio-dot">${sel ? '<span class="radio-dot-inner"></span>' : ''}</span>
+                          <div>
+                            <div class="opt-label">${opt.label}</div>
+                            <div class="opt-desc">${opt.desc}</div>
+                          </div>
+                        </div>
+                        <span class="opt-pts">${opt.badge}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">② 检出的抗 ARS 抗体亚型（多选；决定肺受累风险与预后分层）</div>
+                <div class="option-list" style="margin-bottom:14px;">
+                  ${IIM_ASS_ANTIBODIES.map(ab => renderCheckCard(
+                    'iim-ass-ab',
+                    ab.id,
+                    ab.label,
+                    ab.desc,
+                    !!s.antibodies[ab.id],
+                    ab.isJo1 ? '<span class="opt-pts">最常见</span>' : ''
+                  )).join('')}
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">③ 血清学支持指标（可选，辅助验证真阳性及评估 ILD 风险）</div>
+                <div class="option-list">
+                  ${renderCheckCard(
+                    'iim-ass-sero-extra',
+                    'hep2Cyto',
+                    'HEp-2 细胞间接免疫荧光示胞浆细颗粒型（ICAP AC-19 / AC-20）',
+                    '抗 ARS 典型胞浆荧光模式，可大幅提高单一商业印迹阳性的真阳性概率',
+                    !!s.hep2Cyto
+                  )}
+                  ${renderCheckCard(
+                    'iim-ass-sero-extra',
+                    'ro52',
+                    '合并抗 Ro52（TRIM21）抗体阳性',
+                    '在 ASyS 中常见（约 50%–60% 共阳性），提示更频发且更易进展的间质性肺病（ILD）',
+                    !!s.ro52
+                  )}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">三联征</span>
+                      <h3 class="card-title">核心临床三联征（Table 5 · 满足 ≥ 1 项即达临床要求）</h3>
+                    </div>
+                    <p class="card-sub">50%–70% 患者初诊仅累及三联征中单一器官，不必等三联征齐全即可分类；关节炎严格排除 DIP / 第1 CMC / 第1 MTP 关节</p>
+                  </div>
+                  <span class="score-pill tabular ${res.triadCount > 0 ? 'active' : ''}">
+                    已选 ${res.triadCount} / 3 项
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ASS_TRIAD.map(it => renderCheckCard(
+                    'iim-ass-triad',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    it.id === 'ass_myositis' ? (!!s.triad[it.id] || !!s.asysBiopsy) : !!s.triad[it.id],
+                    it.id === 'ass_myositis' && !s.triad[it.id] && s.asysBiopsy ? '<span class="opt-pts">活检已证实</span>' : ''
+                  )).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">病理</span>
+                      <h3 class="card-title">特征性 ASyS 肌肉活检病理（鉴别 DM 及防抗 OJ 漏检关键）</h3>
+                    </div>
+                    <p class="card-sub">勾选后自动证实「肌炎」核心项；若常规抗体阴性但具备典型 ASyS 病理，高度提示商业印迹漏检的罕见抗 ARS（如抗 OJ）</p>
+                  </div>
+                  <span class="score-pill tabular ${s.asysBiopsy ? 'active' : ''}">
+                    ${s.asysBiopsy ? '✓ 特征病理阳性' : '可选'}
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${renderCheckCard(
+                    'iim-ass-biopsy',
+                    'asys_biopsy',
+                    '典型 ASyS 肌肉病理：肌束周坏死 + 肌束膜水肿碎裂/碱性磷酸酶阳性 + 肌束周 MHC-I & MHC-II 联合强阳性（且 MxA 阴性）<span class="info-tag">273rd ENMC 核心形态学</span>',
+                    '肌束周 MHC class II 表达特异度达 95.4%（除外 IBM/DM 后），联合 MxA 阴性及 COX-SDH 正常可明确鉴别于皮肌炎（DM）',
+                    !!s.asysBiopsy
+                  )}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">支持</span>
+                      <h3 class="card-title">可选支持性皮肤与全身表现（不单独替代核心三联征）</h3>
+                    </div>
+                    <p class="card-sub">2024 ENMC 明确皮肤症状（技工手、雷诺、DM 样皮疹）与发热为可选支持特征，单独存在尚不足以分类，但具重要临床提示价值</p>
+                  </div>
+                  <span class="score-pill tabular ${res.supportCount > 0 ? 'active' : ''}">
+                    已选 ${res.supportCount} / 4 项
+                  </span>
+                </div>
+                <div class="option-list">
+                  ${IIM_ASS_SUPPORTING.map(it => renderCheckCard(
+                    'iim-ass-support',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.supporting[it.id]
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '2024 ENMC（273rd Workshop）', pathCards + subtypeBanner, breakdown)}
+          </div>
+        `;
       })() : (() => {
         const s = state.iimBP;
         const res = evaluateIIMBP();
@@ -4710,11 +5649,13 @@
         <div class="subbar">
           <div>
             <h2 class="subbar-title">特发性炎性肌病（Idiopathic Inflammatory Myopathies, IIM）</h2>
-            <p class="subbar-desc">支持 2017 EULAR/ACR 概率积分模型、2020 ENMC 皮肌炎（DM）分类与抗体分型标准及 1975 Bohan & Peter 经典标准</p>
+            <p class="subbar-desc">完整覆盖 2017 EULAR/ACR 概率模型、2020 ENMC 皮肌炎（DM）、2016 ENMC 坏死性肌病（IMNM）、2024 ENMC 抗合成酶综合征（ASS）及 1975 Bohan & Peter 经典标准</p>
           </div>
           <div class="seg-group" role="tablist" aria-label="特发性炎性肌病标准版本切换">
             <button type="button" role="tab" aria-selected="${ver === 'eular2017'}" data-action="iim-version" data-val="eular2017" class="seg-btn">2017 EULAR/ACR（推荐）</button>
             <button type="button" role="tab" aria-selected="${ver === 'enmc2020'}" data-action="iim-version" data-val="enmc2020" class="seg-btn">2020 ENMC（DM）</button>
+            <button type="button" role="tab" aria-selected="${ver === 'imnm2016'}" data-action="iim-version" data-val="imnm2016" class="seg-btn">2016 ENMC（IMNM）</button>
+            <button type="button" role="tab" aria-selected="${ver === 'ass2024'}" data-action="iim-version" data-val="ass2024" class="seg-btn">2024 ENMC（ASS）</button>
             <button type="button" role="tab" aria-selected="${ver === 'bp1975'}" data-action="iim-version" data-val="bp1975" class="seg-btn">1975 Bohan & Peter</button>
           </div>
         </div>
@@ -4799,6 +5740,12 @@
         } else if (state.iimVersion === 'enmc2020') {
           res = evaluateIIMEnmc();
           titleText = `2020 ENMC DM：皮损 ${res.skinCount}/3`;
+        } else if (state.iimVersion === 'imnm2016') {
+          res = evaluateIIMImnm();
+          titleText = `2016 IMNM：临床 ${res.clinicalCount}/2`;
+        } else if (state.iimVersion === 'ass2024') {
+          res = evaluateIIMAss();
+          titleText = `2024 ASyS：三联征 ${res.triadCount}/3`;
         } else {
           res = evaluateIIMBP();
           titleText = `1975 B&P：${res.hasRash ? 'DM' : 'PM'} ${res.coreCount}/4`;
@@ -4887,6 +5834,10 @@
           state.iim2017 = { withBiopsy: state.iim2017.withBiopsy, noBetterExplanation: null, ageGroup: null, checked: {} };
         } else if (state.iimVersion === 'enmc2020') {
           state.iimEnmc = { skinSigns: {}, skinBiopsy: false, muscle: {}, dmsa: {}, excludeAb: {} };
+        } else if (state.iimVersion === 'imnm2016') {
+          state.iimImnm = { noMimic: null, clinical: {}, ab: {}, biopsyCore: {}, biopsySupport: {}, biopsyExclude: {} };
+        } else if (state.iimVersion === 'ass2024') {
+          state.iimAss = { noBetterExplanation: null, antibodies: {}, confidence: null, ro52: false, hep2Cyto: false, triad: {}, supporting: {}, asysBiopsy: false };
         } else {
           state.iimBP = { checked: {} };
         }
@@ -5010,6 +5961,46 @@
                 muscle: { enmc_m_weak: true },
                 dmsa: {},
                 excludeAb: {}
+              };
+        } else if (state.iimVersion === 'imnm2016') {
+          state.iimImnm = pos
+            ? {
+                noMimic: true,
+                clinical: { imnm_weak: true, imnm_ck: true },
+                ab: { imnm_ab_hmgcr: true },
+                biopsyCore: {},
+                biopsySupport: {},
+                biopsyExclude: {}
+              }
+            : {
+                noMimic: true,
+                clinical: { imnm_weak: true, imnm_ck: true },
+                ab: {},
+                biopsyCore: { imnm_bx_necrosis: true },
+                biopsySupport: {},
+                biopsyExclude: {}
+              };
+        } else if (state.iimVersion === 'ass2024') {
+          state.iimAss = pos
+            ? {
+                noBetterExplanation: true,
+                antibodies: { ass_ab_jo1: true },
+                confidence: 'high',
+                ro52: true,
+                hep2Cyto: true,
+                triad: { ass_ild: true, ass_arthritis: true },
+                supporting: { ass_sup_mh: true },
+                asysBiopsy: false
+              }
+            : {
+                noBetterExplanation: true,
+                antibodies: { ass_ab_pl7: true },
+                confidence: 'medium',
+                ro52: false,
+                hep2Cyto: false,
+                triad: {},
+                supporting: { ass_sup_mh: true, ass_sup_rp: true },
+                asysBiopsy: false
               };
         } else {
           state.iimBP.checked = pos
@@ -5312,6 +6303,85 @@
           render();
           return;
         }
+        case 'iim-imnm-prereq':
+          state.iimImnm[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'iim-imnm-clinical': {
+          const id = btn.dataset.item;
+          state.iimImnm.clinical[id] = !state.iimImnm.clinical[id];
+          render();
+          return;
+        }
+        case 'iim-imnm-ab': {
+          const id = btn.dataset.item;
+          state.iimImnm.ab[id] = !state.iimImnm.ab[id];
+          render();
+          return;
+        }
+        case 'iim-imnm-biopsy-core': {
+          const id = btn.dataset.item;
+          state.iimImnm.biopsyCore[id] = !state.iimImnm.biopsyCore[id];
+          render();
+          return;
+        }
+        case 'iim-imnm-biopsy-support': {
+          const id = btn.dataset.item;
+          state.iimImnm.biopsySupport[id] = !state.iimImnm.biopsySupport[id];
+          render();
+          return;
+        }
+        case 'iim-imnm-biopsy-exclude': {
+          const id = btn.dataset.item;
+          state.iimImnm.biopsyExclude[id] = !state.iimImnm.biopsyExclude[id];
+          render();
+          return;
+        }
+        case 'iim-ass-prereq':
+          state.iimAss[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'iim-ass-conf': {
+          const opt = btn.dataset.opt;
+          state.iimAss.confidence = opt;
+          if (opt === 'negative') {
+            state.iimAss.antibodies = {};
+          }
+          render();
+          return;
+        }
+        case 'iim-ass-ab': {
+          const id = btn.dataset.item;
+          const next = !state.iimAss.antibodies[id];
+          state.iimAss.antibodies[id] = next;
+          if (next && state.iimAss.confidence === 'negative') {
+            state.iimAss.confidence = null;
+          }
+          render();
+          return;
+        }
+        case 'iim-ass-sero-extra': {
+          const id = btn.dataset.item;
+          state.iimAss[id] = !state.iimAss[id];
+          render();
+          return;
+        }
+        case 'iim-ass-triad': {
+          const id = btn.dataset.item;
+          state.iimAss.triad[id] = !state.iimAss.triad[id];
+          render();
+          return;
+        }
+        case 'iim-ass-support': {
+          const id = btn.dataset.item;
+          state.iimAss.supporting[id] = !state.iimAss.supporting[id];
+          render();
+          return;
+        }
+        case 'iim-ass-biopsy':
+          state.iimAss.asysBiopsy = !state.iimAss.asysBiopsy;
+          render();
+          return;
         case 'iim-bp-item': {
           const id = btn.dataset.item;
           state.iimBP.checked[id] = !state.iimBP.checked[id];
