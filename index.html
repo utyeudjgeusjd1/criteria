@@ -1277,7 +1277,7 @@
         </span>
         <div class="brand-text">
           <h1 class="brand-title">风湿免疫疾病诊断标准</h1>
-          <p class="brand-sub">RA · SLE · SpA · 痛风 · 干燥综合征 实时积分与临床判读</p>
+          <p class="brand-sub">RA · SLE · SpA · 痛风 · 干燥综合征 · 系统性硬化症 实时积分与临床判读</p>
         </div>
       </div>
 
@@ -1334,16 +1334,7 @@
       { id: 'spa',  name: '脊柱关节炎 / 强直', short: 'SpA / AS', ready: true,  badge: '已上线' },
       { id: 'gout', name: '痛风',             short: 'Gout',     ready: true,  badge: '已上线' },
       { id: 'ss',   name: '干燥综合征',       short: 'pSS',      ready: true,  badge: '已上线' },
-      {
-        id: 'ssc',
-        name: '系统性硬化症',
-        short: 'SSc',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2013 ACR/EULAR 系统性硬化症分类标准',
-        thresholdText: '双手近端手指皮肤增厚（超越掌指关节）直接得 9 分归类；否则多维加权总分 ≥ 9 分可归类为 SSc。',
-        domains: ['手指皮肤增厚 / 肿胀指', '指端病变（指尖溃疡 / 凹陷性瘢痕）', '毛细血管扩张 / 甲襞微循环异常', '肺动脉高压和/或间质性肺病', '雷诺现象 / SSc 相关抗体（ACA、抗 Scl-70、抗 RNA 聚合酶 III）']
-      },
+      { id: 'ssc',  name: '系统性硬化症',     short: 'SSc',      ready: true,  badge: '已上线' },
       {
         id: 'iim',
         name: '特发性炎性肌病',
@@ -1702,6 +1693,92 @@
       }
     ];
 
+    // --- SSc 2013 ACR/EULAR (7 weighted domains besides 9-pt sufficient criterion) ---
+    const SSC_2013_DOMAINS = [
+      {
+        id: 'skin_fingers',
+        code: '2',
+        title: '手指皮肤增厚（仅取较高分）',
+        subtitle: '仅在未达到上述“超越 MCP 近端”充分标准时计分；肿胀指与指端硬化不可叠加',
+        maxScore: 4,
+        items: [
+          { id: 'ssc_puffy', label: '肿胀指（Puffy fingers）', desc: '手指弥漫性、通常非凹陷性肿胀，皮肤皱褶消失，未达到典型硬化', score: 2 },
+          { id: 'ssc_sclerodactyly', label: '指端硬化（Sclerodactyly）', desc: '手指皮肤增厚位于掌指关节（MCP）远端、但累及近端指间关节（PIP）近端', score: 4 }
+        ]
+      },
+      {
+        id: 'fingertip',
+        code: '3',
+        title: '指尖病变（仅取较高分）',
+        subtitle: '由外周血管缺血所致（非外伤），指尖溃疡与凹陷性瘢痕不可叠加',
+        maxScore: 3,
+        items: [
+          { id: 'ssc_ulcer', label: '指尖溃疡（Digital tip ulcers）', desc: '指尖或指端表皮缺损、溃疡形成', score: 2 },
+          { id: 'ssc_pitting', label: '指尖凹陷性瘢痕（Fingertip pitting scars）', desc: '缺血导致的指尖点状凹陷性瘢痕', score: 3 }
+        ]
+      },
+      {
+        id: 'telang',
+        code: '4',
+        title: '毛细血管扩张',
+        subtitle: '肉眼可见、按压褪色的黄斑状表浅扩张毛细血管',
+        maxScore: 2,
+        items: [
+          { id: 'ssc_telang', label: '毛细血管扩张（Telangiectasia）', desc: '多见于面部、唇部、口腔黏膜、手掌或手指（区别于快速充盈的蜘蛛痣）', score: 2 }
+        ]
+      },
+      {
+        id: 'nailfold',
+        code: '5',
+        title: '甲襞毛细血管镜异常',
+        subtitle: '甲襞微循环镜检或皮肤镜观察到的典型 SSc 模式改变',
+        maxScore: 2,
+        items: [
+          { id: 'ssc_nailfold', label: '甲襞毛细血管异常', desc: '甲襞毛细血管扩张（巨型袢）和/或毛细血管缺失（无血管区），伴或不伴甲襞出血', score: 2 }
+        ]
+      },
+      {
+        id: 'lung',
+        code: '6',
+        title: '肺动脉高压和/或间质性肺病（最高计 2 分）',
+        subtitle: '肺动脉高压与间质性肺病同时存在时，本项最高仍计 2 分（不叠加）',
+        maxScore: 2,
+        items: [
+          { id: 'ssc_pah', label: '肺动脉高压（PAH）', desc: '经右心导管检查依据现行标准确诊的肺动脉高压', score: 2 },
+          { id: 'ssc_ild', label: '间质性肺病（ILD）', desc: '胸部 HRCT 或 X 线证实双肺（多见下叶）纤维化，或肺底听诊 Velcro 啰音（除外心衰等其他原因）', score: 2 }
+        ]
+      },
+      {
+        id: 'raynaud',
+        code: '7',
+        title: '雷诺现象',
+        subtitle: '遇冷或情绪激动后指（趾）端阵发性缺血颜色变化',
+        maxScore: 3,
+        items: [
+          { id: 'ssc_raynaud', label: '雷诺现象（Raynaud’s phenomenon）', desc: '患者自诉或医师观察到手指/足趾至少两相颜色变化（苍白、发绀和/或潮红）', score: 3 }
+        ]
+      },
+      {
+        id: 'ssc_ab',
+        code: '8',
+        title: 'SSc 相关自身抗体（最高计 3 分）',
+        subtitle: '以下任意一种或多种抗体阳性，本项最高均计 3 分（不叠加）',
+        maxScore: 3,
+        items: [
+          { id: 'ssc_aca', label: '抗着丝点抗体（ACA）阳性', desc: '免疫学检测抗着丝点抗体阳性或 ANA 呈典型着丝点核型', score: 3 },
+          { id: 'ssc_scl70', label: '抗拓扑异构酶 I 抗体（抗 Scl-70）阳性', desc: '血清抗 Scl-70 抗体阳性（常与弥漫皮肤型及 ILD 相关）', score: 3 },
+          { id: 'ssc_rnapol3', label: '抗 RNA 聚合酶 III 抗体阳性', desc: '血清抗 RNA 聚合酶 III 抗体阳性（常与进展性皮肤硬化及肾危象风险相关）', score: 3 }
+        ]
+      }
+    ];
+
+    // --- SSc 1980 ARA/ACR Minor Criteria ---
+    const SSC_1980_MINOR = [
+      { id: 'ssc80_m1', index: 1, title: '指端硬化（Sclerodactyly）', desc: '皮肤增厚、紧绷和硬化仅限于手指（未超越 MCP 近端）' },
+      { id: 'ssc80_m2', index: 2, title: '指尖凹陷性瘢痕或指腹组织丧失', desc: '因缺血导致的指尖凹陷性瘢痕或指腹软组织变薄丧失' },
+      { id: 'ssc80_m3', index: 3, title: '双肺底纤维化', desc: '标准胸部 X 线片示双侧肺底网状或网结节状改变（可呈弥漫斑片状或蜂窝肺），且非原发性肺部疾病所致' }
+    ];
+
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -1711,6 +1788,7 @@
       sleVersion: 'eular2019',
       spaVersion: 'asas2009',
       ssVersion: 'acr2016',
+      sscVersion: 'acr2013',
       ra2010: {
         hasSynovitis: null,
         noBetterExplanation: null,
@@ -1768,6 +1846,15 @@
         secondaryMode: false,
         exclusions: {},
         checked: {}
+      },
+      ssc2013: {
+        noMimic: null,         // true | false | null
+        proximalMCP: false,    // sufficient criterion (9 pts)
+        checked: {}
+      },
+      ssc1980: {
+        major: false,
+        minor: {}
       }
     };
 
@@ -2309,6 +2396,82 @@
       };
     }
 
+    function evaluateSSc2013() {
+      const s = state.ssc2013;
+      const domainResults = SSC_2013_DOMAINS.map(dom => {
+        const selected = dom.items.filter(it => !!s.checked[it.id]);
+        const suppressedByProximal = dom.id === 'skin_fingers' && !!s.proximalMCP;
+        let score = 0;
+        if (!suppressedByProximal && selected.length > 0) {
+          score = Math.min(dom.maxScore, Math.max(...selected.map(it => it.score)));
+        }
+        return { domain: dom, selected, score, suppressedByProximal };
+      });
+
+      const proximalScore = s.proximalMCP ? 9 : 0;
+      const totalScore = proximalScore + domainResults.reduce((sum, r) => sum + r.score, 0);
+      const anyChecked = !!s.proximalMCP || domainResults.some(r => r.selected.length > 0);
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请确认适用前提并勾选临床与实验室表现';
+      let detail = '2013 ACR/EULAR 标准要求除外硬皮病样疾病及手指豁免型皮肤硬化，双手皮肤增厚超越 MCP 近端直接得 9 分，或各维度累计总分 ≥ 9 分归类为 SSc。';
+      let clinicalTip = '提示：同一维度内仅取最高分（肺高压与 ILD 合并存在最高计 2 分；多项 SSc 自身抗体阳性最高计 3 分）；早期局限型（lcSSc）可凭借雷诺现象 + 抗体 + 甲襞异常 + 肿胀指达到 ≥ 9 分。';
+
+      if (s.noMimic === false) {
+        status = 'ineligible'; badge = '不适用标准';
+        headline = '不适用 2013 ACR/EULAR 系统性硬化症分类标准';
+        detail = `患者存在更符合的硬皮病样疾病，或皮肤增厚完全未累及手指，依据 2013 ACR/EULAR 指南不适用本评分系统（当前试算 ${totalScore} 分）。`;
+        clinicalTip = '请重点排查鉴别诊断：嗜酸性筋膜炎、肾源性系统性纤维化（NSF）、泛发性硬斑病、糖尿病性硬肿病、硬化性黏液水肿、GVHD 等，必要时行皮肤全层活检。';
+      } else if (s.noMimic === null) {
+        status = 'incomplete'; badge = '待确认适用前提';
+        headline = totalScore >= 9 ? `试算 ${totalScore} 分，请先确认适用前提` : `待确认适用前提（当前试算 ${totalScore} 分）`;
+        detail = '请先在左侧「适用范围核查」选择「是」或「否」以排除硬皮病样鉴别疾病。';
+      } else if (s.proximalMCP) {
+        status = 'positive'; badge = '充分标准直接归类';
+        headline = '符合 2013 ACR/EULAR 系统性硬化症分类标准（充分标准达标）';
+        detail = `双手手指皮肤增厚已延伸至掌指关节（MCP）近端（直接计 9 分，当前合计 ${totalScore} 分），满足充分标准，可直接归类为系统性硬化症（SSc）。`;
+        clinicalTip = '确诊后建议进一步完善器官受累基线评估：胸部 HRCT 与肺功能（DLCO）、超声心动图筛查肺动脉高压、血压与肾功能监测（警惕硬皮病肾危象）及消化道受累评估。';
+      } else if (totalScore >= 9) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2013 ACR/EULAR 系统性硬化症分类标准';
+        detail = `适用前提满足，累计总分 ${totalScore} 分（达到 ≥ 9 分阈值），可分类/诊断为系统性硬化症（SSc）。`;
+        clinicalTip = '建议完善改良 Rodnan 皮肤评分（mRSS）、胸部 HRCT、肺功能（FVC/DLCO）、心脏超声及肾功能/血压基线评估，区分弥漫皮肤型（dcSSc）与局限皮肤型（lcSSc）。';
+      } else if (anyChecked) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 2013 ACR/EULAR 系统性硬化症分类标准';
+        detail = `适用前提满足，当前累计总分 ${totalScore} 分，距 ≥ 9 分阈值尚差 ${9 - totalScore} 分。`;
+        clinicalTip = '对于极早期系统性硬化症（VEDOSS：雷诺现象 + 肿胀指 + 抗核抗体/SSc 特异抗体或甲襞毛细血管镜异常），即使暂未满 9 分仍建议密切随访并完善甲襞微循环及自身抗体检测。';
+      }
+
+      return { totalScore, threshold: 9, domainResults, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSSc1980() {
+      const s = state.ssc1980;
+      const checkedMinor = SSC_1980_MINOR.filter(it => !!s.minor[it.id]);
+      const minorCount = checkedMinor.length;
+      const met = !!s.major || minorCount >= 2;
+
+      let status = 'incomplete', badge = '待勾选';
+      let headline = '请勾选患者符合的主要或次要标准';
+      let detail = '1980 ARA/ACR 经典标准：满足 1 项主要标准（近端硬皮病），或满足 ≥ 2 项次要标准即可归类为系统性硬化症。';
+      let clinicalTip = '1980 ACR 标准对早期及局限皮肤型 SSc（lcSSc）敏感性偏低，建议优先结合「2013 ACR/EULAR 标准」综合评估。';
+
+      if (met) {
+        status = 'positive'; badge = s.major ? '满足主要标准' : '满足 ≥2 项次要标准';
+        headline = '符合 1980 ARA/ACR 系统性硬化症分类标准';
+        detail = s.major
+          ? `满足主要标准（近端硬皮病）${minorCount > 0 ? `，且合并 ${minorCount} 项次要标准` : ''}，可分类为系统性硬化症。`
+          : `已满足 ${minorCount} / 3 项次要标准（达到 ≥ 2 项阈值），可分类为系统性硬化症。`;
+      } else if (minorCount === 1) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 1980 ARA/ACR 系统性硬化症分类标准';
+        detail = '未满足主要标准，且当前仅满足 1 / 3 项次要标准（距 ≥ 2 项尚差 1 项）；建议切换「2013 ACR/EULAR 标准」进一步评估早期表现。';
+      }
+
+      return { major: !!s.major, checkedMinor, minorCount, met, status, badge, headline, detail, clinicalTip };
+    }
+
     // =========================================================================
     // 6. Copyable EMR Summary Generator (All 5 Diseases)
     // =========================================================================
@@ -2466,6 +2629,42 @@
             '依据标准：2002 AECG 干燥综合征国际分类标准',
             `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
             `已满足条目（${r.totalCount} / 6 项，其中客观项 III–VI 共 ${r.objectiveCount} 项）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.roman}. ${i.title}`).join('、') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        }
+      }
+
+      if (state.activeDisease === 'ssc') {
+        if (state.sscVersion === 'acr2013') {
+          const r = evaluateSSc2013();
+          const s = state.ssc2013;
+          const app = s.noMimic === true ? '是（已除外硬皮病样疾病及手指豁免型）' : s.noMimic === false ? '否（存在排除情况）' : '未确认';
+          const lines = [
+            '【系统性硬化症（SSc）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2013 ACR/EULAR 系统性硬化症分类标准',
+            `适用前提：${app}`,
+            `充分标准（双手皮肤增厚超越 MCP 近端）：${s.proximalMCP ? '是（+9分）' : '否'}`
+          ];
+          const scored = r.domainResults.filter(x => x.selected.length > 0);
+          if (scored.length) {
+            lines.push('其余维度明细（域内取最高/不叠加）：');
+            scored.forEach(x => {
+              const names = x.selected.map(i => i.label).join('、');
+              lines.push(`- ${x.domain.title}：计 ${x.score} 分（勾选：${names}${x.suppressedByProximal ? '，因充分标准已计分不重复累计' : ''}）`);
+            });
+          }
+          lines.push(`总分：${r.totalScore} 分（判定阈值 ≥ 9 分）`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else {
+          const r = evaluateSSc1980();
+          return [
+            '【系统性硬化症（SSc）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：1980 ARA/ACR 系统性硬化症分类标准',
+            `主要标准（近端硬皮病）：${r.major ? '满足' : '未满足'}`,
+            `次要标准（${r.minorCount} / 3 项）：${r.checkedMinor.length ? r.checkedMinor.map(i => `${i.index}. ${i.title}`).join('、') : '无'}`,
             `评估结论：${r.headline}`
           ].join('\n');
         }
@@ -3485,6 +3684,194 @@
       `;
     }
 
+    // --- SSc (2013 ACR/EULAR & 1980 ACR) ---
+    function renderSScWorkspace() {
+      const is2013 = state.sscVersion === 'acr2013';
+
+      const bodyHtml = is2013 ? (() => {
+        const s = state.ssc2013;
+        const res = evaluateSSc2013();
+        const meter = renderMeter('当前累计积分（阈值 ≥ 9 分）', res.totalScore, 19, '分', 9, res.status);
+
+        const domainCards = res.domainResults.map(dr => {
+          const { domain, selected, score, suppressedByProximal } = dr;
+          let noteTag = '';
+          if (suppressedByProximal) {
+            noteTag = '<span class="warn-tag">已计近端 MCP 增厚（9 分），本域不重复计分</span>';
+          } else if (selected.length > 1) {
+            noteTag = `<span class="info-tag">已选 ${selected.length} 项 · 本域最高计 ${domain.maxScore} 分</span>`;
+          }
+          return `
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">${domain.code}</span>
+                    <h3 class="card-title">${domain.title}</h3>
+                    ${noteTag}
+                  </div>
+                  <p class="card-sub">${domain.subtitle}</p>
+                </div>
+                <span class="score-pill tabular ${score > 0 ? 'active' : ''}">
+                  ${score > 0 ? `+${score} 分` : `最高 ${domain.maxScore} 分`}
+                </span>
+              </div>
+              <div class="option-list">
+                ${domain.items.map(it => renderCheckCard(
+                  'ssc-item',
+                  it.id,
+                  it.label,
+                  it.desc,
+                  !!s.checked[it.id],
+                  `<span class="opt-pts tabular">+${it.score} 分</span>`
+                )).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">各维度计分汇总（域内不重复累加）</div>
+            ${s.proximalMCP ? `
+              <div class="breakdown-row">
+                <div>
+                  <div style="font-weight:600;">充分标准 · 双手手指皮肤增厚超越 MCP 近端</div>
+                  <div class="breakdown-sub">直接归类为 SSc（不再叠加手指远端增厚）</div>
+                </div>
+                <span class="breakdown-pts tabular">+9</span>
+              </div>
+            ` : ''}
+            ${res.domainResults.filter(r => r.selected.length > 0).map(r => `
+              <div class="breakdown-row">
+                <div>
+                  <div style="font-weight:600;">${r.domain.title}</div>
+                  <div class="breakdown-sub">${r.selected.map(i => i.label).join('、')}${r.suppressedByProximal ? '（不重复计分）' : (r.selected.length > 1 ? `（限最高 ${r.domain.maxScore} 分）` : '')}</div>
+                </div>
+                <span class="breakdown-pts tabular" style="color:${r.suppressedByProximal ? 'var(--faint)' : 'var(--ink)'};">${r.suppressedByProximal ? '0' : `+${r.score}`}</span>
+              </div>
+            `).join('')}
+            ${!s.proximalMCP && res.domainResults.every(r => r.selected.length === 0) ? '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何表现或检查项</div>' : ''}
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">适用范围核查与充分标准（2013 ACR/EULAR）</h3>
+                    <p class="card-sub">本标准不适用于皮肤增厚完全豁免手指者，或可由其他硬皮病样疾病更好解释者</p>
+                  </div>
+                  <span class="score-pill">前置与充分</span>
+                </div>
+                <div class="stack" style="gap:10px;">
+                  ${renderPrereqRow(
+                    'ssc-applicable',
+                    'noMimic',
+                    '已排除其他硬皮病样疾病，且非“手指完全豁免型”皮肤增厚',
+                    '除外肾源性系统性纤维化、泛发性硬斑病、嗜酸性筋膜炎、糖尿病性硬肿病、硬化性黏液水肿、GVHD 等',
+                    s.noMimic
+                  )}
+                  <label class="override-box ${s.proximalMCP ? 'checked' : ''}">
+                    <input data-toggle-box="ssc-proximal" type="checkbox" ${s.proximalMCP ? 'checked' : ''} />
+                    <span class="override-text">
+                      <strong>充分标准（+9 分）：双手手指皮肤增厚并向近端延伸至掌指关节（MCP）近侧</strong>
+                      — 满足此项直接得 9 分，即可归类为系统性硬化症（无需再累加第 2 项手指皮肤增厚分值）。
+                    </span>
+                  </label>
+                </div>
+              </section>
+              ${domainCards}
+            </div>
+            ${renderSummaryShell(res, '适用且 ≥ 9 分', meter, breakdown)}
+          </div>
+        `;
+      })() : (() => {
+        const s = state.ssc1980;
+        const res = evaluateSSc1980();
+        const armsHtml = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.major ? 'met' : ''}">
+              <div class="arm-title">主要标准 ${res.major ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">近端硬皮病（满足即可归类）</div>
+            </div>
+            <div class="arm-card ${res.minorCount >= 2 ? 'met' : ''}">
+              <div class="arm-title">次要标准 ${res.minorCount >= 2 ? '✓ 已满足' : '· 未满足'}</div>
+              <div class="arm-sub">已满足 ${res.minorCount} / 3 项（需 ≥ 2 项）</div>
+            </div>
+          </div>
+        `;
+        const meter = renderMeter('次要标准满足数', res.minorCount, 3, '项', 2, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选条目汇总</div>
+            ${res.major ? '<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">★</strong>主要标准：近端硬皮病</span></div>' : ''}
+            ${res.checkedMinor.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>[次要${it.index}] ${it.title}</span></div>`).join('')}
+            ${!res.major && res.minorCount === 0 ? '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>' : ''}
+          </div>
+        `;
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">主要标准（1 项 · 满足即可归类）</h3>
+                    <p class="card-sub">1980 ARA/ACR 经典标准：满足主要标准，或满足 ≥ 2 项次要标准即归类为 SSc</p>
+                  </div>
+                  <span class="score-pill">主要标准</span>
+                </div>
+                <label class="override-box ${s.major ? 'checked' : ''}">
+                  <input data-toggle-box="ssc-classic-major" type="checkbox" ${s.major ? 'checked' : ''} />
+                  <span class="override-text">
+                    <strong>近端硬皮病（Proximal Scleroderma）：</strong>
+                    手指及掌指关节（MCP）或跖趾关节（MTP）近端皮肤出现对称性增厚、紧绷和硬化（可累及肢体、面部、颈部及躯干）。
+                  </span>
+                </label>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">次要标准（3 项 · 满足 ≥ 2 项即可归类）</h3>
+                    <p class="card-sub">用于未出现近端皮肤硬化时的局限性 SSc 评估</p>
+                  </div>
+                  <span class="score-pill active tabular">${res.minorCount} / 3 项</span>
+                </div>
+                <div class="option-list">
+                  ${SSC_1980_MINOR.map(it => renderCheckCard(
+                    'ssc-classic-minor',
+                    it.id,
+                    `${it.index}. ${it.title}`,
+                    it.desc,
+                    !!s.minor[it.id]
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '主要或 ≥2 次要', armsHtml + meter, breakdown)}
+          </div>
+        `;
+      })();
+
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">系统性硬化症（Systemic Sclerosis, SSc）</h2>
+            <p class="subbar-desc">支持国际现行 2013 ACR/EULAR 加权积分标准与经典 1980 ACR 标准切换对照</p>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="系统性硬化症标准版本切换">
+            <button type="button" role="tab" aria-selected="${is2013}" data-action="ssc-version" data-val="acr2013" class="seg-btn">2013 ACR/EULAR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${!is2013}" data-action="ssc-version" data-val="acr1980" class="seg-btn">1980 ACR 经典标准</button>
+          </div>
+        </div>
+        ${renderQuickBar()}
+        ${bodyHtml}
+      `;
+    }
+
     // --- Planned Diseases ---
     function renderPlannedView(d) {
       const readyList = DISEASES.filter(x => x.ready);
@@ -3578,6 +3965,14 @@
           res = evaluateSS2002();
           titleText = `2002 AECG：${res.totalCount}/6 项`;
         }
+      } else if (state.activeDisease === 'ssc') {
+        if (state.sscVersion === 'acr2013') {
+          res = evaluateSSc2013();
+          titleText = `2013 SSc：${res.totalScore} 分`;
+        } else {
+          res = evaluateSSc1980();
+          titleText = `1980 SSc：${res.major ? '主要标准+' : `次要 ${res.minorCount}/3`}`;
+        }
       }
 
       dock.innerHTML = `
@@ -3602,6 +3997,7 @@
       else if (state.activeDisease === 'spa') main.innerHTML = renderSpAWorkspace();
       else if (state.activeDisease === 'gout') main.innerHTML = renderGoutWorkspace();
       else if (state.activeDisease === 'ss') main.innerHTML = renderSSWorkspace();
+      else if (state.activeDisease === 'ssc') main.innerHTML = renderSScWorkspace();
       else main.innerHTML = renderPlannedView(cur);
 
       renderMobileDock();
@@ -3648,6 +4044,12 @@
           state.ss2012 = { exclusions: {}, checked: {} };
         } else {
           state.ss2002 = { secondaryMode: false, exclusions: {}, checked: {} };
+        }
+      } else if (state.activeDisease === 'ssc') {
+        if (state.sscVersion === 'acr2013') {
+          state.ssc2013 = { noMimic: null, proximalMCP: false, checked: {} };
+        } else {
+          state.ssc1980 = { major: false, minor: {} };
         }
       }
       render();
@@ -3728,6 +4130,19 @@
             ? { s02_eye_sym: true, s02_oral_sym: true, s02_eye_sign: true, s02_ab: true }
             : { s02_eye_sym: true, s02_oral_sym: true, s02_eye_sign: true };
         }
+      } else if (state.activeDisease === 'ssc') {
+        if (state.sscVersion === 'acr2013') {
+          state.ssc2013.noMimic = true;
+          state.ssc2013.proximalMCP = false;
+          state.ssc2013.checked = pos
+            ? { ssc_sclerodactyly: true, ssc_raynaud: true, ssc_nailfold: true, ssc_aca: true }
+            : { ssc_puffy: true, ssc_raynaud: true, ssc_nailfold: true };
+        } else {
+          state.ssc1980.major = false;
+          state.ssc1980.minor = pos
+            ? { ssc80_m1: true, ssc80_m2: true }
+            : { ssc80_m1: true };
+        }
       }
       render();
     }
@@ -3804,6 +4219,10 @@
           return;
         case 'ss-version':
           state.ssVersion = btn.dataset.val;
+          render();
+          return;
+        case 'ssc-version':
+          state.sscVersion = btn.dataset.val;
           render();
           return;
         case 'demo-positive':
@@ -3954,6 +4373,22 @@
           render();
           return;
         }
+        case 'ssc-applicable':
+          state.ssc2013[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'ssc-item': {
+          const id = btn.dataset.item;
+          state.ssc2013.checked[id] = !state.ssc2013.checked[id];
+          render();
+          return;
+        }
+        case 'ssc-classic-minor': {
+          const id = btn.dataset.item;
+          state.ssc1980.minor[id] = !state.ssc1980.minor[id];
+          render();
+          return;
+        }
       }
     });
 
@@ -3971,6 +4406,12 @@
         render();
       } else if (box === 'ss-aecg-secondary') {
         state.ss2002.secondaryMode = e.target.checked;
+        render();
+      } else if (box === 'ssc-proximal') {
+        state.ssc2013.proximalMCP = e.target.checked;
+        render();
+      } else if (box === 'ssc-classic-major') {
+        state.ssc1980.major = e.target.checked;
         render();
       }
     });
