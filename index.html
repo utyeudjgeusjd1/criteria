@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="风湿诊断标准" />
-  <meta name="description" content="风湿免疫科多病种诊断与分类标准交互式评估工具，已完整上线 RA、SLE、SpA/AS、痛风、原发性干燥综合征五大国际权威标准，适配手机微信与电脑端使用。" />
+  <meta name="description" content="风湿免疫科多病种诊断与分类标准交互式评估工具，完整收录 RA、SLE、SpA/AS、痛风、干燥综合征、系统性硬化症与特发性炎性肌病七大国际权威标准，适配手机微信与电脑端使用。" />
   <meta property="og:title" content="风湿免疫疾病诊断/分类标准助手" />
-  <meta property="og:description" content="多病种标签架构 · 已上线 RA / SLE / SpA / 痛风 / 干燥综合征国际分类标准，实时汇总积分与判读。" />
+  <meta property="og:description" content="七大风湿免疫核心病种（RA / SLE / SpA / 痛风 / 干燥 / 硬皮病 / 炎性肌病）国际分类标准实时积分与判读。" />
   <meta property="og:type" content="website" />
   <title>风湿免疫疾病诊断/分类标准助手</title>
   <link rel="manifest" href="./manifest.json" />
@@ -1277,7 +1277,7 @@
         </span>
         <div class="brand-text">
           <h1 class="brand-title">风湿免疫疾病诊断标准</h1>
-          <p class="brand-sub">RA · SLE · SpA · 痛风 · 干燥综合征 · 系统性硬化症 实时积分与临床判读</p>
+          <p class="brand-sub">RA · SLE · SpA · 痛风 · 干燥综合征 · 系统性硬化症 · 炎性肌病</p>
         </div>
       </div>
 
@@ -1329,42 +1329,13 @@
     // 1. Disease Catalog
     // =========================================================================
     const DISEASES = [
-      { id: 'ra',   name: '类风湿关节炎',     short: 'RA',       ready: true,  badge: '已上线' },
-      { id: 'sle',  name: '系统性红斑狼疮',   short: 'SLE',      ready: true,  badge: '已上线' },
-      { id: 'spa',  name: '脊柱关节炎 / 强直', short: 'SpA / AS', ready: true,  badge: '已上线' },
-      { id: 'gout', name: '痛风',             short: 'Gout',     ready: true,  badge: '已上线' },
-      { id: 'ss',   name: '干燥综合征',       short: 'pSS',      ready: true,  badge: '已上线' },
-      { id: 'ssc',  name: '系统性硬化症',     short: 'SSc',      ready: true,  badge: '已上线' },
-      {
-        id: 'iim',
-        name: '特发性炎性肌病',
-        short: 'IIM',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2017 EULAR/ACR 特发性炎性肌病分类标准',
-        thresholdText: '依据年龄、近端肌无力、特征性皮疹（Gottron / 向阳疹）、肌酶、抗 Jo-1 抗体与肌活检计算概率：≥ 55%（可能） / ≥ 90%（明确）。',
-        domains: ['起病年龄分段', '客观对称性近端肌无力（上肢/下肢/颈屈肌）', '特征性皮肤表现（向阳疹、Gottron 丘疹/征）', '吞咽困难 / 肌酶升高 / 抗 Jo-1 抗体', '肌肉活检病理（有无活检两套权重）']
-      },
-      {
-        id: 'oa',
-        name: '骨关节炎',
-        short: 'OA',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: 'ACR 膝 / 手 / 髋骨关节炎临床与放射学分类标准',
-        thresholdText: '按受累关节（膝、手、髋）分别结合疼痛病程、年龄、短时晨僵（< 30 分钟）、骨摩擦音、骨性膨大及 X 线骨赘条目判定。',
-        domains: ['膝骨关节炎（临床标准 / 临床+放射学标准）', '手骨关节炎（DIP/PIP/1st CMC 骨性膨大与畸形）', '髋骨关节炎（内旋受限、ESR、X 线骨赘与间隙狭窄）']
-      },
-      {
-        id: 'vasculitis',
-        name: '血管炎 / 白塞病',
-        short: 'BD / AAV',
-        ready: false,
-        badge: '待扩展',
-        plannedStandard: '2014 ICBD 白塞病国际标准 & 2022 ACR/EULAR ANCA 相关性血管炎分类标准',
-        thresholdText: '白塞病 ICBD 总分 ≥ 4 分归类；GPA / MPA / EGPA 分别按 2022 ACR/EULAR 加权积分（≥ 5 分或 ≥ 6 分）归类。',
-        domains: ['白塞病：口腔溃疡、生殖器溃疡、眼部病变、皮肤病变、针刺反应', 'GPA / MPA / EGPA：鼻窦/肺/肾受累、c-ANCA/PR3 与 p-ANCA/MPO、嗜酸粒细胞及病理']
-      }
+      { id: 'ra',   name: '类风湿关节炎',     short: 'RA',       ready: true, badge: '已上线' },
+      { id: 'sle',  name: '系统性红斑狼疮',   short: 'SLE',      ready: true, badge: '已上线' },
+      { id: 'spa',  name: '脊柱关节炎 / 强直', short: 'SpA / AS', ready: true, badge: '已上线' },
+      { id: 'gout', name: '痛风',             short: 'Gout',     ready: true, badge: '已上线' },
+      { id: 'ss',   name: '干燥综合征',       short: 'pSS',      ready: true, badge: '已上线' },
+      { id: 'ssc',  name: '系统性硬化症',     short: 'SSc',      ready: true, badge: '已上线' },
+      { id: 'iim',  name: '特发性炎性肌病',   short: 'IIM',      ready: true, badge: '已上线' }
     ];
 
     // =========================================================================
@@ -1779,6 +1750,79 @@
       { id: 'ssc80_m3', index: 3, title: '双肺底纤维化', desc: '标准胸部 X 线片示双侧肺底网状或网结节状改变（可呈弥漫斑片状或蜂窝肺），且非原发性肺部疾病所致' }
     ];
 
+    // --- IIM 2017 EULAR/ACR (Lundberg et al. 2017 exact weights) ---
+    const IIM_2017_AGE = [
+      { id: 'under18', label: '起病年龄 < 18 岁（幼年型）', desc: '首次出现与疾病相关症状时年龄小于 18 岁', noBiopsy: 0.0, withBiopsy: 0.0 },
+      { id: 'age18to39', label: '起病年龄 ≥ 18 岁 且 < 40 岁', desc: '首次出现与疾病相关症状时年龄介于 18 至 39 岁', noBiopsy: 1.3, withBiopsy: 1.5 },
+      { id: 'age40plus', label: '起病年龄 ≥ 40 岁', desc: '首次出现与疾病相关症状时年龄满 40 岁及以上', noBiopsy: 2.1, withBiopsy: 2.2 }
+    ];
+
+    const IIM_2017_GROUPS = [
+      {
+        code: '肌力',
+        title: '肌无力表现（4 项）',
+        subtitle: '经徒手肌力检查（如 MMT-8）或客观肌力测试证实的肌无力模式',
+        biopsyOnly: false,
+        items: [
+          { id: 'iim_w_upper', label: '上肢近端客观对称性、通常进行性肌无力', desc: '双侧肩带/上臂近端肌肉对称性无力', noBiopsy: 0.7, withBiopsy: 0.7 },
+          { id: 'iim_w_lower', label: '下肢近端客观对称性、通常进行性肌无力', desc: '双侧骨盆带/大腿近端肌肉对称性无力', noBiopsy: 0.8, withBiopsy: 0.5 },
+          { id: 'iim_w_neck', label: '颈屈肌较颈伸肌相对更无力', desc: '客观检查颈前屈肌力低于颈后伸肌力', noBiopsy: 1.9, withBiopsy: 1.6 },
+          { id: 'iim_w_leg_prox', label: '下肢近端肌较远端肌相对更无力', desc: '下肢近端肌力明显弱于远端肌群', noBiopsy: 0.9, withBiopsy: 1.2 }
+        ]
+      },
+      {
+        code: '皮肤',
+        title: '特征性皮肤表现（3 项）',
+        subtitle: '皮肌炎特征性皮疹（存在任一项即可在亚型分类树中指向 DM / JDM / ADM）',
+        biopsyOnly: false,
+        items: [
+          { id: 'iim_heliotrope', label: '向阳疹（Heliotrope rash）', desc: '双上眼睑紫红色/淡紫色红斑，伴或不伴眼睑水肿', noBiopsy: 3.1, withBiopsy: 3.2 },
+          { id: 'iim_gottron_pap', label: 'Gottron 丘疹（Gottron’s papules）', desc: '掌指关节（MCP）或指间关节（PIP/DIP）伸侧紫红色丘疹，常伴鳞屑', noBiopsy: 2.1, withBiopsy: 2.7 },
+          { id: 'iim_gottron_sign', label: 'Gottron 征（Gottron’s sign）', desc: '关节伸侧（肘、膝、踝、指关节等）紫红色红斑（非丘疹）', noBiopsy: 3.3, withBiopsy: 3.7 }
+        ]
+      },
+      {
+        code: '其他',
+        title: '其他临床表现（1 项）',
+        subtitle: '口咽部及食管上段横纹肌受累表现',
+        biopsyOnly: false,
+        items: [
+          { id: 'iim_dysphagia', label: '吞咽困难或食管运动功能障碍', desc: '饮水呛咳、吞咽梗阻感或经影像/测压证实的食管动力异常', noBiopsy: 0.7, withBiopsy: 0.6 }
+        ]
+      },
+      {
+        code: '检验',
+        title: '实验室检查（2 项）',
+        subtitle: '血清肌炎特异性抗体（抗 Jo-1）及肌酶水平',
+        biopsyOnly: false,
+        items: [
+          { id: 'iim_jo1', label: '抗 Jo-1 抗体阳性', desc: '经标准化方法证实血清抗组氨酰-tRNA 合成酶（抗 Jo-1）抗体阳性', noBiopsy: 3.9, withBiopsy: 3.8 },
+          { id: 'iim_enzymes', label: '血清肌酶升高（CK / LDH / AST / ALT 任意项 > ULN）', desc: '病程中肌酸激酶、乳酸脱氢酶、谷草转氨酶或谷丙转氨酶高于正常值上限', noBiopsy: 1.3, withBiopsy: 1.4 }
+        ]
+      },
+      {
+        code: '病理',
+        title: '肌肉活检特征（4 项 · 仅含活检模式计分）',
+        subtitle: '肌肉病理切片经专业病理医师评估证实的典型炎性肌病表现',
+        biopsyOnly: true,
+        items: [
+          { id: 'iim_b_endomysial', label: '肌内膜单个核细胞浸润（包绕但未侵入肌纤维）', desc: '肌内膜单个核细胞紧贴非坏死肌纤维肌膜，但未见明确侵入肌纤维内', noBiopsy: 0, withBiopsy: 1.7 },
+          { id: 'iim_b_perimysial', label: '肌束膜和/或血管周围单个核细胞浸润', desc: '单个核炎症细胞位于肌束膜内和/或肌束膜、肌内膜血管周围', noBiopsy: 0, withBiopsy: 1.2 },
+          { id: 'iim_b_perifasc', label: '肌束周萎缩（Perifascicular atrophy）', desc: '肌束周边数层肌纤维较肌束中央明显变小萎缩（皮肌炎典型病理）', noBiopsy: 0, withBiopsy: 1.9 },
+          { id: 'iim_b_vacuoles', label: '镶边空泡（Rimmed vacuoles）', desc: 'HE 染色呈淡蓝色、改良 Gomori 三色染色呈红色的镶边空泡（提示包涵体肌炎 IBM）', noBiopsy: 0, withBiopsy: 3.1 }
+        ]
+      }
+    ];
+
+    // --- IIM 1975 Bohan & Peter Criteria ---
+    const IIM_BP_ITEMS = [
+      { id: 'bp1', index: 1, isRash: false, title: '对称性近端肌无力', desc: '对称性肢带肌和颈前屈肌进行性无力（数周至数月），伴或不伴吞咽困难或呼吸肌受累' },
+      { id: 'bp2', index: 2, isRash: false, title: '肌肉活检证实肌炎', desc: '肌纤维变性、坏死、吞噬、再生伴肌纤维大小不等，肌束膜/血管周围炎症细胞浸润或束周萎缩' },
+      { id: 'bp3', index: 3, isRash: false, title: '血清肌酶升高', desc: '血清 CK、醛缩酶、LDH、AST 或 ALT 升高' },
+      { id: 'bp4', index: 4, isRash: false, title: '肌电图（EMG）肌源性损害三联征', desc: '短时限低波幅多相运动单位电位；纤颤电位/正锐波/插入电位增多；奇异高频重复放电' },
+      { id: 'bp5', index: 5, isRash: true, title: '特征性皮肌炎皮疹', desc: '上眼睑紫红色水肿性红斑（向阳疹）及/或掌指、指间关节、肘、膝伸侧紫红色鳞屑性斑丘疹（Gottron 丘疹/征）' }
+    ];
+
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -1789,6 +1833,7 @@
       spaVersion: 'asas2009',
       ssVersion: 'acr2016',
       sscVersion: 'acr2013',
+      iimVersion: 'eular2017',
       ra2010: {
         hasSynovitis: null,
         noBetterExplanation: null,
@@ -1855,6 +1900,15 @@
       ssc1980: {
         major: false,
         minor: {}
+      },
+      iim2017: {
+        withBiopsy: false,
+        noBetterExplanation: null,
+        ageGroup: null,
+        checked: {}
+      },
+      iimBP: {
+        checked: {}
       }
     };
 
@@ -2472,6 +2526,154 @@
       return { major: !!s.major, checkedMinor, minorCount, met, status, badge, headline, detail, clinicalTip };
     }
 
+    function evaluateIIM2017() {
+      const s = state.iim2017;
+      const wb = !!s.withBiopsy;
+      const breakdown = [];
+      let rawSum = 0;
+
+      const ageOpt = IIM_2017_AGE.find(a => a.id === s.ageGroup);
+      if (ageOpt) {
+        const pts = wb ? ageOpt.withBiopsy : ageOpt.noBiopsy;
+        rawSum += pts;
+        breakdown.push({ label: `起病年龄：${ageOpt.label}`, score: pts });
+      }
+
+      IIM_2017_GROUPS.forEach(group => {
+        if (group.biopsyOnly && !wb) return;
+        group.items.forEach(it => {
+          if (s.checked[it.id]) {
+            const pts = wb ? it.withBiopsy : it.noBiopsy;
+            rawSum += pts;
+            breakdown.push({ label: it.label, score: pts });
+          }
+        });
+      });
+
+      const totalScore = Math.round(rawSum * 10) / 10;
+      const constant = wb ? 6.49 : 5.33;
+      const possibleCut = wb ? 6.5 : 5.3;
+      const probableCut = wb ? 6.7 : 5.5;
+      const definiteCut = wb ? 8.7 : 7.5;
+
+      const probability = 1 / (1 + Math.exp(constant - totalScore));
+      const probabilityPct = Math.round(probability * 100);
+
+      // 2017 EULAR/ACR Subgroup Classification Tree (applies when probable/definite IIM)
+      const hasRash = !!(s.checked.iim_heliotrope || s.checked.iim_gottron_pap || s.checked.iim_gottron_sign);
+      const hasWeakness = !!(s.checked.iim_w_upper || s.checked.iim_w_lower || s.checked.iim_w_neck || s.checked.iim_w_leg_prox);
+      let subgroup = null;
+      if (s.noBetterExplanation !== false && totalScore >= probableCut) {
+        if (s.ageGroup === 'under18') {
+          subgroup = hasRash ? '幼年皮肌炎（JDM）' : '幼年炎性肌病（非 JDM）';
+        } else {
+          if (hasRash) {
+            subgroup = hasWeakness ? '成人皮肌炎（DM）' : '无肌病性皮肌炎（ADM / CADM）';
+          } else if (wb && s.checked.iim_b_vacuoles) {
+            subgroup = '包涵体肌炎（IBM）';
+          } else {
+            subgroup = '多发性肌炎（PM，含 IMNM 等亚型）';
+          }
+        }
+      }
+
+      let status = 'incomplete', badge = '待完善';
+      let headline = '请确认评估前提、起病年龄并勾选临床与检查表现';
+      let detail = `当前为${wb ? '「含肌肉活检」' : '「无肌肉活检」'}模式：可能 IIM ≥${possibleCut} 分（50%）、很可能 IIM ≥${probableCut} 分（55%，推荐最小分类阈值）、明确 IIM ≥${definiteCut} 分（90%）。`;
+      let clinicalTip = '提示：2017 标准仅纳入抗 Jo-1 抗体；临床上抗 MDA5、抗 TIF1-γ、抗 NXP2、抗 SRP、抗 HMGCR 等肌炎特异性抗体（MSA）及肌肉 MRI 具有重要辅助价值。无典型皮疹者建议完善肌肉活检。';
+
+      if (s.noBetterExplanation === false) {
+        status = 'ineligible'; badge = '不适用标准';
+        headline = '暂不适用 2017 EULAR/ACR 特发性炎性肌病分类标准';
+        detail = `当前症状体征可用其他疾病更好解释，不适用本标准归类为 IIM（当前试算 ${totalScore.toFixed(1)} 分，概率 ${probabilityPct}%）。`;
+        clinicalTip = '请优先排查药物/他汀相关肌病、内分泌/代谢性肌病、遗传性肌营养不良、重症肌无力或感染性肌炎等鉴别诊断。';
+      } else if (s.noBetterExplanation === null) {
+        status = 'incomplete'; badge = '待确认前提';
+        headline = totalScore >= probableCut
+          ? `试算 ${totalScore.toFixed(1)} 分（${probabilityPct}%），请先确认前提条件`
+          : `待确认排除其他疾病前提（当前试算 ${totalScore.toFixed(1)} 分）`;
+        detail = '请先在左侧顶部确认「症状体征不能用其他疾病更好解释」为「是」或「否」。';
+      } else if (totalScore >= definiteCut) {
+        status = 'positive'; badge = '明确 IIM (≥90%)';
+        headline = `符合 2017 EULAR/ACR 分类标准：明确特发性炎性肌病（${subgroup}）`;
+        detail = `累计得分 ${totalScore.toFixed(1)} 分（达到 ≥${definiteCut} 分阈值，患病概率 ${probabilityPct}%），归类为明确 IIM。${!wb && !hasRash ? '注：无典型皮肌炎皮疹者，国际共识仍建议结合肌肉活检以排除其他肌病。' : ''}`;
+        clinicalTip = '建议完善肌炎特异性抗体谱（MSA）、胸部 HRCT 排查间质性肺病（ILD）、肿瘤筛查，并使用 MMT-8 / IMACS / MYOACT 评估疾病活动度（可从顶部「量表入口」跳转）。';
+      } else if (totalScore >= probableCut) {
+        status = 'positive'; badge = '很可能 IIM (≥55%)';
+        headline = `符合 2017 EULAR/ACR 分类标准：很可能特发性炎性肌病（${subgroup}）`;
+        detail = `累计得分 ${totalScore.toFixed(1)} 分（达到 ≥${probableCut} 分推荐最小分类阈值，患病概率 ${probabilityPct}%），归类为很可能 IIM。${!wb && !hasRash ? '注：无典型皮疹者，专家共识建议行肌肉活检确认。' : ''}`;
+        clinicalTip = '已达到国际推荐的最小分类阈值（≥55%）；建议同步完善肌炎抗体谱、肌肉 MRI 及肺部 ILD / 肿瘤筛查，并在专科指导下制定治疗方案。';
+      } else if (totalScore >= possibleCut) {
+        status = 'negative'; badge = '可能 IIM (50–54%)';
+        headline = '可能特发性炎性肌病（Possible IIM，尚未达 55% 推荐分类阈值）';
+        detail = `累计得分 ${totalScore.toFixed(1)} 分（患病概率 ${probabilityPct}%，位于 ${possibleCut}–${probableCut} 分灰区），尚未达到推荐最小分类阈值（≥${probableCut} 分）。`;
+        clinicalTip = '建议进一步完善肌肉活检（切换至「含肌肉活检」模式复评）、肌炎抗体谱（如抗 MDA5/SRP/HMGCR/TIF1-γ）及肌肉 MRI 协助明确诊断。';
+      } else if (breakdown.length > 0) {
+        status = 'negative'; badge = '暂不符合 IIM';
+        headline = '暂不符合 2017 EULAR/ACR 特发性炎性肌病分类标准';
+        detail = `累计得分 ${totalScore.toFixed(1)} 分（患病概率 ${probabilityPct}% < 50%），距很可能 IIM 阈值（≥${probableCut} 分）尚差 ${(probableCut - totalScore).toFixed(1)} 分。`;
+      }
+
+      return {
+        totalScore, probabilityPct, possibleCut, probableCut, definiteCut,
+        subgroup, breakdown, hasRash, hasWeakness,
+        status, badge, headline, detail, clinicalTip
+      };
+    }
+
+    function evaluateIIMBP() {
+      const checkedItems = IIM_BP_ITEMS.filter(it => !!state.iimBP.checked[it.id]);
+      const hasRash = !!state.iimBP.checked.bp5;
+      const coreCount = checkedItems.filter(it => !it.isRash).length;
+
+      let status = 'incomplete', badge = '待勾选';
+      let headline = '请勾选患者符合的 1975 Bohan & Peter 标准条目';
+      let detail = '含第 5 项特征性皮疹按皮肌炎（DM）分级；无第 5 项皮疹按多发性肌炎（PM）分级（均需除外其他肌病）。';
+      let clinicalTip = '1975 Bohan & Peter 标准未涵盖无肌病性皮肌炎（ADM）与包涵体肌炎（IBM），建议优先与「2017 EULAR/ACR 标准」交叉核对。';
+
+      if (checkedItems.length > 0) {
+        if (hasRash) {
+          if (coreCount >= 3) {
+            status = 'positive'; badge = '明确 DM';
+            headline = '符合 1975 Bohan & Peter 标准：明确皮肌炎（Definite DM）';
+            detail = `具备特征性皮疹（第 5 项）且满足 ${coreCount} / 4 项肌炎核心标准（≥ 3 项），可诊断为明确皮肌炎。`;
+          } else if (coreCount === 2) {
+            status = 'positive'; badge = '很可能 DM';
+            headline = '符合 1975 Bohan & Peter 标准：很可能皮肌炎（Probable DM）';
+            detail = '具备特征性皮疹（第 5 项）且满足 2 / 4 项肌炎核心标准，归类为很可能皮肌炎。';
+          } else if (coreCount === 1) {
+            status = 'negative'; badge = '可能 DM';
+            headline = '1975 Bohan & Peter 标准：可能皮肌炎（Possible DM）';
+            detail = '具备特征性皮疹（第 5 项）但仅满足 1 / 4 项肌炎核心标准；若为无肌病性皮肌炎，建议切换「2017 EULAR/ACR 标准」评估。';
+          } else {
+            status = 'negative'; badge = '仅见皮疹';
+            headline = '仅勾选特征性皮疹（尚无肌炎核心条目）';
+            detail = '1975 标准无法单独凭皮疹归类；对临床无肌病性皮肌炎（CADM），请切换至「2017 EULAR/ACR 标准」。';
+          }
+        } else {
+          if (coreCount === 4) {
+            status = 'positive'; badge = '明确 PM';
+            headline = '符合 1975 Bohan & Peter 标准：明确多发性肌炎（Definite PM）';
+            detail = '无皮肌炎特征皮疹，已满足全部 4 / 4 项肌炎核心标准（注意除外包涵体肌炎及遗传/药物性肌病）。';
+          } else if (coreCount === 3) {
+            status = 'positive'; badge = '很可能 PM';
+            headline = '符合 1975 Bohan & Peter 标准：很可能多发性肌炎（Probable PM）';
+            detail = '无皮肌炎特征皮疹，已满足 3 / 4 项肌炎核心标准，归类为很可能多发性肌炎。';
+          } else if (coreCount === 2) {
+            status = 'negative'; badge = '可能 PM';
+            headline = '1975 Bohan & Peter 标准：可能多发性肌炎（Possible PM）';
+            detail = '无皮肌炎特征皮疹，当前满足 2 / 4 项肌炎核心标准，建议完善肌电图、肌肉活检或切换「2017 EULAR/ACR 标准」进一步评估。';
+          } else {
+            status = 'negative'; badge = '暂未达标';
+            headline = '暂不符合 1975 Bohan & Peter PM/DM 标准';
+            detail = `无特征性皮疹且仅满足 ${coreCount} / 4 项肌炎核心标准。`;
+          }
+        }
+      }
+
+      return { checkedItems, hasRash, coreCount, status, badge, headline, detail, clinicalTip };
+    }
+
     // =========================================================================
     // 6. Copyable EMR Summary Generator (All 5 Diseases)
     // =========================================================================
@@ -2665,6 +2867,40 @@
             '依据标准：1980 ARA/ACR 系统性硬化症分类标准',
             `主要标准（近端硬皮病）：${r.major ? '满足' : '未满足'}`,
             `次要标准（${r.minorCount} / 3 项）：${r.checkedMinor.length ? r.checkedMinor.map(i => `${i.index}. ${i.title}`).join('、') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        }
+      }
+
+      if (state.activeDisease === 'iim') {
+        if (state.iimVersion === 'eular2017') {
+          const r = evaluateIIM2017();
+          const s = state.iim2017;
+          const yn = v => v === true ? '是' : v === false ? '否' : '未确认';
+          const lines = [
+            '【特发性炎性肌病（IIM）分类标准评估】',
+            `评估日期：${today}`,
+            `依据标准：2017 EULAR/ACR 特发性炎性肌病分类标准（${s.withBiopsy ? '含肌肉活检权重' : '无肌肉活检权重'}）`,
+            `前提条件（无其他更合理解释）：${yn(s.noBetterExplanation)}`,
+            '得分明细：'
+          ];
+          if (r.breakdown.length) {
+            r.breakdown.forEach(b => lines.push(`- ${b.label}（+${b.score.toFixed(1)}分）`));
+          } else {
+            lines.push('- 暂未勾选阳性项');
+          }
+          lines.push(`总分：${r.totalScore.toFixed(1)} 分 · IIM 患病概率：${r.probabilityPct}%`);
+          if (r.subgroup) lines.push(`2017 亚型分类树提示：${r.subgroup}`);
+          lines.push(`评估结论：${r.headline}`);
+          return lines.join('\n');
+        } else {
+          const r = evaluateIIMBP();
+          return [
+            '【特发性炎性肌病（PM/DM）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：1975 Bohan & Peter 多发性肌炎/皮肌炎诊断标准',
+            `特征性皮肌炎皮疹（第 5 项）：${r.hasRash ? '有' : '无'}`,
+            `肌炎核心指标（前 4 项满足 ${r.coreCount} / 4 项）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.index}. ${i.title}`).join('、') : '无'}`,
             `评估结论：${r.headline}`
           ].join('\n');
         }
@@ -3872,35 +4108,194 @@
       `;
     }
 
-    // --- Planned Diseases ---
-    function renderPlannedView(d) {
-      const readyList = DISEASES.filter(x => x.ready);
+    // --- IIM (2017 EULAR/ACR & 1975 Bohan & Peter) ---
+    function renderIIMWorkspace() {
+      const is2017 = state.iimVersion === 'eular2017';
+
+      const bodyHtml = is2017 ? (() => {
+        const s = state.iim2017;
+        const res = evaluateIIM2017();
+        const wb = s.withBiopsy;
+        const ageOpts = IIM_2017_AGE.map(a => ({
+          id: a.id,
+          label: a.label,
+          desc: a.desc,
+          score: wb ? a.withBiopsy : a.noBiopsy
+        }));
+        const selectedAge = ageOpts.find(a => a.id === s.ageGroup);
+
+        const groupCards = IIM_2017_GROUPS.filter(g => !g.biopsyOnly || wb).map(group => {
+          const groupScore = Math.round(group.items.reduce((acc, it) => acc + (s.checked[it.id] ? (wb ? it.withBiopsy : it.noBiopsy) : 0), 0) * 10) / 10;
+          return `
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <span class="domain-badge">${group.code}</span>
+                    <h3 class="card-title">${group.title}</h3>
+                  </div>
+                  <p class="card-sub">${group.subtitle}</p>
+                </div>
+                <span class="score-pill tabular ${groupScore > 0 ? 'active' : ''}">
+                  ${groupScore > 0 ? `+${groupScore.toFixed(1)} 分` : '多选累加'}
+                </span>
+              </div>
+              <div class="option-list">
+                ${group.items.map(it => {
+                  const pts = wb ? it.withBiopsy : it.noBiopsy;
+                  return renderCheckCard(
+                    'iim-item',
+                    it.id,
+                    it.label,
+                    it.desc,
+                    !!s.checked[it.id],
+                    `<span class="opt-pts tabular">+${pts.toFixed(1)} 分</span>`
+                  );
+                }).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        const probCards = `
+          <div class="arm-grid">
+            <div class="arm-card ${res.probabilityPct >= 55 ? 'met' : ''}">
+              <div class="arm-title">IIM 患病概率</div>
+              <div class="tabular" style="font-size:20px;font-weight:800;line-height:1.2;color:${res.probabilityPct >= 90 ? 'var(--success)' : (res.probabilityPct >= 55 ? 'var(--primary)' : 'var(--ink)')};">${res.probabilityPct}%</div>
+              <div class="arm-sub">${wb ? '含活检模型 (≥6.7/≥8.7)' : '无活检模型 (≥5.5/≥7.5)'}</div>
+            </div>
+            <div class="arm-card ${res.subgroup ? 'met' : ''}">
+              <div class="arm-title">2017 亚型分类树</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;color:${res.subgroup ? 'var(--success)' : 'var(--muted)'};">${res.subgroup || '待达 ≥55% 概率'}</div>
+              <div class="arm-sub">${res.subgroup ? '依据起病年龄、皮疹、肌无力及病理推断' : '达到很可能/明确 IIM 后自动提示亚型'}</div>
+            </div>
+          </div>
+        `;
+
+        const meter = renderMeter(
+          wb ? '累计分值（含肌肉活检）' : '累计分值（无肌肉活检）',
+          Number(res.totalScore.toFixed(1)),
+          wb ? 15 : 12,
+          '分',
+          res.probableCut,
+          res.status
+        );
+
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已选得分明细（${wb ? '含活检权重' : '无活检权重'}）</div>
+            ${res.breakdown.length ? res.breakdown.map(b => `
+              <div class="breakdown-row">
+                <div>
+                  <div style="font-weight:600;">${b.label}</div>
+                </div>
+                <span class="breakdown-pts tabular">+${b.score.toFixed(1)}</span>
+              </div>
+            `).join('') : '<div style="font-size:12.5px;color:var(--muted);">暂未选择任何年龄或阳性条目</div>'}
+          </div>
+        `;
+
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">评估前提与肌肉活检权重模式（2017 EULAR/ACR）</h3>
+                    <p class="card-sub">无典型皮肌炎皮疹者，国际专家共识建议行肌肉活检以明确分类；切换模式将自动套用对应权重</p>
+                  </div>
+                  <span class="score-pill">模型切换</span>
+                </div>
+                <div class="stack" style="gap:10px;">
+                  ${renderPrereqRow('iim-prereq', 'noBetterExplanation', '临床怀疑特发性炎性肌病，且症状体征不能用其他疾病更好解释', '已排除肌营养不良、药物/他汀相关性肌病、代谢/内分泌肌病及运动神经元病等', s.noBetterExplanation)}
+                  <div class="prereq-row">
+                    <div>
+                      <div class="prereq-title">肌肉活检数据模式</div>
+                      <div class="prereq-desc">${wb ? '当前使用「含肌肉活检」权重：可能 ≥6.5 · 很可能 ≥6.7 (55%) · 明确 ≥8.7 (90%)' : '当前使用「无肌肉活检」权重：可能 ≥5.3 · 很可能 ≥5.5 (55%) · 明确 ≥7.5 (90%)'}</div>
+                    </div>
+                    <div class="seg-group" role="tablist" aria-label="是否包含肌肉活检数据">
+                      <button type="button" role="tab" aria-selected="${!wb}" data-action="iim-biopsy-mode" data-val="no" class="seg-btn">无肌肉活检</button>
+                      <button type="button" role="tab" aria-selected="${wb}" data-action="iim-biopsy-mode" data-val="yes" class="seg-btn">含肌肉活检</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">年龄</span>
+                      <h3 class="card-title">起病年龄分段（单选）</h3>
+                    </div>
+                    <p class="card-sub">首次出现与疾病相关症状时的年龄（同时用于亚型分类树区分成人与幼年 IIM）</p>
+                  </div>
+                  <span class="score-pill tabular ${selectedAge ? 'active' : ''}">
+                    ${selectedAge ? `+${selectedAge.score.toFixed(1)} 分` : '必选'}
+                  </span>
+                </div>
+                <div class="option-list" role="radiogroup" aria-label="起病年龄分段">
+                  ${ageOpts.map(opt => renderRadioCard('iim-age', 'ageGroup', opt, s.ageGroup)).join('')}
+                </div>
+              </section>
+
+              ${groupCards}
+            </div>
+            ${renderSummaryShell(res, wb ? '≥6.7 很可能 / ≥8.7 明确' : '≥5.5 很可能 / ≥7.5 明确', probCards + meter, breakdown)}
+          </div>
+        `;
+      })() : (() => {
+        const s = state.iimBP;
+        const res = evaluateIIMBP();
+        const meter = renderMeter('前 4 项肌炎核心指标满足数', res.coreCount, 4, '项', res.hasRash ? 3 : 4, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选条目（特征皮疹：${res.hasRash ? '有' : '无'} · 肌炎核心 ${res.coreCount}/4 项）</div>
+            ${res.checkedItems.length
+              ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span></div>`).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>'}
+          </div>
+        `;
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">1975 Bohan & Peter 多发性肌炎 / 皮肌炎标准（5 项）</h3>
+                    <p class="card-sub">有第 5 项皮疹按 DM 判定（+3~4 项明确 / +2 项很可能 / +1 项可能）；无皮疹按 PM 判定（4 项明确 / 3 项很可能 / 2 项可能）</p>
+                  </div>
+                  <span class="score-pill active tabular">已选 ${res.checkedItems.length} / 5 项</span>
+                </div>
+                <div class="option-list">
+                  ${IIM_BP_ITEMS.map(it => renderCheckCard(
+                    'iim-bp-item',
+                    it.id,
+                    `${it.index}. ${it.title}${it.isRash ? '<span class="info-tag">皮肌炎特征项</span>' : ''}`,
+                    it.desc,
+                    !!s.checked[it.id]
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, res.hasRash ? 'DM：皮疹 + 3~4 项明确' : 'PM：4 项明确 / 3 项很可能', meter, breakdown)}
+          </div>
+        `;
+      })();
+
       return `
-        <section class="card">
-          <div class="card-head" style="margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--border);">
-            <div>
-              <h2 class="subbar-title">${d.name}（${d.short}）</h2>
-              <p class="subbar-desc">规划依据：${d.plannedStandard}</p>
-            </div>
-            <span class="score-pill">待扩展模块</span>
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">特发性炎性肌病（Idiopathic Inflammatory Myopathies, IIM）</h2>
+            <p class="subbar-desc">支持 2017 EULAR/ACR 概率积分模型（含无活检/含活检双权重与亚型分类树）及 1975 Bohan & Peter 经典标准</p>
           </div>
-          <div class="planned-grid">
-            <div class="planned-box">
-              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">判定逻辑预览</div>
-              <div style="font-size:13px;color:var(--muted);line-height:1.6;">${d.thresholdText}</div>
-            </div>
-            <div class="planned-box">
-              <div style="font-size:13px;font-weight:700;">拟纳入评估维度 / 条目</div>
-              <ul class="planned-list">
-                ${d.domains.map(item => `<li>${item}</li>`).join('')}
-              </ul>
-            </div>
+          <div class="seg-group" role="tablist" aria-label="特发性炎性肌病标准版本切换">
+            <button type="button" role="tab" aria-selected="${is2017}" data-action="iim-version" data-val="eular2017" class="seg-btn">2017 EULAR/ACR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${!is2017}" data-action="iim-version" data-val="bp1975" class="seg-btn">1975 Bohan & Peter</button>
           </div>
-          <div class="roadmap-chips">
-            <span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px;">当前已上线病种：</span>
-            ${readyList.map(r => `<button type="button" data-action="disease-tab" data-val="${r.id}" class="chip-btn">${r.name}（${r.short}）</button>`).join('')}
-          </div>
-        </section>
+        </div>
+        ${renderQuickBar()}
+        ${bodyHtml}
       `;
     }
 
@@ -3926,7 +4321,7 @@
           <span class="tab-pill ${d.ready ? 'ready' : ''}">${d.badge}</span>
         </button>
       `;
-      el.innerHTML = ready.map(tabBtn).join('') + '<span class="tab-divider" aria-hidden="true"></span>' + planned.map(tabBtn).join('');
+      el.innerHTML = ready.map(tabBtn).join('') + (planned.length ? '<span class="tab-divider" aria-hidden="true"></span>' + planned.map(tabBtn).join('') : '');
     }
 
     function renderMobileDock() {
@@ -3973,6 +4368,14 @@
           res = evaluateSSc1980();
           titleText = `1980 SSc：${res.major ? '主要标准+' : `次要 ${res.minorCount}/3`}`;
         }
+      } else if (state.activeDisease === 'iim') {
+        if (state.iimVersion === 'eular2017') {
+          res = evaluateIIM2017();
+          titleText = `2017 IIM：${res.totalScore.toFixed(1)} 分 (${res.probabilityPct}%)`;
+        } else {
+          res = evaluateIIMBP();
+          titleText = `1975 B&P：${res.hasRash ? 'DM' : 'PM'} ${res.coreCount}/4`;
+        }
       }
 
       dock.innerHTML = `
@@ -3998,12 +4401,13 @@
       else if (state.activeDisease === 'gout') main.innerHTML = renderGoutWorkspace();
       else if (state.activeDisease === 'ss') main.innerHTML = renderSSWorkspace();
       else if (state.activeDisease === 'ssc') main.innerHTML = renderSScWorkspace();
-      else main.innerHTML = renderPlannedView(cur);
+      else if (state.activeDisease === 'iim') main.innerHTML = renderIIMWorkspace();
+      else main.innerHTML = renderRAWorkspace();
 
       renderMobileDock();
       const readyCount = DISEASES.filter(d => d.ready).length;
       const stats = document.getElementById('footer-stats');
-      if (stats) stats.textContent = `已上线病种：${readyCount} / ${DISEASES.length}`;
+      if (stats) stats.textContent = `已收录风湿免疫病种：${readyCount} 项`;
     }
 
     // =========================================================================
@@ -4050,6 +4454,12 @@
           state.ssc2013 = { noMimic: null, proximalMCP: false, checked: {} };
         } else {
           state.ssc1980 = { major: false, minor: {} };
+        }
+      } else if (state.activeDisease === 'iim') {
+        if (state.iimVersion === 'eular2017') {
+          state.iim2017 = { withBiopsy: state.iim2017.withBiopsy, noBetterExplanation: null, ageGroup: null, checked: {} };
+        } else {
+          state.iimBP = { checked: {} };
         }
       }
       render();
@@ -4143,6 +4553,24 @@
             ? { ssc80_m1: true, ssc80_m2: true }
             : { ssc80_m1: true };
         }
+      } else if (state.activeDisease === 'iim') {
+        if (state.iimVersion === 'eular2017') {
+          state.iim2017.noBetterExplanation = true;
+          state.iim2017.ageGroup = 'age40plus';
+          if (state.iim2017.withBiopsy) {
+            state.iim2017.checked = pos
+              ? { iim_w_upper: true, iim_w_lower: true, iim_heliotrope: true, iim_enzymes: true, iim_b_perifasc: true }
+              : { iim_w_upper: true, iim_w_lower: true, iim_enzymes: true };
+          } else {
+            state.iim2017.checked = pos
+              ? { iim_w_upper: true, iim_w_lower: true, iim_heliotrope: true, iim_gottron_pap: true, iim_enzymes: true }
+              : { iim_w_upper: true, iim_w_lower: true, iim_enzymes: true };
+          }
+        } else {
+          state.iimBP.checked = pos
+            ? { bp1: true, bp3: true, bp4: true, bp5: true }
+            : { bp1: true, bp3: true };
+        }
       }
       render();
     }
@@ -4223,6 +4651,10 @@
           return;
         case 'ssc-version':
           state.sscVersion = btn.dataset.val;
+          render();
+          return;
+        case 'iim-version':
+          state.iimVersion = btn.dataset.val;
           render();
           return;
         case 'demo-positive':
@@ -4386,6 +4818,30 @@
         case 'ssc-classic-minor': {
           const id = btn.dataset.item;
           state.ssc1980.minor[id] = !state.ssc1980.minor[id];
+          render();
+          return;
+        }
+        case 'iim-biopsy-mode':
+          state.iim2017.withBiopsy = btn.dataset.val === 'yes';
+          render();
+          return;
+        case 'iim-prereq':
+          state.iim2017[btn.dataset.field] = btn.dataset.val === 'true';
+          render();
+          return;
+        case 'iim-age':
+          state.iim2017.ageGroup = btn.dataset.opt;
+          render();
+          return;
+        case 'iim-item': {
+          const id = btn.dataset.item;
+          state.iim2017.checked[id] = !state.iim2017.checked[id];
+          render();
+          return;
+        }
+        case 'iim-bp-item': {
+          const id = btn.dataset.item;
+          state.iimBP.checked[id] = !state.iimBP.checked[id];
           render();
           return;
         }

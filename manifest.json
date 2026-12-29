@@ -1,7 +1,7 @@
 {
   "name": "风湿免疫疾病诊断/分类标准助手",
   "short_name": "风湿诊断标准",
-  "description": "多病种风湿免疫疾病诊断与分类标准实时评估工具（已上线 RA、SLE、SpA/AS、痛风、原发性干燥综合征五大国际标准）",
+  "description": "多病种风湿免疫疾病诊断与分类标准实时评估工具（收录 RA、SLE、SpA/AS、痛风、干燥综合征、系统性硬化症、特发性炎性肌病七大核心病种）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
