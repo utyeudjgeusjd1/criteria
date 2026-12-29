@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="风湿诊断标准" />
+  <meta name="description" content="风湿免疫科多病种诊断与分类标准交互式评估工具，支持类风湿关节炎 2010 ACR/EULAR 积分标准与 1987 ACR 条目标准，适配手机与电脑端使用。" />
+  <meta property="og:title" content="风湿免疫疾病诊断/分类标准助手" />
+  <meta property="og:description" content="多病种标签架构 · 实时汇总积分与条目，辅助风湿免疫科规范化临床评估（已上线类风湿关节炎 RA 2010/1987 双标准）" />
+  <meta property="og:type" content="website" />
+  <title>风湿免疫疾病诊断/分类标准助手</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M28 52l14 14 30-32' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #162033;
+      --muted: #5d6b82;
+      --faint: #8c9ab0;
+      --primary: #0f766e;
+      --primary-hover: #0d645d;
+      --primary-ink: #ffffff;
+      --primary-soft: #e6f6f4;
+      --primary-border: #99d5ce;
+      --success: #15803d;
+      --success-soft: #eaf8ef;
+      --success-border: #a7e3bc;
+      --warning: #b45309;
+      --warning-soft: #fef6e4;
+      --warning-border: #f6d48f;
+      --error: #b91c1c;
+      --error-soft: #fef0f0;
+      --error-border: #f5b8b8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #172033;
+      --surface-soft: #1e293b;
+      --surface-hover: #253349;
+      --border: #2a3952;
+      --border-strong: #3c4f6e;
+      --ink: #f1f5f9;
+      --muted: #9aa9c1;
+      --faint: #6c7d96;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-ink: #072220;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --primary-border: rgba(20, 184, 166, 0.42);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.12);
+      --success-border: rgba(74, 222, 128, 0.36);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.13);
+      --warning-border: rgba(251, 191, 36, 0.38);
+      --error: #f87171;
+      --error-soft: rgba(248, 113, 113, 0.13);
+      --error-border: rgba(248, 113, 113, 0.38);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .chip-btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        padding: 20px 24px 36px;
+      }
+    }
+
+    /* Disease Tab Strip */
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .disease-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      min-height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex: none;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .disease-tab:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .disease-tab[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .tab-short {
+      font-size: 12px;
+      opacity: 0.78;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .tab-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      line-height: 1.2;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .tab-pill.ready {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .disease-tab[aria-selected="true"] .tab-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--primary-ink);
+    }
+
+    /* Subheader Toolbar */
+    .subbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .subbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .subbar-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .subbar-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .subbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      min-height: 34px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .quick-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    /* Two-column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 20px;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 18px 20px;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .domain-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .score-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Prerequisite Row */
+    .prereq-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 600px) {
+      .prereq-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .prereq-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .prereq-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .yn-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      flex: none;
+    }
+
+    .yn-btn {
+      min-width: 54px;
+      min-height: 34px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 140ms ease;
+    }
+
+    .yn-btn.yes-on {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .yn-btn.no-on {
+      background: var(--error);
+      color: #ffffff;
+    }
+
+    /* Erosion addendum */
+    .erosion-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .erosion-box:hover {
+      background: var(--surface-soft);
+    }
+
+    .erosion-box input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex: none;
+    }
+
+    .erosion-text {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .erosion-text strong {
+      color: var(--ink);
+    }
+
+    /* Joint Counter Helper */
+    .helper-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 4px 0;
+      margin-bottom: 8px;
+    }
+
+    .helper-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .helper-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .helper-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .helper-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stepper-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .step-val {
+      min-width: 26px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .helper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Option Radio / Check Cards */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .opt-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-soft);
+    }
+
+    .opt-card[data-selected="true"] {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .radio-dot {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .opt-card[data-selected="true"] .radio-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .radio-dot-inner {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-ink);
+    }
+
+    .check-box {
+      margin-top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .opt-card[data-selected="true"] .check-box {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .opt-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .opt-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .opt-pts {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--ink);
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .opt-card[data-selected="true"] .opt-pts {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .warn-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      vertical-align: middle;
+    }
+
+    /* Sticky Right Summary Panel */
+    .summary-aside {
+      min-width: 0;
+    }
+
+    @media (min-width: 960px) {
+      .summary-aside {
+        position: sticky;
+        top: 70px;
+      }
+    }
+
+    .verdict-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 16px;
+    }
+
+    .verdict-box.status-positive {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .verdict-box.status-negative {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+    }
+
+    .verdict-box.status-ineligible {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+    }
+
+    .verdict-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .status-positive .verdict-badge, .verdict-badge.status-positive { color: var(--success); }
+    .status-negative .verdict-badge, .verdict-badge.status-negative { color: var(--warning); }
+    .status-ineligible .verdict-badge, .verdict-badge.status-ineligible { color: var(--error); }
+
+    .verdict-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .verdict-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Progress Bar */
+    .meter-wrap {
+      margin-bottom: 16px;
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .meter-big {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .meter-big.c-positive { color: var(--success); }
+    .meter-big.c-negative { color: var(--warning); }
+    .meter-big.c-ineligible { color: var(--error); }
+    .meter-big.c-incomplete { color: var(--primary); }
+
+    .meter-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 240ms ease;
+    }
+
+    .meter-fill.c-positive { background: var(--success); }
+    .meter-fill.c-negative { background: var(--warning); }
+    .meter-fill.c-ineligible { background: var(--error); }
+    .meter-fill.c-incomplete { background: var(--primary); }
+
+    .meter-marker {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--ink);
+      border-radius: 1px;
+    }
+
+    .meter-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Breakdown List */
+    .breakdown {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .breakdown-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 12.5px;
+    }
+
+    .breakdown-sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 1px;
+    }
+
+    .breakdown-pts {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      flex: none;
+    }
+
+    .tip-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .tip-box strong {
+      color: var(--ink);
+    }
+
+    .action-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 140ms ease;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Planned Disease Card */
+    .planned-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .planned-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .planned-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .planned-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Sticky Mobile Bottom Bar (< 960px) */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-dock {
+        display: none;
+      }
+    }
+
+    .dock-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dock-score {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-status {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-btn {
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex: none;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 720px) {
+      .footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      z-index: 60;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 960px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title">风湿免疫疾病诊断标准</h1>
+          <p class="brand-sub">多病种标签 · 实时积分汇总与临床判读</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a
+          class="chip-btn"
+          href="https://utyeudjgeusjd1.github.io/"
+          title="返回风湿科评估量表总入口"
+        >
+          ← 量表入口
+        </a>
+        <button id="btn-share" type="button" class="chip-btn" title="复制链接或分享给科室同事">
+          分享网址
+        </button>
+        <button id="btn-theme" type="button" class="chip-btn" aria-label="切换深色或浅色外观">
+          深色
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Multi-Disease Tab Strip -->
+    <nav aria-label="疾病分类标签">
+      <div id="disease-tabs" class="tab-strip" role="tablist"></div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main id="app-main"></main>
+
+    <!-- Disclaimer Footer -->
+    <footer class="footer">
+      <div>
+        <strong style="color:var(--ink);">临床免责声明：</strong>
+        本工具依据公开发表的国际风湿病分类标准（ACR / EULAR）构建，仅供医学专业人员学习与临床辅助核对，不替代执业医师的综合诊断与个体化决策。所有勾选数据仅在本地浏览器实时计算，不上传服务器。
+      </div>
+      <div class="tabular" style="white-space:nowrap;">已上线病种：1 / 7</div>
+    </footer>
+  </div>
+
+  <!-- Sticky Mobile Bottom Summary Dock -->
+  <div id="mobile-dock" class="mobile-dock" aria-live="polite"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // Disease Catalog & Diagnostic Criteria Schema
+    // =========================================================================
+    const DISEASES = [
+      {
+        id: 'ra',
+        name: '类风湿关节炎',
+        short: 'RA',
+        ready: true,
+        badge: '已上线'
+      },
+      {
+        id: 'sle',
+        name: '系统性红斑狼疮',
+        short: 'SLE',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2019 EULAR/ACR 系统性红斑狼疮分类标准',
+        thresholdText: '入组条件：ANA ≥ 1:80；临床域 + 免疫学域加权总分 ≥ 10 分（且至少含 1 项临床条目）。',
+        domains: ['全身症状（发热）', '血液系统受累', '神经精神系统', '皮肤黏膜病变', '浆膜炎与肌肉骨骼', '肾脏受累（蛋白尿 / 狼疮肾炎病理）', '抗磷脂抗体 / 补体 / SLE 特异性抗体']
+      },
+      {
+        id: 'spa',
+        name: '脊柱关节炎 / 强直',
+        short: 'SpA / AS',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2009 ASAS 中轴型 SpA 分类标准 & 1984 修订纽约标准',
+        thresholdText: '慢性背痛 ≥ 3 个月且起病年龄 < 45 岁；影像学骶髂关节炎 + ≥1 项 SpA 特征，或 HLA-B27 阳性 + ≥2 项 SpA 特征。',
+        domains: ['炎性背痛 / 关节炎 / 附着点炎', '葡萄膜炎 / 指(趾)炎 / 银屑病 / IBD', 'NSAIDs 反应良好 / 家族史', 'HLA-B27 / CRP 升高', '骶髂关节 MRI 或 X 线表现']
+      },
+      {
+        id: 'gout',
+        name: '痛风',
+        short: 'Gout',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2015 ACR/EULAR 痛风分类标准',
+        thresholdText: '至少 1 次外周关节/滑囊肿痛发作；证实 MSU 结晶直接归类，否则多维积分 ≥ 8 分（满分 23 分）。',
+        domains: ['受累关节模式（第一跖趾关节等）', '症状发作特征与时间病程', '痛风石临床证据', '实验室血尿酸水平与滑液检查', '超声双轨征 / DECT / X 线骨侵蚀']
+      },
+      {
+        id: 'ss',
+        name: '干燥综合征',
+        short: 'pSS',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2016 ACR/EULAR 原发性干燥综合征分类标准',
+        thresholdText: '满足口干/眼干入组条件并除外继发因素后，5 项加权总分 ≥ 4 分（满分 9 分）。',
+        domains: ['唇腺灶性淋巴细胞性唾液腺炎（3 分）', '抗 SSA/Ro 抗体阳性（3 分）', '眼表染色评分 OSS ≥ 5（1 分）', 'Schirmer 泪液分泌试验 ≤ 5 mm/5min（1 分）', '未刺激全唾液流率 ≤ 0.1 mL/min（1 分）']
+      },
+      {
+        id: 'ssc',
+        name: '系统性硬化症',
+        short: 'SSc',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: '2013 ACR/EULAR 系统性硬化症分类标准',
+        thresholdText: '双手手指近端皮肤增厚直接得 9 分归类，否则多维加权总分 ≥ 9 分。',
+        domains: ['手指皮肤增厚 / 肿胀', '指端病变（指尖溃疡 / 凹陷性瘢痕）', '毛细血管扩张 / 甲襞微循环异常', '肺动脉高压和/或间质性肺病', '雷诺现象 / SSc 相关自身抗体']
+      },
+      {
+        id: 'oa',
+        name: '骨关节炎',
+        short: 'OA',
+        ready: false,
+        badge: '待扩展',
+        plannedStandard: 'ACR 膝 / 手 / 髋骨关节炎临床与影像分类标准',
+        thresholdText: '按膝、手、髋关节分别结合年龄、短时晨僵、骨摩擦音及 X 线骨赘条目判定。',
+        domains: ['关节疼痛病程与年龄特征', '短时晨僵（< 30 分钟）', '骨摩擦音 / 骨性膨大', 'X 线骨赘与关节间隙狭窄']
+      }
+    ];
+
+    const RA_2010_DOMAINS = [
+      {
+        id: 'joints',
+        code: 'A',
+        title: '关节受累情况',
+        subtitle: '仅计入肿胀或压痛关节，按最高符合项单选计分（不含 DIP、第1腕掌、第1跖趾关节）',
+        maxScore: 5,
+        hasJointHelper: true,
+        options: [
+          { id: 'j0', label: '1 个中大关节', desc: '仅累及 1 个大关节（肩、肘、髋、膝、踝）', score: 0 },
+          { id: 'j1', label: '2–10 个中大关节', desc: '累及 2 至 10 个大关节，无小关节受累', score: 1 },
+          { id: 'j2', label: '1–3 个小关节', desc: '伴或不伴大关节受累（总受累关节数 ≤ 10 个）', score: 2 },
+          { id: 'j3', label: '4–10 个小关节', desc: '伴或不伴大关节受累（总受累关节数 ≤ 10 个）', score: 3 },
+          { id: 'j5', label: '> 10 个关节（至少包含 1 个小关节）', desc: '大关节与小关节总数超过 10 个，且至少有 1 个小关节受累', score: 5 }
+        ]
+      },
+      {
+        id: 'serology',
+        code: 'B',
+        title: '血清学指标',
+        subtitle: '需检测类风湿因子（RF）和/或抗环瓜氨酸肽抗体（抗CCP/ACPA），两项不一致时取高分',
+        maxScore: 3,
+        options: [
+          { id: 's0', label: 'RF 阴性 且 抗CCP 抗体阴性', desc: '两项检测值均 ≤ 实验室正常值上限（ULN）', score: 0 },
+          { id: 's2', label: 'RF 低滴度阳性 或 抗CCP 抗体低滴度阳性', desc: '至少一项 > 正常值上限（ULN），且 ≤ 3 倍正常值上限（3×ULN）', score: 2 },
+          { id: 's3', label: 'RF 高滴度阳性 或 抗CCP 抗体高滴度阳性', desc: '至少一项 > 3 倍正常值上限（> 3×ULN）', score: 3 }
+        ]
+      },
+      {
+        id: 'apr',
+        code: 'C',
+        title: '急性期反应物',
+        subtitle: '需检测 C 反应蛋白（CRP）和/或红细胞沉降率（ESR）至少一项',
+        maxScore: 1,
+        options: [
+          { id: 'a0', label: 'CRP 正常 且 ESR 正常', desc: '依据当地实验室参考范围判定均为正常', score: 0 },
+          { id: 'a1', label: 'CRP 异常升高 或 ESR 异常增快', desc: 'CRP 或 ESR 任意一项超过正常值上限', score: 1 }
+        ]
+      },
+      {
+        id: 'duration',
+        code: 'D',
+        title: '滑膜炎持续时间',
+        subtitle: '患者自诉临床受累关节（疼痛或肿胀）持续的最长时间',
+        maxScore: 1,
+        options: [
+          { id: 'd0', label: '持续时间 < 6 周', desc: '急性或近期起病，症状尚不足 6 周', score: 0 },
+          { id: 'd1', label: '持续时间 ≥ 6 周', desc: '关节肿痛等滑膜炎症状已持续满 6 周或以上', score: 1 }
+        ]
+      }
+    ];
+
+    const RA_1987_ITEMS = [
+      { id: 'c1', index: 1, title: '晨僵', requireDuration: true, desc: '关节及其周围僵硬感持续至少 1 小时（且病程持续 ≥ 6 周）' },
+      { id: 'c2', index: 2, title: '≥ 3 个关节区关节炎', requireDuration: true, desc: '医师观察到双侧 PIP、MCP、腕、肘、膝、踝、MTP 共 14 个关节区中，至少 3 个同时有软组织肿胀或积液（≥ 6 周）' },
+      { id: 'c3', index: 3, title: '手关节炎', requireDuration: true, desc: '腕关节、掌指关节（MCP）或近端指间关节（PIP）中至少 1 个关节区出现肿胀（≥ 6 周）' },
+      { id: 'c4', index: 4, title: '对称性关节炎', requireDuration: true, desc: '身体双侧相同关节区同时受累（PIP、MCP 或 MTP 双侧受累不要求绝对对称，持续 ≥ 6 周）' },
+      { id: 'c5', index: 5, title: '类风湿结节', requireDuration: false, desc: '医师观察到骨突部位、伸肌表面或关节周围的皮下结节' },
+      { id: 'c6', index: 6, title: '血清类风湿因子（RF）阳性', requireDuration: false, desc: '任何实验室检测方法证实血清 RF 阳性（该方法在正常对照人群中的阳性率 < 5%）' },
+      { id: 'c7', index: 7, title: '放射学改变', requireDuration: false, desc: '手及腕关节后前位 X 线片显示典型 RA 改变：必须包括骨质侵蚀或受累关节及邻近明确的骨质疏松（单纯退行性改变不计入）' }
+    ];
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    const state = {
+      activeDisease: 'ra',
+      raVersion: '2010',
+      ra2010: {
+        hasSynovitis: null,
+        noBetterExplanation: null,
+        typicalErosion: false,
+        showJointHelper: false,
+        largeJointCount: 0,
+        smallJointCount: 0,
+        selections: { joints: null, serology: null, apr: null, duration: null }
+      },
+      ra1987: {
+        checked: {}
+      }
+    };
+
+    // =========================================================================
+    // Theme Persistence
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem('rheum-criteria-theme');
+      const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (preferDark ? 'dark' : 'light');
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('btn-theme');
+      if (btn) btn.textContent = theme === 'dark' ? '浅色' : '深色';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f172a' : '#0f766e');
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('rheum-criteria-theme', next);
+      applyTheme(next);
+    }
+
+    // =========================================================================
+    // Clinical Calculation Logic
+    // =========================================================================
+    function matchJointOptionFromCounts(large, small) {
+      const total = large + small;
+      if (total === 0) return null;
+      if (total > 10 && small >= 1) return 'j5';
+      if (small >= 4) return 'j3';
+      if (small >= 1) return 'j2';
+      if (large >= 2) return 'j1';
+      return 'j0';
+    }
+
+    function evaluateRA2010() {
+      const d = state.ra2010;
+      const breakdown = RA_2010_DOMAINS.map(domain => {
+        const selectedId = d.selections[domain.id];
+        const option = domain.options.find(o => o.id === selectedId) || null;
+        return { domain, option, score: option ? option.score : 0, answered: option !== null };
+      });
+
+      const totalScore = breakdown.reduce((sum, item) => sum + item.score, 0);
+      const answeredCount = breakdown.filter(item => item.answered).length;
+      const allDomainsAnswered = answeredCount === RA_2010_DOMAINS.length;
+      const prereqAnswered = d.hasSynovitis !== null && d.noBetterExplanation !== null;
+      const prereqFailed = d.hasSynovitis === false || d.noBetterExplanation === false;
+
+      let status = 'incomplete';
+      let badge = '待完善';
+      let headline = '请完成前提条件与各维度选择';
+      let detail = '确认上方 2 项入组前提条件并完成 4 个评分维度后，系统将出具最终判定结论。';
+      let clinicalTip = '2010 ACR/EULAR 标准适用于未确诊滑膜炎患者的早期识别，总分 ≥ 6 分（满分 10 分）可归类为明确 RA。';
+
+      if (d.typicalErosion) {
+        status = 'positive';
+        badge = '符合标准（骨侵蚀豁免）';
+        headline = '可归类为明确类风湿关节炎（典型骨侵蚀）';
+        detail = '依据 2010 ACR/EULAR 指南及 2013 EULAR 骨侵蚀定义，具有典型 RA 骨侵蚀影像学表现的患者可直接归类为 RA，不受 6 分阈值限制。';
+        clinicalTip = '建议同步评估疾病活动度（如 DAS28），并在风湿科专科医师指导下制定达标治疗（T2T）方案。';
+      } else if (prereqFailed) {
+        status = 'ineligible';
+        badge = '不适用标准';
+        const reasons = [];
+        if (d.hasSynovitis === false) reasons.push('缺少至少 1 个关节的明确临床滑膜炎（肿胀）');
+        if (d.noBetterExplanation === false) reasons.push('当前滑膜炎可用其他疾病更好解释');
+        headline = '暂不适用 2010 ACR/EULAR 评分标准';
+        detail = `入组前提条件未满足：${reasons.join('；')}。即使试算得分达到 6 分，也不能直接应用本标准归类为 RA。`;
+        clinicalTip = '建议重点排查鉴别诊断（如骨关节炎、痛风/假性痛风、银屑病关节炎、SLE、感染性或病毒性关节炎）；怀疑隐匿滑膜炎可完善关节超声/MRI。';
+      } else if (!prereqAnswered) {
+        status = 'incomplete';
+        badge = '待确认前提';
+        headline = totalScore >= 6 ? `试算 ${totalScore} 分，待确认入组前提` : `待确认入组前提（当前试算 ${totalScore} 分）`;
+        detail = '请先在「入组前提条件」中明确选择「是」或「否」，再确认最终分类结论。';
+        clinicalTip = '应用 2010 标准积分前必须先确认存在明确临床滑膜炎并除外其他更合理解释的疾病，以避免假阳性误诊。';
+      } else if (totalScore >= 6) {
+        status = 'positive';
+        badge = '符合诊断/分类标准';
+        headline = '符合 2010 ACR/EULAR 类风湿关节炎分类标准';
+        detail = allDomainsAnswered
+          ? `入组前提条件满足，4 个维度总分为 ${totalScore} / 10 分（达到 ≥ 6 分阈值），可分类/诊断为明确类风湿关节炎（RA）。`
+          : `入组前提条件满足，当前已选维度合计已达 ${totalScore} / 10 分（已 ≥ 6 分阈值）；建议补全剩余 ${4 - answeredCount} 个维度以完善完整病历记录。`;
+        clinicalTip = '建议进一步完善基线评估（关节影像、肝肾功能、结核及乙肝筛查等），评估疾病活动度（DAS28）并尽早启动 DMARDs 规范治疗。';
+      } else if (allDomainsAnswered) {
+        status = 'negative';
+        badge = '暂未达标';
+        headline = '暂不符合 2010 ACR/EULAR 类风湿关节炎分类标准';
+        detail = `入组前提条件满足，但总分为 ${totalScore} / 10 分，距 ≥ 6 分诊断阈值尚差 ${6 - totalScore} 分，目前归类为未分化关节炎（UA）或其他待查原因。`;
+        clinicalTip = '部分极早期 RA 初次评估可能 < 6 分，建议定期随访复评（随病程满 6 周、受累关节增加或抗体变化可能转为满足标准），必要时行关节超声/MRI 排查骨侵蚀。';
+      } else {
+        const remainingMax = breakdown.filter(b => !b.answered).reduce((s, b) => s + b.domain.maxScore, 0);
+        status = 'incomplete';
+        badge = `进行中 ${answeredCount}/4`;
+        headline = `评估进行中（已完成 ${answeredCount} / 4 个维度）`;
+        detail = totalScore + remainingMax >= 6
+          ? `当前已得 ${totalScore} 分，剩余未选维度最高还可加 ${remainingMax} 分，请继续完成所有维度选择。`
+          : `当前已得 ${totalScore} 分，即使剩余未选维度均取最高分（+${remainingMax} 分）总分仍为 ${totalScore + remainingMax} 分（< 6 分），预计暂未达标，请完成剩余项确认。`;
+        clinicalTip = '请逐项完成 A、B、C、D 四个维度的选择以获取完整积分与规范化病历摘要。';
+      }
+
+      return { totalScore, maxScore: 10, threshold: 6, breakdown, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateRA1987() {
+      const checkedItems = RA_1987_ITEMS.filter(item => !!state.ra1987.checked[item.id]);
+      const count = checkedItems.length;
+      const met = count >= 4;
+      const status = count === 0 ? 'incomplete' : (met ? 'positive' : 'negative');
+      const badge = count === 0 ? '待勾选' : (met ? '符合诊断/分类标准' : '暂未达标');
+      const headline = count === 0
+        ? '请勾选患者符合的临床与检查条目'
+        : (met ? '符合 1987 ACR 类风湿关节炎分类标准' : '暂不符合 1987 ACR 类风湿关节炎分类标准');
+      const detail = count === 0
+        ? '从 7 项标准条目中选择患者满足的项目，满足 ≥ 4 项可分类为类风湿关节炎（第 1–4 项须持续 ≥ 6 周）。'
+        : (met
+            ? `已满足 ${count} / 7 项条目（达到 ≥ 4 项阈值），可分类为类风湿关节炎。请确认已勾选的第 1–4 项症状均持续 ≥ 6 周。`
+            : `当前满足 ${count} / 7 项条目，距 ≥ 4 项阈值尚差 ${4 - count} 项。`);
+      const clinicalTip = met
+        ? '1987 ACR 标准对典型、病程较长的 RA 特异性高；对早期 RA 可同时参考 2010 ACR/EULAR 积分标准。'
+        : '1987 ACR 标准对早期 RA 敏感性偏低（依赖结节和 X 线骨侵蚀等中晚期表现），病程较短者建议切换「2010 ACR/EULAR 标准」复核。';
+      return { count, total: 7, threshold: 4, checkedItems, status, badge, headline, detail, clinicalTip };
+    }
+
+    function buildSummaryText() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.raVersion === '2010') {
+        const res = evaluateRA2010();
+        const d = state.ra2010;
+        const p1 = d.hasSynovitis === true ? '是' : d.hasSynovitis === false ? '否' : '未确认';
+        const p2 = d.noBetterExplanation === true ? '是' : d.noBetterExplanation === false ? '否' : '未确认';
+        const lines = [
+          '【类风湿关节炎（RA）分类标准评估】',
+          `评估日期：${today}`,
+          '依据标准：2010 ACR/EULAR 类风湿关节炎分类标准',
+          `前提条件：明确临床滑膜炎（${p1}）；除外其他疾病解释（${p2}）`
+        ];
+        if (d.typicalErosion) lines.push('影像学豁免：存在典型 RA 骨侵蚀改变（是）');
+        lines.push('得分明细：');
+        res.breakdown.forEach(b => {
+          lines.push(`- ${b.domain.code}. ${b.domain.title}：${b.option ? `${b.option.label}（${b.score}分）` : '未选择'}`);
+        });
+        lines.push(`总分：${res.totalScore} / 10 分（判定阈值 ≥ 6 分）`);
+        lines.push(`评估结论：${res.headline}`);
+        return lines.join('\n');
+      } else {
+        const res = evaluateRA1987();
+        const lines = [
+          '【类风湿关节炎（RA）分类标准评估】',
+          `评估日期：${today}`,
+          '依据标准：1987 ACR 类风湿关节炎分类标准',
+          `满足条目：${res.count} / 7 项（判定阈值 ≥ 4 项）`
+        ];
+        if (res.checkedItems.length) {
+          lines.push('已满足项：');
+          res.checkedItems.forEach(it => {
+            lines.push(`- ${it.index}. ${it.title}${it.requireDuration ? '（持续 ≥ 6 周）' : ''}`);
+          });
+        } else {
+          lines.push('已满足项：无');
+        }
+        lines.push(`评估结论：${res.headline}`);
+        return lines.join('\n');
+      }
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderDiseaseTabs() {
+      const el = document.getElementById('disease-tabs');
+      el.innerHTML = DISEASES.map(d => {
+        const active = state.activeDisease === d.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            id="tab-${d.id}"
+            aria-selected="${active}"
+            data-disease-tab="${d.id}"
+            class="disease-tab"
+          >
+            <span>${d.name}</span>
+            <span class="tab-short">${d.short}</span>
+            <span class="tab-pill ${d.ready ? 'ready' : ''}">${d.badge}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPlannedView(d) {
+      return `
+        <section class="card">
+          <div class="card-head" style="margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div>
+              <h2 class="subbar-title">${d.name}（${d.short}）</h2>
+              <p class="subbar-desc">规划依据：${d.plannedStandard}</p>
+            </div>
+            <button type="button" data-disease-tab="ra" class="chip-btn primary">返回类风湿关节炎（RA）</button>
+          </div>
+          <div class="planned-grid">
+            <div class="planned-box">
+              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">判定逻辑预览</div>
+              <div style="font-size:13px;color:var(--muted);line-height:1.6;">${d.thresholdText}</div>
+            </div>
+            <div class="planned-box">
+              <div style="font-size:13px;font-weight:700;">拟纳入评估维度 / 条目</div>
+              <ul class="planned-list">
+                ${d.domains.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRA2010Form() {
+      const d = state.ra2010;
+      const autoId = matchJointOptionFromCounts(d.largeJointCount, d.smallJointCount);
+      const autoOpt = RA_2010_DOMAINS[0].options.find(o => o.id === autoId);
+
+      const prereqRow = (field, title, desc, val) => `
+        <div class="prereq-row">
+          <div>
+            <div class="prereq-title">${title}</div>
+            <div class="prereq-desc">${desc}</div>
+          </div>
+          <div class="yn-group" role="group" aria-label="${title}">
+            <button type="button" data-prereq="${field}" data-value="true" class="yn-btn ${val === true ? 'yes-on' : ''}">是</button>
+            <button type="button" data-prereq="${field}" data-value="false" class="yn-btn ${val === false ? 'no-on' : ''}">否</button>
+          </div>
+        </div>
+      `;
+
+      const domainsHtml = RA_2010_DOMAINS.map(domain => {
+        const selectedId = d.selections[domain.id];
+        const selectedOpt = domain.options.find(o => o.id === selectedId);
+
+        const helperHtml = domain.hasJointHelper ? `
+          <div>
+            <button type="button" id="btn-toggle-joint-helper" class="helper-toggle">
+              <span>${d.showJointHelper ? '▾ 收起关节计数辅助器' : '▸ 展开关节计数辅助器（输入大小关节数自动匹配档位）'}</span>
+            </button>
+            ${d.showJointHelper ? `
+              <div class="helper-box">
+                <div class="helper-grid">
+                  <div class="stepper-card">
+                    <div>
+                      <div style="font-size:13px;font-weight:600;">中大关节数（0–10）</div>
+                      <div style="font-size:12px;color:var(--muted);">肩、肘、髋、膝、踝</div>
+                    </div>
+                    <div class="stepper-controls">
+                      <button type="button" data-joint-step="large" data-delta="-1" class="step-btn" aria-label="减少中大关节数">−</button>
+                      <span class="step-val tabular">${d.largeJointCount}</span>
+                      <button type="button" data-joint-step="large" data-delta="1" class="step-btn" aria-label="增加中大关节数">+</button>
+                    </div>
+                  </div>
+                  <div class="stepper-card">
+                    <div>
+                      <div style="font-size:13px;font-weight:600;">小关节数（0–30）</div>
+                      <div style="font-size:12px;color:var(--muted);">MCP、PIP、MTP2–5、拇指IP、腕</div>
+                    </div>
+                    <div class="stepper-controls">
+                      <button type="button" data-joint-step="small" data-delta="-1" class="step-btn" aria-label="减少小关节数">−</button>
+                      <span class="step-val tabular">${d.smallJointCount}</span>
+                      <button type="button" data-joint-step="small" data-delta="1" class="step-btn" aria-label="增加小关节数">+</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="helper-meta">
+                  <span>合计 <strong class="tabular" style="color:var(--ink);">${d.largeJointCount + d.smallJointCount}</strong> 个受累关节 ${autoOpt ? `→ 已自动匹配：<strong style="color:var(--primary);">${autoOpt.label}（${autoOpt.score} 分）</strong>` : '→ 请增加关节数'}</span>
+                  <span>排除：DIP、第1腕掌、第1跖趾关节</span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-row">
+                  <span class="domain-badge">${domain.code}</span>
+                  <h3 class="card-title">${domain.title}</h3>
+                </div>
+                <p class="card-sub">${domain.subtitle}</p>
+              </div>
+              <span class="score-pill tabular ${selectedOpt ? 'active' : ''}">
+                ${selectedOpt ? `${selectedOpt.score} / ${domain.maxScore} 分` : `最高 ${domain.maxScore} 分`}
+              </span>
+            </div>
+
+            ${helperHtml}
+
+            <div class="option-list" role="radiogroup" aria-label="${domain.title}">
+              ${domain.options.map(opt => {
+                const sel = selectedId === opt.id;
+                return `
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="${sel}"
+                    data-domain="${domain.id}"
+                    data-option="${opt.id}"
+                    data-selected="${sel}"
+                    class="opt-card"
+                  >
+                    <div class="opt-left">
+                      <span class="radio-dot">${sel ? '<span class="radio-dot-inner"></span>' : ''}</span>
+                      <div>
+                        <div class="opt-label">${opt.label}</div>
+                        <div class="opt-desc">${opt.desc}</div>
+                      </div>
+                    </div>
+                    <span class="opt-pts tabular">+${opt.score} 分</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">入组前提条件（必选筛查）</h3>
+                <p class="card-sub">需同时满足以下 2 项前提，方可应用 2010 ACR/EULAR 积分系统</p>
+              </div>
+              <span class="score-pill">前置核查</span>
+            </div>
+            <div class="stack" style="gap:10px;">
+              ${prereqRow('hasSynovitis', '1. 至少有 1 个关节存在明确临床滑膜炎（关节肿胀）', '由临床体格检查确认的关节滑膜肿胀（非单纯骨性膨大或无肿胀的关节痛）', d.hasSynovitis)}
+              ${prereqRow('noBetterExplanation', '2. 该滑膜炎不能用其他疾病更好地解释', '已除外痛风、系统性红斑狼疮、银屑病关节炎、感染性关节炎等更符合的诊断', d.noBetterExplanation)}
+              <label class="erosion-box">
+                <input id="chk-typical-erosion" type="checkbox" ${d.typicalErosion ? 'checked' : ''} />
+                <span class="erosion-text">
+                  <strong>影像学典型骨侵蚀豁免（可选）：</strong>
+                  若患者已有典型的 RA 骨侵蚀影像学表现（EULAR 定义：至少 3 个独立关节存在明确皮质骨破坏），可直接归类为 RA，不受 6 分积分限制。
+                </span>
+              </label>
+            </div>
+          </section>
+          ${domainsHtml}
+        </div>
+      `;
+    }
+
+    function renderRA1987Form() {
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">1987 ACR 分类标准（7 项条目核对）</h3>
+              <p class="card-sub">满足任意 ≥ 4 项即可归类为 RA；注意第 1–4 项临床表现必须持续至少 6 周</p>
+            </div>
+            <span class="score-pill active tabular">阈值 ≥ 4 / 7 项</span>
+          </div>
+          <div class="option-list">
+            ${RA_1987_ITEMS.map(it => {
+              const checked = !!state.ra1987.checked[it.id];
+              return `
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked="${checked}"
+                  data-item-1987="${it.id}"
+                  data-selected="${checked}"
+                  class="opt-card"
+                >
+                  <div class="opt-left">
+                    <span class="check-box">
+                      ${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                    </span>
+                    <div>
+                      <div class="opt-label">
+                        ${it.index}. ${it.title}
+                        ${it.requireDuration ? '<span class="warn-tag">须持续 ≥ 6 周</span>' : ''}
+                      </div>
+                      <div class="opt-desc">${it.desc}</div>
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSummaryPanel() {
+      if (state.raVersion === '2010') {
+        const res = evaluateRA2010();
+        const pct = Math.min(100, Math.round((res.totalScore / res.maxScore) * 100));
+        return `
+          <aside id="verdict-panel" class="summary-aside">
+            <div class="card">
+              <div class="verdict-box status-${res.status}">
+                <div class="verdict-top">
+                  <span class="verdict-badge">${res.badge}</span>
+                  <span class="tabular" style="font-size:12px;color:var(--muted);">阈值 ≥ 6 分</span>
+                </div>
+                <div class="verdict-title">${res.headline}</div>
+                <p class="verdict-desc">${res.detail}</p>
+              </div>
+
+              <div class="meter-wrap">
+                <div class="meter-head">
+                  <span style="font-size:12.5px;color:var(--muted);font-weight:600;">当前累计积分</span>
+                  <div class="tabular">
+                    <span class="meter-big c-${res.status}">${res.totalScore}</span>
+                    <span style="font-size:13px;color:var(--muted);"> / 10 分</span>
+                  </div>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill c-${res.status}" style="width:${pct}%;"></div>
+                  <div class="meter-marker" style="left:60%;" title="阈值：6 分"></div>
+                </div>
+                <div class="meter-scale tabular">
+                  <span>0 分</span>
+                  <strong style="color:var(--ink);">6 分阈值</strong>
+                  <span>10 分</span>
+                </div>
+              </div>
+
+              <div class="breakdown">
+                <div class="breakdown-title">各维度得分明细</div>
+                ${res.breakdown.map(b => `
+                  <div class="breakdown-row">
+                    <div>
+                      <div style="font-weight:600;">${b.domain.code}. ${b.domain.title}</div>
+                      <div class="breakdown-sub">${b.option ? b.option.label : '未选择'}</div>
+                    </div>
+                    <span class="breakdown-pts tabular" style="color:${b.option ? 'var(--ink)' : 'var(--faint)'};">
+                      ${b.option ? `+${b.score}` : '—'}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="tip-box"><strong>临床提示：</strong>${res.clinicalTip}</div>
+
+              <button type="button" id="btn-copy-summary" class="action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                复制规范化病历评估摘要
+              </button>
+            </div>
+          </aside>
+        `;
+      } else {
+        const res = evaluateRA1987();
+        const pct = Math.min(100, Math.round((res.count / res.total) * 100));
+        const markerPct = ((res.threshold / res.total) * 100).toFixed(1);
+        return `
+          <aside id="verdict-panel" class="summary-aside">
+            <div class="card">
+              <div class="verdict-box status-${res.status}">
+                <div class="verdict-top">
+                  <span class="verdict-badge">${res.badge}</span>
+                  <span class="tabular" style="font-size:12px;color:var(--muted);">阈值 ≥ 4 项</span>
+                </div>
+                <div class="verdict-title">${res.headline}</div>
+                <p class="verdict-desc">${res.detail}</p>
+              </div>
+
+              <div class="meter-wrap">
+                <div class="meter-head">
+                  <span style="font-size:12.5px;color:var(--muted);font-weight:600;">已满足条目数</span>
+                  <div class="tabular">
+                    <span class="meter-big c-${res.status}">${res.count}</span>
+                    <span style="font-size:13px;color:var(--muted);"> / 7 项</span>
+                  </div>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill c-${res.status}" style="width:${pct}%;"></div>
+                  <div class="meter-marker" style="left:${markerPct}%;" title="阈值：4 项"></div>
+                </div>
+                <div class="meter-scale tabular">
+                  <span>0 项</span>
+                  <strong style="color:var(--ink);">4 项阈值</strong>
+                  <span>7 项</span>
+                </div>
+              </div>
+
+              <div class="breakdown">
+                <div class="breakdown-title">已勾选条目汇总</div>
+                ${res.checkedItems.length
+                  ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span></div>`).join('')
+                  : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>'}
+              </div>
+
+              <div class="tip-box"><strong>临床提示：</strong>${res.clinicalTip}</div>
+
+              <button type="button" id="btn-copy-summary" class="action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                复制规范化病历评估摘要
+              </button>
+            </div>
+          </aside>
+        `;
+      }
+    }
+
+    function renderMobileDock() {
+      const dock = document.getElementById('mobile-dock');
+      if (state.activeDisease !== 'ra') {
+        dock.style.display = 'none';
+        return;
+      }
+      dock.style.display = '';
+      if (state.raVersion === '2010') {
+        const res = evaluateRA2010();
+        dock.innerHTML = `
+          <div class="dock-info">
+            <div class="dock-score tabular">
+              <span>2010 RA 积分：${res.totalScore} / 10</span>
+              <span class="verdict-badge status-${res.status}" style="font-size:12px;">${res.badge}</span>
+            </div>
+            <div class="dock-status">${res.headline}</div>
+          </div>
+          <button type="button" id="btn-jump-verdict" class="dock-btn">查看结论</button>
+        `;
+      } else {
+        const res = evaluateRA1987();
+        dock.innerHTML = `
+          <div class="dock-info">
+            <div class="dock-score tabular">
+              <span>1987 RA 条目：${res.count} / 7</span>
+              <span class="verdict-badge status-${res.status}" style="font-size:12px;">${res.badge}</span>
+            </div>
+            <div class="dock-status">${res.headline}</div>
+          </div>
+          <button type="button" id="btn-jump-verdict" class="dock-btn">查看结论</button>
+        `;
+      }
+    }
+
+    function renderRAWorkspace() {
+      return `
+        <div class="subbar">
+          <div>
+            <h2 class="subbar-title">类风湿关节炎（Rheumatoid Arthritis, RA）</h2>
+            <p class="subbar-desc">支持国际现行 2010 ACR/EULAR 积分标准与经典 1987 ACR 条目标准切换对照</p>
+          </div>
+          <div class="subbar-controls">
+            <div class="seg-group" role="tablist" aria-label="RA 标准版本切换">
+              <button type="button" role="tab" aria-selected="${state.raVersion === '2010'}" data-ra-version="2010" class="seg-btn">
+                2010 ACR/EULAR（推荐）
+              </button>
+              <button type="button" role="tab" aria-selected="${state.raVersion === '1987'}" data-ra-version="1987" class="seg-btn">
+                1987 ACR 标准
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-bar">
+          <span class="quick-label">快捷操作：</span>
+          <button type="button" id="btn-demo-positive" class="chip-btn">填入典型阳性病例</button>
+          <button type="button" id="btn-demo-borderline" class="chip-btn">填入临界未达标病例</button>
+          <button type="button" id="btn-reset" class="chip-btn">清空重置</button>
+        </div>
+
+        <div class="workspace">
+          <div>${state.raVersion === '2010' ? renderRA2010Form() : renderRA1987Form()}</div>
+          ${renderSummaryPanel()}
+        </div>
+      `;
+    }
+
+    function render() {
+      renderDiseaseTabs();
+      const main = document.getElementById('app-main');
+      const cur = DISEASES.find(d => d.id === state.activeDisease);
+      main.innerHTML = state.activeDisease === 'ra' ? renderRAWorkspace() : renderPlannedView(cur);
+      renderMobileDock();
+    }
+
+    // =========================================================================
+    // Utilities & Actions
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(okMsg))
+          .catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch {
+        showToast('复制失败，请手动复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function shareUrl() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: '风湿免疫疾病诊断/分类标准助手',
+          text: '风湿免疫科诊断标准实时评估工具（类风湿关节炎 2010/1987 双标准）',
+          url
+        }).catch(() => {});
+      } else {
+        copyText(url, '已复制网页链接，可直接粘贴到微信分享给同事');
+      }
+    }
+
+    function resetCurrent() {
+      if (state.raVersion === '2010') {
+        state.ra2010 = {
+          hasSynovitis: null,
+          noBetterExplanation: null,
+          typicalErosion: false,
+          showJointHelper: state.ra2010.showJointHelper,
+          largeJointCount: 0,
+          smallJointCount: 0,
+          selections: { joints: null, serology: null, apr: null, duration: null }
+        };
+      } else {
+        state.ra1987.checked = {};
+      }
+      render();
+      showToast('已重置当前评估项');
+    }
+
+    function applyDemo(type) {
+      if (state.raVersion === '2010') {
+        if (type === 'positive') {
+          state.ra2010.hasSynovitis = true;
+          state.ra2010.noBetterExplanation = true;
+          state.ra2010.typicalErosion = false;
+          state.ra2010.largeJointCount = 2;
+          state.ra2010.smallJointCount = 6;
+          state.ra2010.selections = { joints: 'j3', serology: 's3', apr: 'a1', duration: 'd1' };
+        } else {
+          state.ra2010.hasSynovitis = true;
+          state.ra2010.noBetterExplanation = true;
+          state.ra2010.typicalErosion = false;
+          state.ra2010.largeJointCount = 1;
+          state.ra2010.smallJointCount = 2;
+          state.ra2010.selections = { joints: 'j2', serology: 's2', apr: 'a1', duration: 'd0' };
+        }
+      } else {
+        state.ra1987.checked = type === 'positive'
+          ? { c1: true, c2: true, c3: true, c4: true, c6: true }
+          : { c1: true, c3: true, c6: true };
+      }
+      render();
+    }
+
+    // Event delegation
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.id === 'btn-theme') { toggleTheme(); return; }
+      if (btn.id === 'btn-share') { shareUrl(); return; }
+      if (btn.id === 'btn-reset') { resetCurrent(); return; }
+      if (btn.id === 'btn-demo-positive') { applyDemo('positive'); return; }
+      if (btn.id === 'btn-demo-borderline') { applyDemo('borderline'); return; }
+      if (btn.id === 'btn-copy-summary') {
+        copyText(buildSummaryText(), '已复制规范化病历评估摘要');
+        return;
+      }
+      if (btn.id === 'btn-jump-verdict') {
+        const target = document.getElementById('verdict-panel');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (btn.id === 'btn-toggle-joint-helper') {
+        state.ra2010.showJointHelper = !state.ra2010.showJointHelper;
+        render();
+        return;
+      }
+      if (btn.dataset.diseaseTab) {
+        state.activeDisease = btn.dataset.diseaseTab;
+        render();
+        return;
+      }
+      if (btn.dataset.raVersion) {
+        state.raVersion = btn.dataset.raVersion;
+        render();
+        return;
+      }
+      if (btn.dataset.prereq) {
+        state.ra2010[btn.dataset.prereq] = btn.dataset.value === 'true';
+        render();
+        return;
+      }
+      if (btn.dataset.jointStep) {
+        const delta = parseInt(btn.dataset.delta, 10);
+        if (btn.dataset.jointStep === 'large') {
+          state.ra2010.largeJointCount = Math.max(0, Math.min(10, state.ra2010.largeJointCount + delta));
+        } else {
+          state.ra2010.smallJointCount = Math.max(0, Math.min(30, state.ra2010.smallJointCount + delta));
+        }
+        state.ra2010.selections.joints = matchJointOptionFromCounts(state.ra2010.largeJointCount, state.ra2010.smallJointCount);
+        render();
+        return;
+      }
+      if (btn.dataset.domain && btn.dataset.option) {
+        state.ra2010.selections[btn.dataset.domain] = btn.dataset.option;
+        render();
+        return;
+      }
+      if (btn.dataset.item1987) {
+        const id = btn.dataset.item1987;
+        state.ra1987.checked[id] = !state.ra1987.checked[id];
+        render();
+        return;
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'chk-typical-erosion') {
+        state.ra2010.typicalErosion = e.target.checked;
+        render();
+      }
+    });
+
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
