@@ -1617,6 +1617,91 @@
       { id: 'ss_uws', index: 5, title: '未刺激全唾液流率（UWS）降低', desc: '未刺激全唾液流率 ≤ 0.1 mL / min（按 Navazesh 方法测定）', score: 1 }
     ];
 
+    // --- SS 2012 ACR & 2002 AECG Shared Exclusion Criteria ---
+    const SS_EXCLUSIONS_CLASSIC = [
+      { id: 'exc_rad', label: '既往头颈部放疗史' },
+      { id: 'exc_hcv', label: '丙型肝炎（HCV）感染' },
+      { id: 'exc_aids', label: '艾滋病（AIDS）' },
+      { id: 'exc_lymphoma', label: '既往淋巴瘤' },
+      { id: 'exc_sarcoid', label: '结节病' },
+      { id: 'exc_gvhd', label: '移植物抗宿主病（GVHD）' },
+      { id: 'exc_antichol', label: '正在使用抗胆碱能药物（停药未满 4 倍半衰期）' }
+    ];
+
+    // --- SS 2012 ACR (3 Objective Criteria, >= 2/3) ---
+    const SS_2012_ITEMS = [
+      {
+        id: 's12_sero',
+        index: 1,
+        title: '血清自身抗体阳性',
+        desc: '血清抗 SSA（Ro）抗体阳性和/或抗 SSB（La）抗体阳性，或（类风湿因子 RF 阳性 且 抗核抗体 ANA ≥ 1:320）'
+      },
+      {
+        id: 's12_biopsy',
+        index: 2,
+        title: '唇腺活检病理阳性',
+        desc: '小唾液腺活检示灶性淋巴细胞性唾液腺炎，且灶性指数（Focus Score）≥ 1 个灶 / 4 mm²'
+      },
+      {
+        id: 's12_oss',
+        index: 3,
+        title: '角结膜干燥症（OSS ≥ 3）',
+        desc: '眼表染色评分（Ocular Staining Score, OSS）≥ 3 分（前提：未使用每日青光眼滴眼液，且近 5 年无角膜手术或眼睑美容手术史）'
+      }
+    ];
+
+    // --- SS 2002 AECG (6 Criteria I–VI) ---
+    const SS_2002_ITEMS = [
+      {
+        id: 's02_eye_sym',
+        roman: 'I',
+        title: '眼部症状',
+        objective: false,
+        core: false,
+        desc: '满足以下至少 1 项：每日持续令人困扰的眼干 > 3 个月；反复眼内沙砾/异物感；每日使用人工泪液 ≥ 3 次'
+      },
+      {
+        id: 's02_oral_sym',
+        roman: 'II',
+        title: '口腔症状',
+        objective: false,
+        core: false,
+        desc: '满足以下至少 1 项：每日口干 > 3 个月；成年后反复或持续性唾液腺肿大；吞咽干性食物常需饮水辅助'
+      },
+      {
+        id: 's02_eye_sign',
+        roman: 'III',
+        title: '眼部体征（客观试验）',
+        objective: true,
+        core: false,
+        desc: '满足以下至少 1 项：未麻醉 Schirmer I 试验 ≤ 5 mm / 5 min；虎红染色或其他眼表染色评分（van Bijsterveld）≥ 4 分'
+      },
+      {
+        id: 's02_histopath',
+        roman: 'IV',
+        title: '组织病理学（唇腺活检）',
+        objective: true,
+        core: true,
+        desc: '小唾液腺活检示灶性淋巴细胞性唾液腺炎（每灶 ≥ 50 个淋巴细胞），灶性指数（Focus Score）≥ 1 个灶 / 4 mm²'
+      },
+      {
+        id: 's02_salivary',
+        roman: 'V',
+        title: '唾液腺受累客观证据',
+        objective: true,
+        core: false,
+        desc: '满足以下至少 1 项：未刺激全唾液流率 ≤ 1.5 mL / 15 min；腮腺造影示弥漫性导管扩张（无大导管梗阻）；唾液腺核素显像示摄取延迟、浓聚减低和/或排泄延迟'
+      },
+      {
+        id: 's02_ab',
+        roman: 'VI',
+        title: '自身抗体阳性',
+        objective: true,
+        core: true,
+        desc: '血清抗 SSA（Ro）抗体阳性 和/或 抗 SSB（La）抗体阳性'
+      }
+    ];
+
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -1625,6 +1710,7 @@
       raVersion: '2010',
       sleVersion: 'eular2019',
       spaVersion: 'asas2009',
+      ssVersion: 'acr2016',
       ra2010: {
         hasSynovitis: null,
         noBetterExplanation: null,
@@ -1673,6 +1759,15 @@
         inclusionMet: null,    // true | false | null
         exclusions: {},        // { ex_rad: true, ... }
         checked: {}            // { ss_biopsy: true, ... }
+      },
+      ss2012: {
+        exclusions: {},
+        checked: {}
+      },
+      ss2002: {
+        secondaryMode: false,
+        exclusions: {},
+        checked: {}
       }
     };
 
@@ -2111,6 +2206,109 @@
       return { totalScore, maxScore: 9, threshold: 4, activeExclusions, checkedItems, status, badge, headline, detail, clinicalTip };
     }
 
+    function evaluateSS2012() {
+      const s = state.ss2012;
+      const activeExclusions = SS_EXCLUSIONS_CLASSIC.filter(e => !!s.exclusions[e.id]);
+      const checkedItems = SS_2012_ITEMS.filter(it => !!s.checked[it.id]);
+      const count = checkedItems.length;
+
+      let status = 'incomplete', badge = '待勾选';
+      let headline = '请核对排除标准并勾选符合的客观条目';
+      let detail = '2012 ACR 标准无主观症状计分，在除外 7 项排除条件的前提下，满足 3 项客观指标中的任意 ≥ 2 项即可归类为原发性干燥综合征。';
+      let clinicalTip = '2012 ACR 标准以高特异性著称（仅用血清学、唇腺活检与 OSS ≥ 3 三项客观检测）；若临床以 Schirmer 试验或唾液流率为主，可切换「2016 ACR/EULAR」或「2002 AECG」对照。';
+
+      if (activeExclusions.length > 0) {
+        status = 'ineligible'; badge = '存在排除标准';
+        headline = '不符合 2012 ACR 干燥综合征分类标准（存在排除情况）';
+        detail = `已勾选排除项：${activeExclusions.map(e => e.label).join('、')}。存在上述排除因素时不能归类为原发性干燥综合征（当前客观项已勾 ${count} / 3 项）。`;
+        clinicalTip = '若为抗胆碱能药物影响，建议在停药超过 4 倍半衰期后重新评估眼表染色评分。';
+      } else if (count >= 2) {
+        status = 'positive'; badge = '符合诊断/分类标准';
+        headline = '符合 2012 ACR 原发性干燥综合征分类标准';
+        detail = `无排除情况，且已满足 ${count} / 3 项客观分类条目（达到 ≥ 2 项阈值），可分类/诊断为原发性干燥综合征（pSS）。`;
+        clinicalTip = '确诊后建议进一步评估 ESSDAI / ESSPRI 活动度（可通过顶部「量表入口」跳转），并定期随访重要脏器受累。';
+      } else if (count > 0) {
+        status = 'negative'; badge = '暂未达标';
+        headline = '暂不符合 2012 ACR 原发性干燥综合征分类标准';
+        detail = `无排除情况，但当前仅满足 ${count} / 3 项客观条目，距 ≥ 2 项阈值尚差 ${2 - count} 项。`;
+        clinicalTip = '可完善剩余未检项目（如唇腺活检或眼科 OSS 染色评分），或切换「2016 ACR/EULAR」综合评估 Schirmer 与唾液流率。';
+      }
+
+      return { count, total: 3, threshold: 2, activeExclusions, checkedItems, status, badge, headline, detail, clinicalTip };
+    }
+
+    function evaluateSS2002() {
+      const s = state.ss2002;
+      const activeExclusions = SS_EXCLUSIONS_CLASSIC.filter(e => !!s.exclusions[e.id]);
+      const checkedItems = SS_2002_ITEMS.filter(it => !!s.checked[it.id]);
+      const totalCount = checkedItems.length;
+      const hasI = !!s.checked.s02_eye_sym;
+      const hasII = !!s.checked.s02_oral_sym;
+      const hasIII = !!s.checked.s02_eye_sign;
+      const hasIV = !!s.checked.s02_histopath;
+      const hasV = !!s.checked.s02_salivary;
+      const hasVI = !!s.checked.s02_ab;
+
+      const hasSubjective = hasI || hasII;
+      const hasCore = hasIV || hasVI;
+      const objectiveCount = [hasIII, hasIV, hasV, hasVI].filter(Boolean).length;
+      const obj345Count = [hasIII, hasIV, hasV].filter(Boolean).length;
+
+      const primaryPath1 = totalCount >= 4 && hasCore;
+      const primaryPath2 = objectiveCount >= 3;
+      const secondaryMet = hasSubjective && obj345Count >= 2;
+
+      let status = 'incomplete', badge = '待勾选';
+      let headline = s.secondaryMode ? '请勾选主观症状（I/II）及客观检查（III–V）' : '请勾选患者符合的 2002 AECG 条目（I–VI）';
+      let detail = s.secondaryMode
+        ? '继发性干燥综合征（sSS）规则：已确诊其他结缔组织病，满足 I 或 II（≥1 项）+ III、IV、V 中任意 ≥2 项。'
+        : '原发性干燥综合征（pSS）规则：无排除标准前提下，满足 6 项中 ≥4 项（且含 IV 病理或 VI 抗体），或 4 项客观标准（III–VI）满足 ≥3 项。';
+      let clinicalTip = '2002 AECG 是临床最经典且兼顾主观症状、唾液腺核素显像/造影及继发性干燥综合征（sSS）判定的标准；建议与 2016 ACR/EULAR 交叉参考。';
+
+      if (activeExclusions.length > 0) {
+        status = 'ineligible'; badge = '存在排除标准';
+        headline = `不符合 2002 AECG ${s.secondaryMode ? '继发性' : '原发性'}干燥综合征分类标准（存在排除情况）`;
+        detail = `已勾选排除项：${activeExclusions.map(e => e.label).join('、')}。依据 2002 AECG 标准，存在上述情况时应予排除（当前已勾选 ${totalCount} / 6 项）。`;
+      } else if (s.secondaryMode) {
+        if (secondaryMet) {
+          status = 'positive'; badge = '符合 sSS 标准';
+          headline = '符合 2002 AECG 继发性干燥综合征（sSS）分类标准';
+          detail = `合并其他明确结缔组织病且无排除项，已满足主观症状（${[hasI ? 'I' : '', hasII ? 'II' : ''].filter(Boolean).join('/')}）及 III–V 客观项 ${obj345Count} 项（≥ 2 项），可归类为继发性干燥综合征。`;
+        } else if (totalCount > 0) {
+          status = 'negative'; badge = '暂未达 sSS 阈值';
+          const lacks = [];
+          if (!hasSubjective) lacks.push('尚缺条目 I 或 II（至少 1 项）');
+          if (obj345Count < 2) lacks.push(`条目 III/IV/V 仅满足 ${obj345Count} 项（需 ≥ 2 项）`);
+          headline = '暂不符合 2002 AECG 继发性干燥综合征分类标准';
+          detail = `${lacks.join('；')}。`;
+        }
+      } else {
+        if (primaryPath1 || primaryPath2) {
+          const paths = [];
+          if (primaryPath1) paths.push('6 项满 ≥4（含 IV/VI）');
+          if (primaryPath2) paths.push('4 项客观标准满 ≥3');
+          status = 'positive'; badge = '符合 pSS 标准';
+          headline = '符合 2002 AECG 原发性干燥综合征（pSS）分类标准';
+          detail = `无排除项，满足判定路径：${paths.join(' + ')}（累计 ${totalCount} / 6 项，其中 III–VI 客观项 ${objectiveCount} 项），可归类为原发性干燥综合征。`;
+          clinicalTip = '确诊后建议进一步评估 ESSDAI / ESSPRI 活动度（可通过顶部「量表入口」跳转），并做好口腔护齿、人工泪液及系统脏器随访。';
+        } else if (totalCount >= 4 && !hasCore) {
+          status = 'negative'; badge = '缺少 IV 或 VI';
+          headline = '暂不符合 2002 AECG pSS 标准（缺少 IV 唇腺病理或 VI 自身抗体）';
+          detail = `虽已满足 ${totalCount} / 6 项（I、II、III、V），但 2002 AECG 路径 A 要求必须包含第 IV 项（唇腺病理）或第 VI 项（抗 SSA/SSB），且客观项仅 ${objectiveCount} / 4 项（需 ≥ 3 项）。`;
+        } else if (totalCount > 0) {
+          status = 'negative'; badge = '暂未达标';
+          headline = '暂不符合 2002 AECG 原发性干燥综合征分类标准';
+          detail = `当前满足 ${totalCount} / 6 项（其中 III–VI 客观项 ${objectiveCount} 项，核心项 IV/VI ${hasCore ? '已满足' : '未满足'}），两条原发判定路径均尚未达标。`;
+        }
+      }
+
+      return {
+        totalCount, objectiveCount, obj345Count, hasSubjective, hasCore,
+        primaryPath1, primaryPath2, secondaryMet,
+        activeExclusions, checkedItems, status, badge, headline, detail, clinicalTip
+      };
+    }
+
     // =========================================================================
     // 6. Copyable EMR Summary Generator (All 5 Diseases)
     // =========================================================================
@@ -2238,17 +2436,39 @@
       }
 
       if (state.activeDisease === 'ss') {
-        const r = evaluateSS();
-        const inc = state.ss.inclusionMet === true ? '是' : state.ss.inclusionMet === false ? '否' : '未确认';
-        return [
-          '【原发性干燥综合征（pSS）分类标准评估】',
-          `评估日期：${today}`,
-          '依据标准：2016 ACR/EULAR 原发性干燥综合征分类标准',
-          `入组前提（口干/眼干或 ESSDAI 系统表现）：${inc}`,
-          `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
-          `阳性客观条目（${r.totalScore} / 9 分，阈值 ≥ 4 分）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.title}(+${i.score}分)`).join('、') : '无'}`,
-          `评估结论：${r.headline}`
-        ].join('\n');
+        if (state.ssVersion === 'acr2016') {
+          const r = evaluateSS();
+          const inc = state.ss.inclusionMet === true ? '是' : state.ss.inclusionMet === false ? '否' : '未确认';
+          return [
+            '【原发性干燥综合征（pSS）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2016 ACR/EULAR 原发性干燥综合征分类标准',
+            `入组前提（口干/眼干或 ESSDAI 系统表现）：${inc}`,
+            `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
+            `阳性客观条目（${r.totalScore} / 9 分，阈值 ≥ 4 分）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.title}(+${i.score}分)`).join('、') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        } else if (state.ssVersion === 'acr2012') {
+          const r = evaluateSS2012();
+          return [
+            '【原发性干燥综合征（pSS）分类标准评估】',
+            `评估日期：${today}`,
+            '依据标准：2012 ACR 原发性干燥综合征分类标准',
+            `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
+            `满足客观条目（${r.count} / 3 项，阈值 ≥ 2 项）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.index}. ${i.title}`).join('；') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        } else {
+          const r = evaluateSS2002();
+          return [
+            `【${state.ss2002.secondaryMode ? '继发性干燥综合征（sSS）' : '原发性干燥综合征（pSS）'}分类标准评估】`,
+            `评估日期：${today}`,
+            '依据标准：2002 AECG 干燥综合征国际分类标准',
+            `排除标准：${r.activeExclusions.length ? r.activeExclusions.map(e => e.label).join('、') : '无排除项'}`,
+            `已满足条目（${r.totalCount} / 6 项，其中客观项 III–VI 共 ${r.objectiveCount} 项）：${r.checkedItems.length ? r.checkedItems.map(i => `${i.roman}. ${i.title}`).join('、') : '无'}`,
+            `评估结论：${r.headline}`
+          ].join('\n');
+        }
       }
 
       return '';
@@ -3026,85 +3246,242 @@
       `;
     }
 
-    // --- pSS (2016 ACR/EULAR) ---
+    // --- pSS / SS (2016 ACR/EULAR, 2012 ACR, 2002 AECG) ---
     function renderSSWorkspace() {
-      const s = state.ss;
-      const res = evaluateSS();
+      const ver = state.ssVersion;
 
-      const meter = renderMeter('客观指标加权积分', res.totalScore, 9, '分', 4, res.status);
-      const breakdown = `
-        <div class="breakdown">
-          <div class="breakdown-title">已勾选客观指标汇总</div>
-          ${res.checkedItems.length
-            ? res.checkedItems.map(it => `
-                <div class="breakdown-row">
-                  <span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span>
-                  <span class="breakdown-pts tabular">+${it.score}</span>
+      const bodyHtml = ver === 'acr2016' ? (() => {
+        const s = state.ss;
+        const res = evaluateSS();
+        const meter = renderMeter('客观指标加权积分', res.totalScore, 9, '分', 4, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选客观指标汇总</div>
+            ${res.checkedItems.length
+              ? res.checkedItems.map(it => `
+                  <div class="breakdown-row">
+                    <span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span>
+                    <span class="breakdown-pts tabular">+${it.score}</span>
+                  </div>
+                `).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何客观条目</div>'}
+          </div>
+        `;
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">前提 1 · 入组标准（Inclusion Criteria）</h3>
+                    <p class="card-sub">存在眼干/口干主观症状，或存在怀疑 pSS 所致的至少 1 项 ESSDAI 系统受累即可入组</p>
+                  </div>
+                  <span class="score-pill">前置核查</span>
                 </div>
-              `).join('')
-            : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何客观条目</div>'}
-        </div>
-      `;
+                ${renderPrereqRow('ss-inclusion', 'inclusionMet', '存在 ≥1 项眼干或口干症状，或存在 ≥1 个 ESSDAI 系统受累域', '例：每日眼干/口干持续 >3 个月、吞咽干食需饮水，或腮腺肿大、紫癜、肾小管酸中毒、ILD 等', s.inclusionMet)}
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">前提 2 · 排除标准核查（若存在以下任一项则排除 pSS）</h3>
+                    <p class="card-sub">默认均不存在；仅在患者明确存在下列情况时勾选</p>
+                  </div>
+                  <span class="score-pill tabular ${res.activeExclusions.length ? 'negative' : ''}">
+                    ${res.activeExclusions.length ? `已触发 ${res.activeExclusions.length} 项排除` : '无排除项'}
+                  </span>
+                </div>
+                <div class="option-grid-2">
+                  ${SS_EXCLUSIONS.map(ex => renderCheckCard('ss-exclusion', ex.id, ex.label, '', !!s.exclusions[ex.id], '', 'danger-opt')).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">5 项加权客观评分条目（总分 ≥ 4 分达标）</h3>
+                    <p class="card-sub">逐项勾选患者经检查证实阳性的指标（唇腺活检与抗 SSA 各占 3 分）</p>
+                  </div>
+                  <span class="score-pill active tabular">${res.totalScore} / 9 分</span>
+                </div>
+                <div class="option-list">
+                  ${SS_CRITERIA_ITEMS.map(it => renderCheckCard(
+                    'ss-item',
+                    it.id,
+                    `${it.index}. ${it.title}`,
+                    it.desc,
+                    !!s.checked[it.id],
+                    `<span class="opt-pts tabular">+${it.score} 分</span>`
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '无排除且 ≥ 4 分', meter, breakdown)}
+          </div>
+        `;
+      })() : ver === 'acr2012' ? (() => {
+        const s = state.ss2012;
+        const res = evaluateSS2012();
+        const meter = renderMeter('已满足客观条目数', res.count, 3, '项', 2, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选客观指标汇总</div>
+            ${res.checkedItems.length
+              ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.index}. ${it.title}</span></div>`).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何客观条目</div>'}
+          </div>
+        `;
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">排除标准核查（2012 ACR · 若存在任一项则排除）</h3>
+                    <p class="card-sub">默认均不存在；仅在患者明确存在下列情况时勾选</p>
+                  </div>
+                  <span class="score-pill tabular ${res.activeExclusions.length ? 'negative' : ''}">
+                    ${res.activeExclusions.length ? `已触发 ${res.activeExclusions.length} 项排除` : '无排除项'}
+                  </span>
+                </div>
+                <div class="option-grid-2">
+                  ${SS_EXCLUSIONS_CLASSIC.map(ex => renderCheckCard('ss-acr-exclusion', ex.id, ex.label, '', !!s.exclusions[ex.id], '', 'danger-opt')).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">客观</span>
+                      <h3 class="card-title">3 项客观分类标准（满足 ≥ 2 项即可归类）</h3>
+                    </div>
+                    <p class="card-sub">2012 ACR 标准完全基于客观检测指标（不含主观口/眼干症状），适用于有干燥表现或疑诊 SS 患者</p>
+                  </div>
+                  <span class="score-pill active tabular">${res.count} / 3 项</span>
+                </div>
+                <div class="option-list">
+                  ${SS_2012_ITEMS.map(it => renderCheckCard(
+                    'ss-acr-item',
+                    it.id,
+                    `${it.index}. ${it.title}`,
+                    it.desc,
+                    !!s.checked[it.id]
+                  )).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, '无排除且 ≥ 2/3 项', meter, breakdown)}
+          </div>
+        `;
+      })() : (() => {
+        const s = state.ss2002;
+        const res = evaluateSS2002();
+        const armsHtml = s.secondaryMode ? `
+          <div class="arm-grid">
+            <div class="arm-card ${res.hasSubjective ? 'met' : ''}">
+              <div class="arm-title">主观症状（I 或 II）${res.hasSubjective ? '✓' : '·'}</div>
+              <div class="arm-sub">${res.hasSubjective ? '已满足至少 1 项' : '需满足 I 或 II 至少 1 项'}</div>
+            </div>
+            <div class="arm-card ${res.obj345Count >= 2 ? 'met' : ''}">
+              <div class="arm-title">客观项（III / IV / V）${res.obj345Count >= 2 ? '✓' : '·'}</div>
+              <div class="arm-sub">已满足 ${res.obj345Count} / 2 项</div>
+            </div>
+          </div>
+        ` : `
+          <div class="arm-grid">
+            <div class="arm-card ${res.primaryPath1 ? 'met' : ''}">
+              <div class="arm-title">路径 A（6 项满 ≥4）${res.primaryPath1 ? '✓' : '·'}</div>
+              <div class="arm-sub">已选 ${res.totalCount}/4 项，且含 IV 或 VI（${res.hasCore ? '是' : '否'}）</div>
+            </div>
+            <div class="arm-card ${res.primaryPath2 ? 'met' : ''}">
+              <div class="arm-title">路径 B（4 客观满 ≥3）${res.primaryPath2 ? '✓' : '·'}</div>
+              <div class="arm-sub">III–VI 客观项已满 ${res.objectiveCount}/3 项</div>
+            </div>
+          </div>
+        `;
+        const meter = renderMeter('已满足条目总数（I–VI）', res.totalCount, 6, '项', s.secondaryMode ? 3 : 4, res.status);
+        const breakdown = `
+          <div class="breakdown">
+            <div class="breakdown-title">已勾选条目汇总（客观 III–VI 共 ${res.objectiveCount} 项）</div>
+            ${res.checkedItems.length
+              ? res.checkedItems.map(it => `<div class="breakdown-row"><span><strong style="color:var(--success);margin-right:6px;">✓</strong>${it.roman}. ${it.title}</span><span class="breakdown-sub">${it.objective ? '客观' : '主观'}</span></div>`).join('')
+              : '<div style="font-size:12.5px;color:var(--muted);">暂未勾选任何条目</div>'}
+          </div>
+        `;
+        return `
+          <div class="workspace">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">分类模式与排除标准（2002 AECG）</h3>
+                    <p class="card-sub">默认按原发性干燥综合征（pSS）判定；若患者已确诊其他结缔组织病，可勾选切换继发性（sSS）规则</p>
+                  </div>
+                  <span class="score-pill tabular ${res.activeExclusions.length ? 'negative' : ''}">
+                    ${res.activeExclusions.length ? `已触发 ${res.activeExclusions.length} 项排除` : '无排除项'}
+                  </span>
+                </div>
+                <div class="stack" style="gap:12px;">
+                  <label class="override-box ${s.secondaryMode ? 'checked' : ''}">
+                    <input data-toggle-box="ss-aecg-secondary" type="checkbox" ${s.secondaryMode ? 'checked' : ''} />
+                    <span class="override-text">
+                      <strong>合并其他明确结缔组织病（按继发性干燥综合征 sSS 规则判定）：</strong>
+                      满足条目 I 或 II（至少 1 项），同时满足条目 III、IV、V 中的任意 ≥ 2 项即可归类为继发性干燥综合征。
+                    </span>
+                  </label>
+                  <div class="option-grid-2">
+                    ${SS_EXCLUSIONS_CLASSIC.map(ex => renderCheckCard('ss-aecg-exclusion', ex.id, ex.label, '', !!s.exclusions[ex.id], '', 'danger-opt')).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title-row">
+                      <span class="domain-badge">I–VI</span>
+                      <h3 class="card-title">2002 AECG 6 项分类标准条目</h3>
+                    </div>
+                    <p class="card-sub">原发性 pSS：满足 ≥4/6 项（含 IV 或 VI），或 4 项客观标准（III–VI）满足 ≥3 项</p>
+                  </div>
+                  <span class="score-pill active tabular">${res.totalCount} / 6 项</span>
+                </div>
+                <div class="option-list">
+                  ${SS_2002_ITEMS.map(it => {
+                    const tag = it.core
+                      ? '<span class="info-tag">核心客观项</span>'
+                      : (it.objective ? '<span class="info-tag">客观项</span>' : '');
+                    return renderCheckCard(
+                      'ss-aecg-item',
+                      it.id,
+                      `${it.roman}. ${it.title}${tag}`,
+                      it.desc,
+                      !!s.checked[it.id]
+                    );
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+            ${renderSummaryShell(res, s.secondaryMode ? 'sSS：I/II + ≥2项(III-V)' : 'pSS：≥4项或≥3客观项', armsHtml + meter, breakdown)}
+          </div>
+        `;
+      })();
 
       return `
         <div class="subbar">
           <div>
-            <h2 class="subbar-title">原发性干燥综合征（pSS · 2016 ACR/EULAR 分类标准）</h2>
-            <p class="subbar-desc">满足口干/眼干或 ESSDAI 系统表现入组，且除外 7 类继发/鉴别疾病后，5 项加权总分 ≥ 4 分归类</p>
+            <h2 class="subbar-title">干燥综合征（Sjögren's Syndrome, pSS / SS）</h2>
+            <p class="subbar-desc">支持 2016 ACR/EULAR 加权标准、2012 ACR 客观标准与经典 2002 AECG 国际分类标准三版本切换</p>
           </div>
-          <span class="score-pill active tabular">阈值 ≥ 4 / 9 分</span>
+          <div class="seg-group" role="tablist" aria-label="干燥综合征标准版本切换">
+            <button type="button" role="tab" aria-selected="${ver === 'acr2016'}" data-action="ss-version" data-val="acr2016" class="seg-btn">2016 ACR/EULAR（推荐）</button>
+            <button type="button" role="tab" aria-selected="${ver === 'acr2012'}" data-action="ss-version" data-val="acr2012" class="seg-btn">2012 ACR 标准</button>
+            <button type="button" role="tab" aria-selected="${ver === 'aecg2002'}" data-action="ss-version" data-val="aecg2002" class="seg-btn">2002 AECG 标准</button>
+          </div>
         </div>
         ${renderQuickBar()}
-        <div class="workspace">
-          <div class="stack">
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">前提 1 · 入组标准（Inclusion Criteria）</h3>
-                  <p class="card-sub">存在眼干/口干主观症状，或存在怀疑 pSS 所致的至少 1 项 ESSDAI 系统受累即可入组</p>
-                </div>
-                <span class="score-pill">前置核查</span>
-              </div>
-              ${renderPrereqRow('ss-inclusion', 'inclusionMet', '存在 ≥1 项眼干或口干症状，或存在 ≥1 个 ESSDAI 系统受累域', '例：每日眼干/口干持续 >3 个月、吞咽干食需饮水，或腮腺肿大、紫癜、肾小管酸中毒、ILD 等', s.inclusionMet)}
-            </section>
-
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">前提 2 · 排除标准核查（若存在以下任一项则排除 pSS）</h3>
-                  <p class="card-sub">默认均不存在；仅在患者明确存在下列情况时勾选</p>
-                </div>
-                <span class="score-pill tabular ${res.activeExclusions.length ? 'negative' : ''}">
-                  ${res.activeExclusions.length ? `已触发 ${res.activeExclusions.length} 项排除` : '无排除项'}
-                </span>
-              </div>
-              <div class="option-grid-2">
-                ${SS_EXCLUSIONS.map(ex => renderCheckCard('ss-exclusion', ex.id, ex.label, '', !!s.exclusions[ex.id], '', 'danger-opt')).join('')}
-              </div>
-            </section>
-
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">5 项加权客观评分条目（总分 ≥ 4 分达标）</h3>
-                  <p class="card-sub">逐项勾选患者经检查证实阳性的指标（唇腺活检与抗 SSA 各占 3 分）</p>
-                </div>
-                <span class="score-pill active tabular">${res.totalScore} / 9 分</span>
-              </div>
-              <div class="option-list">
-                ${SS_CRITERIA_ITEMS.map(it => renderCheckCard(
-                  'ss-item',
-                  it.id,
-                  `${it.index}. ${it.title}`,
-                  it.desc,
-                  !!s.checked[it.id],
-                  `<span class="opt-pts tabular">+${it.score} 分</span>`
-                )).join('')}
-              </div>
-            </section>
-          </div>
-          ${renderSummaryShell(res, '无排除且 ≥ 4 分', meter, breakdown)}
-        </div>
+        ${bodyHtml}
       `;
     }
 
@@ -3191,7 +3568,16 @@
       } else if (state.activeDisease === 'gout') {
         res = evaluateGout(); titleText = `2015 痛风：${res.totalScore}/23 分`;
       } else if (state.activeDisease === 'ss') {
-        res = evaluateSS(); titleText = `2016 干燥：${res.totalScore}/9 分`;
+        if (state.ssVersion === 'acr2016') {
+          res = evaluateSS();
+          titleText = `2016 干燥：${res.totalScore}/9 分`;
+        } else if (state.ssVersion === 'acr2012') {
+          res = evaluateSS2012();
+          titleText = `2012 ACR 干燥：${res.count}/3 项`;
+        } else {
+          res = evaluateSS2002();
+          titleText = `2002 AECG：${res.totalCount}/6 项`;
+        }
       }
 
       dock.innerHTML = `
@@ -3256,7 +3642,13 @@
           tophus: null, sua: null, synovialFluid: null, imgDeposit: null, imgErosion: null
         };
       } else if (state.activeDisease === 'ss') {
-        state.ss = { inclusionMet: null, exclusions: {}, checked: {} };
+        if (state.ssVersion === 'acr2016') {
+          state.ss = { inclusionMet: null, exclusions: {}, checked: {} };
+        } else if (state.ssVersion === 'acr2012') {
+          state.ss2012 = { exclusions: {}, checked: {} };
+        } else {
+          state.ss2002 = { secondaryMode: false, exclusions: {}, checked: {} };
+        }
       }
       render();
       showToast('已重置当前病种评估');
@@ -3318,11 +3710,24 @@
           });
         }
       } else if (state.activeDisease === 'ss') {
-        state.ss.inclusionMet = true;
-        state.ss.exclusions = {};
-        state.ss.checked = pos
-          ? { ss_ssa: true, ss_schirmer: true, ss_uws: true }
-          : { ss_schirmer: true, ss_uws: true };
+        if (state.ssVersion === 'acr2016') {
+          state.ss.inclusionMet = true;
+          state.ss.exclusions = {};
+          state.ss.checked = pos
+            ? { ss_ssa: true, ss_schirmer: true, ss_uws: true }
+            : { ss_schirmer: true, ss_uws: true };
+        } else if (state.ssVersion === 'acr2012') {
+          state.ss2012.exclusions = {};
+          state.ss2012.checked = pos
+            ? { s12_sero: true, s12_oss: true }
+            : { s12_sero: true };
+        } else {
+          state.ss2002.secondaryMode = false;
+          state.ss2002.exclusions = {};
+          state.ss2002.checked = pos
+            ? { s02_eye_sym: true, s02_oral_sym: true, s02_eye_sign: true, s02_ab: true }
+            : { s02_eye_sym: true, s02_oral_sym: true, s02_eye_sign: true };
+        }
       }
       render();
     }
@@ -3395,6 +3800,10 @@
           return;
         case 'spa-version':
           state.spaVersion = btn.dataset.val;
+          render();
+          return;
+        case 'ss-version':
+          state.ssVersion = btn.dataset.val;
           render();
           return;
         case 'demo-positive':
@@ -3521,6 +3930,30 @@
           render();
           return;
         }
+        case 'ss-acr-exclusion': {
+          const id = btn.dataset.item;
+          state.ss2012.exclusions[id] = !state.ss2012.exclusions[id];
+          render();
+          return;
+        }
+        case 'ss-acr-item': {
+          const id = btn.dataset.item;
+          state.ss2012.checked[id] = !state.ss2012.checked[id];
+          render();
+          return;
+        }
+        case 'ss-aecg-exclusion': {
+          const id = btn.dataset.item;
+          state.ss2002.exclusions[id] = !state.ss2002.exclusions[id];
+          render();
+          return;
+        }
+        case 'ss-aecg-item': {
+          const id = btn.dataset.item;
+          state.ss2002.checked[id] = !state.ss2002.checked[id];
+          render();
+          return;
+        }
       }
     });
 
@@ -3535,6 +3968,9 @@
         render();
       } else if (box === 'slicc-biopsy') {
         state.sleSlicc.biopsyLN = e.target.checked;
+        render();
+      } else if (box === 'ss-aecg-secondary') {
+        state.ss2002.secondaryMode = e.target.checked;
         render();
       }
     });
